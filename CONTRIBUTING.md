@@ -84,7 +84,7 @@ npm start
 ```
 data/             events, characters, Earths, teams: everything about the story
 src/index.html    the page
-src/styles/       how it looks
+src/styles/       how it looks: one file for each part, listed in index.css
 src/js/
   main.js         starts everything, and rebuilds it when a Menu option changes
   state.js        everything that changes while you use the map
@@ -108,4 +108,29 @@ A few things to keep in mind:
 - It has to work with a keyboard, a screen reader, a phone, and with moving effects off.
 - No official artwork, logos or photos. Everything is drawn in code.
 
-Run `npm run format` and `npm test` before you send it.
+### Code style
+
+`npm run lint` checks all of this, and `npm run format` fixes what it can.
+
+**HTML**
+
+- Use the element that says what it is: `nav`, `main`, `section`, `button`. No inline styles or scripts.
+- Ids and classes are lower case with dashes, and say what the thing is.
+- Ids are for the code and for `aria-` attributes. Styles only use classes.
+
+**CSS**
+
+- Classes are named `block`, `block__part` and `block--variant`, like `event-card__title`.
+- Colors and sizes used in more than one place are variables in `tokens.css`.
+- Rules for phones go inside the part they change.
+- No `!important`. The layers in `index.css` decide what wins.
+- There's no Sass, because plain CSS has variables and nesting now.
+
+**JavaScript**
+
+- Use whole words for names. Only `x`, `y`, `i`, `e` for a browser event, and `a` and `b` in a sort can be short.
+- Keep functions small, with four parameters at most. After that, pass an object.
+- Use `===`. The one exception is `== null`, for "null or undefined".
+- Write a comment when the reason isn't clear from the code.
+
+Run `npm run format`, `npm run lint` and `npm test` before you send it.

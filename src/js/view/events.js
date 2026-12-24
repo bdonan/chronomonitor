@@ -8,6 +8,7 @@ import { ctx } from './canvas.js';
 import { crowdFade, hasFollowed, isFollowed, isHeistOpen, leadEarth } from './emphasis.js';
 import { eventY } from './lines.js';
 import { drawBloom } from './paint.js';
+import { NEXUS_RED, WHITE_HOT } from './colors.js';
 
 const onScreen = (event) => xAt(event.at) > -60 && xAt(event.at) < state.width + 60;
 
@@ -17,7 +18,7 @@ export const eventsOnScreen = () =>
     .filter(onScreen)
     .sort(
       (a, b) =>
-        (b == state.selected) - (a == state.selected) ||
+        (b === state.selected) - (a === state.selected) ||
         !!b.major - !!a.major ||
         b.cast.length - a.cast.length,
     );
@@ -26,14 +27,14 @@ export const halfHeight = (event) =>
   state.detail < 0.5 ? 0 : event.spread * 4.5 * state.detail * state.laneScale;
 
 const isDim = (event) => {
-  if (event == state.selected) return false;
+  if (event === state.selected) return false;
   if (state.following) return !hasFollowed(event);
-  return state.detail < 0.5 ? event.earthIndex != leadEarth() : crowdFade() < 0.7;
+  return state.detail < 0.5 ? event.earthIndex !== leadEarth() : crowdFade() < 0.7;
 };
 
 export function drawEvents(visible) {
   for (const event of [...visible].reverse()) {
-    const open = event == state.selected;
+    const open = event === state.selected;
     if (state.detail < 0.25 && !event.major && !open) continue;
     if (event.at > drawnUntil(characterById[event.cast[0]])) continue;
     const x = xAt(event.at);
@@ -42,7 +43,7 @@ export function drawEvents(visible) {
     if (state.detail < 0.5) drawSquare(event, x, y, open);
     else drawStack(event, x, y, open);
     ctx.globalAlpha = 1;
-    state.hitNodes.push({ event, x, y, h: halfHeight(event) });
+    state.hitNodes.push({ event, x, y, halfHeight: halfHeight(event) });
   }
 }
 
@@ -55,9 +56,9 @@ function drawSquare(event, x, y, open) {
   let glow = '255,226,160';
   if (event.nexus) {
     color = '#ff4a2a';
-    glow = event.id == KEY.battleworld ? '110,255,160' : '255,80,40';
+    glow = event.id === KEY.battleworld ? '110,255,160' : '255,80,40';
   }
-  if (open) drawBloom(x, y, 46, 46, glow, 0.7);
+  if (open) drawBloom(x, y, { radiusX: 46, radiusY: 46, rgb: glow, alpha: 0.7 });
   ctx.fillStyle = '#120803';
   fillSquare(x, y, open ? 15 : 11);
   ctx.fillStyle = color;
@@ -73,8 +74,8 @@ function drawStack(event, x, y, open) {
   const top = y - height / 2;
   if (open) drawFlare(event, x, y, height);
 
-  ctx.fillStyle = event.nexus ? '#ff5a36' : '#d9771c';
-  if (open) ctx.fillStyle = '#fff0cf';
+  ctx.fillStyle = event.nexus ? NEXUS_RED : '#d9771c';
+  if (open) ctx.fillStyle = WHITE_HOT;
   ctx.fillRect(Math.round(x - 10), Math.round(top - 7), 20, Math.round(height + 14));
   ctx.fillRect(Math.round(x - 7), Math.round(top - 10), 14, Math.round(height + 20));
   ctx.fillStyle = '#160a03';
@@ -88,7 +89,7 @@ function drawStack(event, x, y, open) {
       Math.round(6 * state.laneScale),
     );
   });
-  ctx.fillStyle = open ? '#fff0cf' : '#cfa564';
+  ctx.fillStyle = open ? WHITE_HOT : '#cfa564';
   if (event.heistStop) drawDashedFrame(x, y, height);
   if (event.creditsScene || event.shownAfter) drawFilmHoles(event, x, y);
   state.labelBoxes.push([x - 11, top - 11, 22, height + 22]);
@@ -96,9 +97,19 @@ function drawStack(event, x, y, open) {
 
 function drawFlare(event, x, y, height) {
   const strength = event.cast.length > 12 ? 0.4 : 1;
-  const color = event.id == KEY.battleworld ? '90,255,150' : '255,214,140';
-  drawBloom(x, y, 120, height / 2 + 90, color, 0.5 * state.detail * strength);
-  drawBloom(x, y, 46, height / 2 + 46, '255,246,224', 0.42 * state.detail * strength);
+  const color = event.id === KEY.battleworld ? '90,255,150' : '255,214,140';
+  drawBloom(x, y, {
+    radiusX: 120,
+    radiusY: height / 2 + 90,
+    rgb: color,
+    alpha: 0.5 * state.detail * strength,
+  });
+  drawBloom(x, y, {
+    radiusX: 46,
+    radiusY: height / 2 + 46,
+    rgb: '255,246,224',
+    alpha: 0.42 * state.detail * strength,
+  });
   ctx.fillStyle = event.nexus ? '#ff7a50' : '#ffe2a6';
   const bars = [
     { distance: 17, alpha: 0.75, inset: 4 },

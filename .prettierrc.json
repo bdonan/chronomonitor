@@ -1,1 +1,5 @@
-{ "singleQuote": true, "printWidth": 96 }
+{
+  "singleQuote": true,
+  "printWidth": 96,
+  "htmlWhitespaceSensitivity": "ignore"
+}

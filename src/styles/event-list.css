@@ -1,0 +1,125 @@
+/* The Events tab */
+.phases {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 9px 9px 10px;
+  color: var(--muted);
+  font-size: 19px;
+
+  @media (height <= 520px) and (width >= 600px) {
+    flex-wrap: wrap;
+    align-content: start;
+  }
+}
+
+.phases__label {
+  @media (height <= 520px) and (width >= 600px) {
+    width: 100%;
+    line-height: 1;
+  }
+}
+
+.phases__key {
+  flex: 1;
+  height: var(--key-size);
+  padding: 0;
+  border: 2px solid var(--edge);
+  border-radius: 3px;
+  background: var(--raised);
+  color: var(--light);
+  font-size: 21px;
+
+  &:hover {
+    border-color: var(--orange);
+  }
+
+  @media (height <= 520px) and (width >= 600px) {
+    flex: 0 0 70px;
+  }
+}
+
+.event-list {
+  padding: 4px 9px 9px;
+}
+
+.event-row {
+  display: grid;
+  grid-template-columns: 52px 12px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-height: var(--key-size);
+  margin-top: 5px;
+  padding: 5px 10px;
+  border: 2px solid var(--edge);
+  border-radius: 2px;
+  background: none;
+  color: var(--amber);
+  font-size: 20px;
+  line-height: 1;
+  text-align: left;
+
+  &:hover {
+    border-color: var(--orange);
+    background: var(--hover);
+  }
+
+  &[aria-current='true'] {
+    border-color: var(--orange);
+    background: var(--orange);
+    color: var(--on-orange);
+  }
+}
+
+.event-row__detail {
+  display: block;
+  margin-top: 2px;
+  color: #b98448;
+  font-size: 16px;
+
+  [aria-current='true'] & {
+    color: var(--on-orange-soft);
+  }
+}
+
+/* a character's own color */
+.event-row__color {
+  width: 12px;
+  height: 12px;
+}
+
+/* what kind of event it is */
+.event-row__mark {
+  --mark: var(--edge-strong);
+  --mark-edge: var(--film);
+
+  width: 10px;
+  height: 10px;
+  background: var(--mark);
+
+  [aria-current='true'] & {
+    --mark: var(--on-orange);
+    --mark-edge: var(--on-orange);
+  }
+}
+
+.event-row__mark--nexus {
+  --mark: var(--red);
+}
+
+.event-row__mark--credits {
+  border: 3px dotted var(--mark-edge);
+  background: none;
+}
+
+.event-row__mark--heist {
+  border: 2px dashed var(--mark-edge);
+  background: none;
+}
+
+.event-row__mark--early {
+  box-sizing: content-box;
+  border-left: 3px dotted var(--film);
+  background-clip: padding-box;
+}

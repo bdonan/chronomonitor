@@ -1,0 +1,112 @@
+/* "How to read this map", in the menu */
+.guide {
+  border-bottom: 2px solid var(--hover);
+  color: var(--light);
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.guide__summary {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  color: var(--amber);
+  font-size: 21px;
+  cursor: pointer;
+
+  &::before {
+    content: '+';
+    width: 18px;
+    font-size: 24px;
+  }
+}
+
+.guide[open] .guide__summary::before {
+  content: '\2212';
+}
+
+.guide__title {
+  margin: 14px 0 0;
+  color: var(--cream);
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.guide__text {
+  margin: 0 0 10px;
+}
+
+.guide__list {
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide__item {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  min-height: 36px;
+  border-bottom: 2px solid var(--hover);
+}
+
+/* the drawings: amber lines, unless a part says otherwise */
+.symbol {
+  width: 48px;
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2.6;
+}
+
+.symbol__bright {
+  stroke: var(--white-hot);
+}
+
+.symbol__redline {
+  stroke: #ff3a1c;
+}
+
+.symbol__main-line {
+  stroke: #ffe2ad;
+}
+
+.symbol__branch {
+  stroke: #ff8a5a;
+}
+
+.symbol__erased {
+  stroke: #e23e26;
+}
+
+.symbol__faded {
+  stroke: #7d4a1c;
+}
+
+.symbol__film-holes {
+  stroke: #cfa564;
+}
+
+.symbol__event {
+  fill: var(--amber);
+  stroke: var(--screen);
+}
+
+.symbol__nexus {
+  fill: var(--red);
+}
+
+.symbol__meeting {
+  fill: var(--screen);
+  stroke: var(--white-hot);
+}
+
+.symbol__credits {
+  fill: var(--screen);
+  stroke: #cfa564;
+}
+
+.symbol__arrow {
+  fill: var(--white-hot);
+  stroke: none;
+}

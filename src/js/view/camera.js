@@ -29,23 +29,25 @@ export function measureView() {
   landscapePhone = landscapeQuery.matches;
   narrow = narrowQuery.matches && !landscapePhone;
   const hint = byId('hint').hidden ? 0 : byId('hint').offsetHeight + 8;
-  const dock = byId('dock');
+  const dock = byId('controls');
   if (landscapePhone) reservedBelow = 66;
   else if (narrow) {
     // the open card may cover the map, but the controls and the hint shouldn't
-    const controls = dock.classList.contains('info') ? 0 : dock.offsetHeight - hint + 10;
+    const controls = dock.classList.contains('controls--card-open')
+      ? 0
+      : dock.offsetHeight - hint + 10;
     reservedBelow = Math.max(128, controls) + hint;
   } else reservedBelow = 84 + hint;
 }
 
 export function coveredBelow() {
   if (landscapePhone) return 66;
-  return narrow ? byId('dock').offsetHeight + 16 : 84;
+  return narrow ? byId('controls').offsetHeight + 16 : 84;
 }
 
 // on a phone held sideways, an open card covers the right side
 export const sideShift = () =>
-  landscapePhone && (!byId('more').hidden || !byId('idx').hidden) ? 155 : 0;
+  landscapePhone && (!byId('event-card').hidden || !byId('event-panel').hidden) ? 155 : 0;
 
 let homeFrom = 0; // what the map shows when it opens
 let homeTo = 0;
@@ -90,7 +92,7 @@ const rowY = (index, at) => {
     6 +
     (weightsBefore[nearest] +
       (nearest > battleworld ? -shut / 2 : shut / 2) +
-      (index - nearest + 0.5) * (weights[nearest] - (nearest == battleworld ? shut : 0))) *
+      (index - nearest + 0.5) * (weights[nearest] - (nearest === battleworld ? shut : 0))) *
       pixels
   );
 };
@@ -126,6 +128,11 @@ export const stopFlight = () => {
   state.flight = null;
 };
 
+const flightTime = ({ trip }) => {
+  if (options.calm) return 1;
+  return trip ? 1500 : 650;
+};
+
 export function flyTo(target) {
   cancelAnimationFrame(flightFrame);
   const from = {
@@ -134,7 +141,7 @@ export function flyTo(target) {
     panY: state.panY,
   };
   const start = performance.now();
-  const duration = options.calm ? 1 : target.trip ? 1500 : 650;
+  const duration = flightTime(target);
   const to = (state.flight = {
     ...(state.flight || {
       scale: state.scale,
@@ -143,21 +150,24 @@ export function flyTo(target) {
     }),
     ...target,
   });
-  const trip = target.trip;
+  const { trip } = target;
   delete to.trip;
   if (to.at != null) {
     to.center = to.at + sideShift() / to.scale;
     delete to.at;
   }
-  const frame = (n) => {
-    const p = smooth((n - start) / duration);
-    state.scale = from.scale * (to.scale / from.scale) ** p;
+  const frame = (now) => {
+    const progress = smooth((now - start) / duration);
+    state.scale = from.scale * (to.scale / from.scale) ** progress;
     if (trip)
-      state.scale = Math.max(minScale(), state.scale * (1 - 0.72 * Math.sin(Math.PI * p)));
-    state.center = mix(from.center, to.center, p);
-    state.panY = mix(from.panY, to.panY, p);
+      state.scale = Math.max(
+        minScale(),
+        state.scale * (1 - 0.72 * Math.sin(Math.PI * progress)),
+      );
+    state.center = mix(from.center, to.center, progress);
+    state.panY = mix(from.panY, to.panY, progress);
     requestDraw();
-    if (p < 1) flightFrame = requestAnimationFrame(frame);
+    if (progress < 1) flightFrame = requestAnimationFrame(frame);
     else state.flight = null;
   };
   flightFrame = requestAnimationFrame(frame);
@@ -170,8 +180,8 @@ export function zoomAt(factor, x, y) {
   let low = -0.5;
   let high = earths.length - 0.5;
   for (let i = 0; i < 30; i++) {
-    const m = (low + high) / 2;
-    blendY(overviewY(m, at), bandY(m, at)) < y ? (low = m) : (high = m);
+    const middle = (low + high) / 2;
+    blendY(overviewY(middle, at), bandY(middle, at)) < y ? (low = middle) : (high = middle);
   }
   state.scale = clamp(state.scale * factor, minScale(), 1100);
   state.detail = detailFor(state.scale);
@@ -213,9 +223,9 @@ export function initCamera() {
   firstUnit = unitsAt(1938);
   lastUnit = unitsAt(2031);
   flightFrame = 0;
-  weights = earths.map((u) => u.weight);
+  weights = earths.map((earth) => earth.weight);
   weightSum = weights.reduce((a, b) => a + b);
-  weightsBefore = weights.map((_, i) => weights.slice(0, i).reduce((a, b) => a + b, 0));
+  weightsBefore = weights.map((weight, i) => weights.slice(0, i).reduce((a, b) => a + b, 0));
   mergeStart = unitsAt(2028.32);
   mergeEnd = unitsAt(2028.99);
   fantasticFour = earthIndexOf('828');

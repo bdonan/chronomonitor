@@ -5,7 +5,7 @@ import { KEY } from '../model/key-events.js';
 import { mapCharacters } from '../model/timeline.js';
 import { options } from '../options.js';
 import { state } from '../state.js';
-import { clamp, smooth } from '../util.js';
+import { smooth } from '../util.js';
 import { CLIMAX, dustAmount, returnAt, snapAt } from './animation.js';
 import { mapHeight, unitsAtX, xAt } from './camera.js';
 import { PIXEL, effectsCtx, trailCanvas, trailCtx } from './canvas.js';
@@ -13,6 +13,7 @@ import { isLit, leadEarth, lineAlpha } from './emphasis.js';
 import { lineY } from './lines.js';
 import { drawMap } from './map.js';
 import { updateNexusGraph } from './nexus-graph.js';
+import { NEXUS_RED, WHITE_HOT } from './colors.js';
 
 export const systemCalm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -90,7 +91,7 @@ function carriesLights(character, zoomedOut) {
   if (state.following) return state.followed.has(character.id);
   // one line in seven is plenty when they're all close together
   if (zoomedOut)
-    return character.earthIndex == leadEarth() && Math.floor(character.phase * 10) % 7 == 0;
+    return character.earthIndex === leadEarth() && Math.floor(character.phase * 10) % 7 === 0;
   return lineAlpha(character) >= 0.7;
 }
 
@@ -100,7 +101,7 @@ function drawLight(character, x, zoomedOut) {
   const isBroken = (at) =>
     at < character.from ||
     at > end ||
-    character.gaps.some((gap) => gap.kind != 'quantum' && at > gap.from && at < gap.to);
+    character.gaps.some((gap) => gap.kind !== 'quantum' && at > gap.from && at < gap.to);
   let previous = null;
   for (let i = 0; i < 9; i++) {
     const at = unitsAtX(x - i * 5);
@@ -121,7 +122,7 @@ function drawLight(character, x, zoomedOut) {
 // ----- the snap: specks drift off every line that vanishes
 function drawDust() {
   const { animation } = state;
-  if (animation?.id != KEY.snap || animation.progress <= CLIMAX[KEY.snap]) return;
+  if (animation?.id !== KEY.snap || animation.progress <= CLIMAX[KEY.snap]) return;
   const left = Math.max(0, xAt(snapAt));
   const right = Math.min(state.width, xAt(returnAt));
   for (const character of mapCharacters) {
@@ -149,24 +150,34 @@ function drawDust() {
 // ----- four corners that close in on the open event
 function drawFocus(now) {
   const { selected, flare } = state;
-  const node = state.hitNodes.find((n) => n.event == selected);
+  const node = state.hitNodes.find((candidate) => candidate.event === selected);
   if (!node || node.y <= state.railHeight) return;
-  const isFlaring = flare?.event == selected;
-  const closing = isFlaring ? clamp((now - flare.start) / 900, 0, 1) : 1;
+  const sinceFlare = flare?.event === selected ? now - flare.start : Infinity;
+  effectsCtx.fillStyle = selected.nexus ? NEXUS_RED : WHITE_HOT;
+  drawCorners(node, cornerDistance(now, sinceFlare));
+  if (flare?.graph && !options.calm) drawCross(node, sinceFlare / 1000);
+}
+
+// they start far out, then blink gently in place
+function cornerDistance(now, sinceFlare) {
   const blink = options.calm ? 0 : (Math.floor((now / 1000) * 1.5) % 2) * PIXEL;
-  const distance = (1 - smooth(closing)) * 70 + blink;
+  return (1 - smooth(sinceFlare / 900)) * 70 + blink;
+}
+
+function drawCorners(node, distance) {
   const length = 9;
-  effectsCtx.fillStyle = selected.nexus ? '#ff5a36' : '#fff0cf';
   for (const sideX of [-1, 1])
     for (const sideY of [-1, 1]) {
       const x = node.x + sideX * (15 + distance);
-      const y = node.y + sideY * (node.h + 16 + distance);
+      const y = node.y + sideY * (node.halfHeight + 16 + distance);
       effectsCtx.fillRect(sideX < 0 ? x : x - length, y - PIXEL / 2, length, PIXEL);
       effectsCtx.fillRect(x - PIXEL / 2, sideY < 0 ? y : y - length, PIXEL, length);
     }
-  // a nexus event also sends out a cross
-  const seconds = isFlaring && flare.graph ? (now - flare.start) / 1000 : 0;
-  if (options.calm || seconds <= 0 || seconds >= 0.5) return;
+}
+
+// a nexus event also sends out a cross, for half a second
+function drawCross(node, seconds) {
+  if (seconds <= 0 || seconds >= 0.5) return;
   const reach = Math.floor(seconds * 14) * 22;
   effectsCtx.globalAlpha = 0.5 - seconds;
   effectsCtx.fillRect(node.x - reach, node.y - PIXEL, reach * 2, PIXEL * 2);

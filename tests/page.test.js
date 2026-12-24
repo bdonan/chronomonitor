@@ -24,18 +24,19 @@ async function openPage({ width = 1280, height = 800, hash = '' } = {}) {
   // tests shouldn't depend on the network
   await page.route('https://**', (route) => route.abort());
   await page.goto(PAGE + hash);
-  await page.waitForFunction(() => document.querySelector('#ttl').textContent);
+  await page.waitForFunction(() => document.querySelector('#film-title').textContent);
   return { page, errors, close: () => context.close() };
 }
 
 const revealDoomsday = async (page) => {
-  await page.click('#gear');
-  await page.click('#set label:has(#spo)');
-  await page.click('#yes');
+  await page.click('#menu-button');
+  await page.click('#menu label:has(#spoilers)');
+  await page.click('#spoilers-yes');
 };
 const openCast = async (page) => {
-  await page.click('#who');
-  if (await page.isHidden('#pick')) await page.click('#idx .ft [data-f=cast]');
+  await page.click('#find-button');
+  if (await page.isHidden('#cast-panel'))
+    await page.click('#event-panel .panel__tabs [data-tab=cast]');
 };
 
 for (const spoilers of [false, true])
@@ -47,20 +48,22 @@ for (const spoilers of [false, true])
     const stuck = await page.evaluate(() => {
       const byId = (id) => document.getElementById(id);
       const problems = [];
-      const count = document.querySelectorAll('#pl button').length;
+      const count = document.querySelectorAll('#cast-list button').length;
       for (let i = 0; i < count; i++) {
-        const button = document.querySelectorAll('#pl button')[i];
+        const button = document.querySelectorAll('#cast-list button')[i];
         const name = button.textContent;
         button.click();
-        for (let n = 0; n < 200 && !byId('prev').disabled; n++) byId('prev').click();
+        for (let clicks = 0; clicks < 200 && !byId('previous-event').disabled; clicks++)
+          byId('previous-event').click();
         let steps = 0;
-        while (!byId('next').disabled && steps < 200) {
-          byId('next').click();
+        while (!byId('next-event').disabled && steps < 200) {
+          byId('next-event').click();
           steps++;
         }
         if (steps >= 200) problems.push(`${name}: Next never ends`);
-        if (/NaN|undefined/.test(byId('file').textContent)) problems.push(`${name}: bad text`);
-        byId('px').click();
+        if (/NaN|undefined/.test(byId('selected-event').textContent))
+          problems.push(`${name}: bad text`);
+        byId('clear-followed').click();
       }
       return problems;
     });
@@ -82,13 +85,13 @@ test('nothing from Doomsday shows until it is turned on', async () => {
   assert.ok(secrets.length > 5);
 
   await openCast(page);
-  const cast = await page.innerText('#pl');
-  await page.click('#pick .ft [data-f=ev]');
+  const cast = await page.innerText('#cast-list');
+  await page.click('#cast-panel .panel__tabs [data-tab=events]');
   let found = '';
   // an empty tab only lists one Earth, so search for a letter that's in nearly everything
   for (const letter of 'aeiou') {
-    await page.fill('#q', letter);
-    found += await page.innerText('#rows');
+    await page.fill('#event-search', letter);
+    found += await page.innerText('#event-list');
   }
   for (const secret of secrets) {
     assert.ok(!cast.includes(secret), `the cast list gives away "${secret}"`);
@@ -100,7 +103,7 @@ test('nothing from Doomsday shows until it is turned on', async () => {
 test('a link opens its event', async () => {
   const { page, errors, close } = await openPage({ hash: '#into-the-ice' });
   await page.waitForFunction(
-    () => document.querySelector('#evt').textContent == 'Into the ice',
+    () => document.querySelector('#event-title').textContent === 'Into the ice',
   );
   assert.deepEqual(errors, []);
   await close();
@@ -109,25 +112,25 @@ test('a link opens its event', async () => {
 test('it works on a phone, upright and sideways', async () => {
   const { page, errors, close } = await openPage({ width: 390, height: 844 });
   await page.click('#hint button');
-  await page.click('#next');
-  await page.click('#tog');
-  assert.ok(await page.isVisible('#txt'));
+  await page.click('#next-event');
+  await page.click('#card-button');
+  assert.ok(await page.isVisible('#event-text'));
   await page.setViewportSize({ width: 844, height: 390 });
-  await page.click('#next');
-  assert.ok(await page.isVisible('#ttl'));
+  await page.click('#next-event');
+  assert.ok(await page.isVisible('#film-title'));
   assert.deepEqual(errors, []);
   await close();
 });
 
 test('Major events only leads back to the full map', async () => {
   const { page, errors, close } = await openPage();
-  await page.click('#gear');
-  await page.click('#set label:has(#maj)');
-  await page.click('#who');
-  await page.fill('#q', 'Quicksilver');
-  await page.click('#rows button');
+  await page.click('#menu-button');
+  await page.click('#menu label:has(#major-only)');
+  await page.click('#find-button');
+  await page.fill('#event-search', 'Quicksilver');
+  await page.click('#event-list button');
   await page.waitForFunction(() =>
-    document.querySelector('#who').textContent.includes('Quicksilver'),
+    document.querySelector('#find-button').textContent.includes('Quicksilver'),
   );
   assert.deepEqual(errors, []);
   await close();

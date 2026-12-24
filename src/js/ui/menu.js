@@ -7,9 +7,9 @@ import { byId } from './dom.js';
 import { clack } from './sound.js';
 
 export function openMenu(open) {
-  if (!open) byId('sure').hidden = true;
-  byId('set').hidden = !open;
-  byId('gear').setAttribute('aria-expanded', open);
+  if (!open) byId('spoiler-question').hidden = true;
+  byId('menu').hidden = !open;
+  byId('menu-button').setAttribute('aria-expanded', open);
 }
 
 // start again with some choices changed, and everything else as it is now
@@ -18,20 +18,20 @@ export const rebuild = (changes) =>
     spoilers: options.spoilers,
     majorOnly: options.majorOnly,
     followed: [...state.followed],
-    still: !byId('mot').checked,
-    sound: byId('snd').checked,
+    still: !byId('moving-effects').checked,
+    sound: byId('sound').checked,
     ...changes,
   });
 
 export function initMenu() {
-  byId('gear').onclick = () => {
+  byId('menu-button').onclick = () => {
     clack();
-    openMenu(byId('set').hidden);
+    openMenu(byId('menu').hidden);
   };
   addEventListener(
     'pointerdown',
     (e) => {
-      if (!e.target.closest('#set,#gear')) openMenu(false);
+      if (!e.target.closest('#menu, #menu-button')) openMenu(false);
     },
     { capture: true, signal: lifetime.signal },
   );
@@ -40,7 +40,7 @@ export function initMenu() {
 }
 
 function initChoices() {
-  const effects = byId('mot');
+  const effects = byId('moving-effects');
   effects.checked = !options.calm;
   effects.disabled = systemCalm; // the system setting wins
   effects.onchange = () => {
@@ -48,10 +48,10 @@ function initChoices() {
     save('tl-still', effects.checked ? '0' : '1');
     rebuild({ go: state.selected.id });
   };
-  const sound = byId('snd');
+  const sound = byId('sound');
   if (options.restored) sound.checked = options.restored.sound;
   sound.onchange = clack;
-  const major = byId('maj');
+  const major = byId('major-only');
   major.checked = options.majorOnly;
   major.onchange = () => {
     clack();
@@ -61,8 +61,8 @@ function initChoices() {
 
 // showing Doomsday takes a second yes. Hiding it again doesn't
 function initSpoilerChoice() {
-  const spoilers = byId('spo');
-  const question = byId('sure');
+  const spoilers = byId('spoilers');
+  const question = byId('spoiler-question');
   spoilers.checked = options.spoilers;
   spoilers.onchange = () => {
     clack();
@@ -73,15 +73,15 @@ function initSpoilerChoice() {
     spoilers.checked = false;
     question.hidden = !question.hidden;
     if (question.hidden) return;
-    byId('no').focus();
+    byId('spoilers-no').focus();
     question.scrollIntoView({ block: 'nearest' });
   };
-  byId('no').onclick = () => {
+  byId('spoilers-no').onclick = () => {
     clack();
     question.hidden = true;
     spoilers.focus();
   };
-  byId('yes').onclick = () => {
+  byId('spoilers-yes').onclick = () => {
     clack();
     rebuild({ spoilers: true });
   };

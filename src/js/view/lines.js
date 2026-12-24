@@ -12,7 +12,7 @@ import { clamp, mix, smooth } from '../util.js';
 import { blendY, overviewY, rowHeight, unitsAtX, xAt } from './camera.js';
 import { PIXEL } from './canvas.js';
 export const jitter = (earthIndex, at) =>
-  (earthIndex == mainEarth ? 1.5 : 1) *
+  (earthIndex === mainEarth ? 1.5 : 1) *
   (Math.sin(at * 0.83 + earthIndex * 2) * 2.1 +
     Math.sin(at * 2.3 + earthIndex) * 1.3 +
     Math.sin(at * 5.9 + earthIndex * 3) * 0.8);
@@ -22,14 +22,9 @@ export const eventY = (event) =>
     event.laneCenter,
   );
 function homeY(character, at) {
-  let earthIndex = character.earthIndex;
-  let lane = character.lane;
-  for (const move of character.moves)
-    if (at > move.at) {
-      earthIndex = move.to;
-      lane = move.lane;
-    }
-  const spread = rowHeight(earthIndex) * (earthIndex == mainEarth ? 0.15 : 0.14);
+  let { earthIndex, lane } = character;
+  for (const move of character.moves) if (at > move.at) ({ to: earthIndex, lane } = move);
+  const spread = rowHeight(earthIndex) * (earthIndex === mainEarth ? 0.15 : 0.14);
   const overview =
     overviewY(earthIndex, at) +
     jitter(earthIndex, at) +
@@ -74,9 +69,9 @@ export function placeMeetings(character) {
 const timeBetween = (first, second) => second.at - first.at - first.hold;
 
 function isAwayFromHome(character, event) {
-  let home = character.earthIndex;
+  let { earthIndex: home } = character;
   for (const move of character.moves) if (event.at > move.at) home = move.to;
-  return event.earthIndex != home || character.moves.some((move) => move.at == event.at);
+  return event.earthIndex !== home || character.moves.some((move) => move.at === event.at);
 }
 
 // Between two events: 1 is go home, 0 is cut straight across, and in between is a blend
@@ -88,7 +83,7 @@ function homingBetween(character, meeting, next) {
   if (inGap) return 1;
   const { detail } = state;
   const gap = timeBetween(event, next.event) * state.scale;
-  const abroad = next.event.earthIndex != event.earthIndex || (meeting.far && next.far);
+  const abroad = next.event.earthIndex !== event.earthIndex || (meeting.far && next.far);
   if (abroad) return smooth((gap - mix(40, 420, detail)) / mix(40, 260, detail));
   const room = (meeting.reach + next.reach) * state.scale;
   return 1 - (1 - smooth((gap / room - 0.42) / 0.6)) * detail;
@@ -102,7 +97,7 @@ function addTrips(character, meeting, previous, next) {
   if (far && !cameStraight)
     character.trips.push({ from: event.at - meeting.before, to: event.at });
   if (meeting.homing < 0.5) {
-    if (next.event.earthIndex != event.earthIndex)
+    if (next.event.earthIndex !== event.earthIndex)
       character.trips.push({ from: end, to: next.event.at });
   } else if (far) character.trips.push({ from: end, to: end + meeting.after });
 }
@@ -129,51 +124,49 @@ export function findDetours(character) {
       : meeting.event.at + meeting.event.hold + meeting.after,
   ]);
   if (character.stone || state.detail < 0.35) return;
-  const from = unitsAtX(-160);
-  const to = unitsAtX(state.width + 160);
-  const nearby = events.filter(
-    (event) =>
-      event.at > from &&
-      event.at < to &&
-      event.at >= character.from &&
-      event.at <= character.to &&
-      !event.everyone.includes(character.id) &&
-      !character.mapEvents.some((meeting) => meeting.at == event.at),
-  );
-  for (const event of nearby) {
-    const shift =
-      pushClear(character, flowY(character, event.at), event) *
-      smooth((state.detail - 0.35) / 0.4);
-    if (Math.abs(shift) < 0.5) continue;
-    const room = Math.max(64, Math.abs(shift) * 1.5) / state.scale;
-    let before = room;
-    let after = room;
-    for (const meeting of character.meetings) {
-      const z = meeting.event.at;
-      if (z < event.at) before = Math.min(before, event.at - z - meeting.event.hold);
-      else after = Math.min(after, z - event.at);
-    }
-    character.detours.push({
-      at: event.at,
-      hold: event.hold,
-      shift,
-      before,
-      after,
-    });
-  }
-  character.detours.sort((x, y) => x.at - y.at);
+  character.detours = eventsPassedBy(character)
+    .map((event) => detourAround(character, event))
+    .filter(({ shift }) => Math.abs(shift) >= 0.5)
+    .sort((a, b) => a.at - b.at);
   character.busy = character.busy
     .concat(
-      character.detours.map((meeting) => [
-        meeting.at - meeting.before,
-        meeting.at + meeting.hold + meeting.after,
-      ]),
+      character.detours.map(({ at, hold, before, after }) => [at - before, at + hold + after]),
     )
-    .sort((x, y) => x[0] - y[0]);
-  // two detours to opposite sides share the room between them
-  for (let i = 1; i < character.detours.length; i++) {
-    const first = character.detours[i - 1];
-    const second = character.detours[i];
+    .sort((a, b) => a[0] - b[0]);
+  shareRoom(character.detours);
+}
+
+// events on screen during their life that they have no part in
+function eventsPassedBy(character) {
+  const from = Math.max(unitsAtX(-160), character.from);
+  const to = Math.min(unitsAtX(state.width + 160), character.to);
+  return events.filter(
+    (event) =>
+      event.at >= from &&
+      event.at <= to &&
+      !event.everyone.includes(character.id) &&
+      !character.mapEvents.some((own) => own.at === event.at),
+  );
+}
+
+function detourAround(character, event) {
+  const { at, hold } = event;
+  const push = pushClear(character, flowY(character, at), event);
+  const shift = push * smooth((state.detail - 0.35) / 0.4);
+  let before = Math.max(64, Math.abs(shift) * 1.5) / state.scale;
+  let after = before;
+  // not into the meetings on either side
+  for (const { event: own } of character.meetings)
+    if (own.at < at) before = Math.min(before, at - own.at - own.hold);
+    else after = Math.min(after, own.at - at);
+  return { at, hold, shift, before, after };
+}
+
+// two detours to opposite sides share the room between them
+function shareRoom(detours) {
+  for (let i = 1; i < detours.length; i++) {
+    const first = detours[i - 1];
+    const second = detours[i];
     const gap = second.at - first.at;
     const needed = first.after + second.before;
     if (first.shift * second.shift > 0 || gap >= needed) continue;
@@ -182,20 +175,20 @@ export function findDetours(character) {
   }
 }
 
+// 1 from start to end, easing to 0 over the time before and after
+const closeness = (at, start, end, { before, after }) => {
+  if (at < start) return smooth((at - start + before) / before);
+  return at > end ? smooth(1 - (at - end) / after) : 1;
+};
+
 const detourOffset = (character, at) => {
   if (!character.detours) return 0;
   let up = 0;
   let down = 0;
   for (const detour of character.detours) {
-    const amount =
-      at < detour.at
-        ? smooth((at - detour.at + detour.before) / detour.before)
-        : at > detour.at + detour.hold
-          ? smooth(1 - (at - detour.at - detour.hold) / detour.after)
-          : 1;
-    const shift = detour.shift * amount;
-    if (shift > up) up = shift;
-    if (shift < down) down = shift;
+    const amount = closeness(at, detour.at, detour.at + detour.hold, detour);
+    up = Math.max(up, detour.shift * amount);
+    down = Math.min(down, detour.shift * amount);
   }
   return up + down;
 };
@@ -241,12 +234,7 @@ function flowY(character, at) {
         1 - (1 - meeting.homing) * Math.min(meeting.strength, next.strength),
       ];
     if (at < start - meeting.before || at > end + meeting.after) continue;
-    const pull =
-      at < start
-        ? smooth((at - start + meeting.before) / meeting.before)
-        : at > end
-          ? smooth(1 - (at - end) / meeting.after)
-          : 1;
+    const pull = closeness(at, start, end, meeting);
     y = mix(y, eventY(meeting.event) + meeting.offset, pull * meeting.strength);
   }
   return hop ? mix(hop[0], y, hop[1]) : y;
@@ -262,7 +250,7 @@ export function linePath(character, from, to, wavy) {
   const start = xAt(from);
   const width = xAt(to) - start;
   let onScreen = false;
-  pointsBetween(character, left, right, from, to, wavy).forEach((x, i) => {
+  pointsBetween(character, { from, to, left, right, wavy }).forEach((x, i) => {
     let y = lineY(character, unitsAtX(x));
     if (wavy) {
       // the Quantum Realm: ripples that slow down along the way
@@ -279,20 +267,14 @@ export function linePath(character, from, to, wavy) {
 
 // Where to work out the line's height. Zoomed in, a line is flat unless it's near a
 // meeting, so only those parts need more than their two ends.
-function pointsBetween(character, left, right, from, to, wavy) {
+function pointsBetween(character, { from, to, left, right, wavy }) {
   const step = wavy ? 1.5 : PIXEL * 2.5;
-  const worldsStandStill =
-    character.earthIndex > battleworld || to < mergeFrom || from > mergeTo;
-  const mostlyFlat = state.detail > 0.999 && !wavy && !character.stone && worldsStandStill;
-  const stretches = mostlyFlat
-    ? character.busy
-        .map(([a, b]) => [Math.max(left, xAt(a)), Math.min(right, xAt(b))])
-        .filter(([a, b]) => b > a)
-    : [[left, right]];
+  const mostlyFlat = !wavy && isMostlyFlat(character, from, to);
   const points = mostlyFlat ? [left, right] : [];
-  for (const [a, b] of stretches) {
-    for (let x = a; x < b; x += step) points.push(x);
-    points.push(b);
+  const stretches = mostlyFlat ? busyStretches(character, left, right) : [[left, right]];
+  for (const [start, end] of stretches) {
+    for (let x = start; x < end; x += step) points.push(x);
+    points.push(end);
   }
   for (const event of character.mapEvents)
     for (const at of [event.at, event.at + event.hold]) {
@@ -301,3 +283,13 @@ function pointsBetween(character, left, right, from, to, wavy) {
     }
   return points.sort((a, b) => a - b);
 }
+
+function isMostlyFlat({ stone, earthIndex }, from, to) {
+  const worldsStandStill = earthIndex > battleworld || to < mergeFrom || from > mergeTo;
+  return state.detail > 0.999 && !stone && worldsStandStill;
+}
+
+const busyStretches = ({ busy }, left, right) =>
+  busy
+    .map(([start, end]) => [Math.max(left, xAt(start)), Math.min(right, xAt(end))])
+    .filter(([start, end]) => end > start);

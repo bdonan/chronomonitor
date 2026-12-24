@@ -21,6 +21,7 @@ import { lineCtx } from './canvas.js';
 import { hasFollowed, leadEarth } from './emphasis.js';
 import { jitter } from './lines.js';
 import { drawTwig, strokeGlow } from './paint.js';
+import { REDLINE_RED } from './colors.js';
 
 const COLORS = {
   battleworld: { line: '#3dff95' },
@@ -29,57 +30,64 @@ const COLORS = {
   other: { line: '#e0a058', branch: '#e8b06a' },
 };
 
-export const redlineGap = (index) => rowHeight(index) * (index == mainEarth ? 0.42 : 0.36);
+export const redlineGap = (index) => rowHeight(index) * (index === mainEarth ? 0.42 : 0.36);
 
 export function drawEarthLines() {
   const alpha = 1 - smooth(state.detail / 0.55);
   if (alpha < 0.02) return;
   // on opening, the lines are drawn from left to right
-  const edge = state.animation?.id == 'boot' ? xAt(drawnUntil()) : 1e9;
+  const edge = state.animation?.id === 'boot' ? xAt(drawnUntil()) : 1e9;
   earths.forEach((earth, index) => drawEarth(earth, index, alpha, edge));
 }
 
 function drawEarth(earth, index, alpha, edge) {
-  const own = events.filter((event) => event.earthIndex == index);
+  const own = events.filter((event) => event.earthIndex === index);
   if (!own.length) return;
   const end = endOf(earth, index);
   const left = Math.max(xAt(startOf(earth, index, own)), -5);
   const right = Math.min(xAt(end), state.width + 5, edge);
   if (right <= left) return;
 
-  const leading = index == leadEarth();
-  let strength = leading ? 1 : 0.3;
-  if (earth.erased && !leading) strength = 0.4;
-  if (state.following) strength = 0.2;
+  const leading = index === leadEarth();
   const line = {
     earth,
     index,
     leading,
-    strength,
+    strength: strengthOf(earth, leading),
     alpha,
     edge,
     y: (x) => overviewY(index, unitsAtX(x)) + jitter(index, unitsAtX(x)),
   };
-  if (leading && !earth.erased && !state.following && index != battleworld) drawRedlines(line);
+  if (hasRedlines(line)) drawRedlines(line);
   drawBranches(line, own);
   drawMainLine(line, left, right);
   if (options.spoilers && !state.following && earth.destroyedAt) drawDestruction(line, end);
-  if (index == battleworld) drawStrands(line, left, right);
+  if (index === battleworld) drawStrands(line, left, right);
 }
 
+// the Earth of the open event is bright, and all of them step back for whoever is followed
+const strengthOf = (earth, leading) => {
+  if (state.following) return 0.2;
+  if (leading) return 1;
+  return earth.erased ? 0.4 : 0.3;
+};
+
+const hasRedlines = ({ earth, index, leading }) =>
+  leading && !earth.erased && !state.following && index !== battleworld;
+
 const startOf = (earth, index, own) => {
-  if (index == mainEarth) return -1e3;
-  return Math.min(...own.map((event) => event.at)) - (earth.id == '838' ? 1.6 : 0);
+  if (index === mainEarth) return -1e3;
+  return Math.min(...own.map((event) => event.at)) - (earth.id === '838' ? 1.6 : 0);
 };
 
 const endOf = (earth, index) => {
   if (earth.endsAt) return unitsAt(earth.endsAt);
-  if (!options.spoilers || index == battleworld) return lastUnit;
+  if (!options.spoilers || index === battleworld) return lastUnit;
   return unitsAt(earth.destroyedAt || 2028.99);
 };
 
 const colorsFor = ({ earth, index, leading }) => {
-  if (index == battleworld) return COLORS.battleworld;
+  if (index === battleworld) return COLORS.battleworld;
   if (earth.erased) return COLORS.erased;
   return leading ? COLORS.leading : COLORS.other;
 };
@@ -102,7 +110,7 @@ function drawRedlines({ index, alpha }) {
       path.moveTo(x, top);
       path.lineTo(x + 7, top);
     }
-    lineCtx.strokeStyle = '#ff3a1c';
+    lineCtx.strokeStyle = REDLINE_RED;
     lineCtx.globalAlpha = 0.85 * alpha;
     lineCtx.lineWidth = 1.3;
     lineCtx.stroke(path);
@@ -111,32 +119,35 @@ function drawRedlines({ index, alpha }) {
 }
 
 function drawBranches(line, own) {
-  const { index, leading, strength, alpha, edge } = line;
-  for (const event of own) {
-    if (!event.nexus || (state.following && !hasFollowed(event))) continue;
+  const isShown = (event) => event.nexus && (!state.following || hasFollowed(event));
+  for (const event of own.filter(isShown)) {
     const x = xAt(event.at);
-    const growth = clamp((edge - x) / 160, 0, 1);
-    if (x < -90 || x > state.width + 20 || !growth) continue;
-    const { shape } = event.nexus;
-    const up = (shape + (noise(shape, 9) < 0.25 ? 1 : 0)) % 2 == 0;
-    drawTwig(x, line.y(x), {
-      direction: up ? -1 : 1,
-      length: (redlineGap(index) * 1.4 * growth) / 0.62,
-      seed: shape + index * 50 + 3,
-      rootColor: colorsFor(line).branch || COLORS.other.branch,
-      tipColor: '#ff3a1c',
-      width: (leading ? 3 : 1.7) * (event == state.selected ? 1.35 : 1),
-      alpha: alpha * (state.following ? 1 : strength),
-      sideTwigs: leading,
-    });
+    const growth = clamp((line.edge - x) / 160, 0, 1);
+    if (x >= -90 && x <= state.width + 20 && growth) drawBranch(line, event, x, growth);
   }
+}
+
+function drawBranch(line, event, x, growth) {
+  const { index, leading, strength, alpha } = line;
+  const { shape } = event.nexus;
+  const up = (shape + (noise(shape, 9) < 0.25 ? 1 : 0)) % 2 === 0;
+  drawTwig(x, line.y(x), {
+    direction: up ? -1 : 1,
+    length: (redlineGap(index) * 1.4 * growth) / 0.62,
+    seed: shape + index * 50 + 3,
+    rootColor: colorsFor(line).branch || COLORS.other.branch,
+    tipColor: REDLINE_RED,
+    width: (leading ? 3 : 1.7) * (event === state.selected ? 1.35 : 1),
+    alpha: alpha * (state.following ? 1 : strength),
+    sideTwigs: leading,
+  });
 }
 
 function drawMainLine(line, left, right) {
   const { index, leading, strength, alpha } = line;
   // on Earth-616 the line is thinner while half of everyone is gone
   const stretches =
-    index == mainEarth
+    index === mainEarth
       ? [
           { from: left, to: clamp(xAt(snapAt), left, right) },
           {
@@ -149,7 +160,7 @@ function drawMainLine(line, left, right) {
       : [{ from: left, to: right }];
   let width = leading ? 3 : 1.7;
   let halo = leading ? 1 : 0.35;
-  if (index == battleworld) {
+  if (index === battleworld) {
     width = 4.2;
     halo = 0.12;
   }
@@ -159,12 +170,12 @@ function drawMainLine(line, left, right) {
     for (let x = from; x < to; x += 3) path.lineTo(x, line.y(x));
     path.lineTo(to, line.y(to));
     state.halo = halo;
-    strokeGlow(
-      path,
-      colorsFor(line).line,
-      width * (thin ? 0.6 : 1),
-      alpha * (thin ? 0.65 : 1) * (index == battleworld && !state.following ? 1 : strength),
-    );
+    strokeGlow(path, {
+      color: colorsFor(line).line,
+      width: width * (thin ? 0.6 : 1),
+      alpha:
+        alpha * (thin ? 0.65 : 1) * (index === battleworld && !state.following ? 1 : strength),
+    });
   }
   state.halo = 1;
 }
@@ -209,14 +220,14 @@ function drawStrands({ index, alpha }, left, right) {
   const radius = rowHeight(index) * 0.27;
   const start = xAt(mergeEnd);
   state.halo = 0;
-  strandColors.forEach((color, n) => {
+  strandColors.forEach((color, strandIndex) => {
     const path = new Path2D();
     for (let x = left; x <= right; x += 3) {
       const opening = smooth((x - left) / 70);
-      const wave = Math.sin((x - start) / (17 + n * 2.6) + n * 1.9);
+      const wave = Math.sin((x - start) / (17 + strandIndex * 2.6) + strandIndex * 1.9);
       path.lineTo(x, overviewY(index, unitsAtX(x)) + wave * radius * opening);
     }
-    strokeGlow(path, color, 1.7, alpha * (state.following ? 0.3 : 1) * 0.8);
+    strokeGlow(path, { color, width: 1.7, alpha: alpha * (state.following ? 0.3 : 1) * 0.8 });
   });
   state.halo = 1;
 }

@@ -12,7 +12,7 @@ import { showEvent } from './show-event.js';
 // a frame with an address of its own, so it needs the address people know it by.
 const CLAUDE_COPY = 'https://claude.ai/artifact/WqoRjzb6rhWeTYicYCzX2V';
 const pageAddress = () =>
-  window.top == window.self && location.protocol.startsWith('http')
+  window.top === window.self && location.protocol.startsWith('http')
     ? location.href.split('#')[0]
     : CLAUDE_COPY;
 
@@ -21,7 +21,7 @@ let ownHash = '';
 
 export function setLink(event) {
   const hash = `#${slugOf(event)}`;
-  if (location.hash == hash) return;
+  if (location.hash === hash) return;
   ownHash = hash;
   try {
     location.replace(hash);
@@ -32,22 +32,22 @@ export function setLink(event) {
 
 export const eventInLink = () =>
   location.hash.length > 1 &&
-  [...events, ...tvaStops, ...heistStops].find((e) => `#${slugOf(e)}` == location.hash);
+  [...events, ...tvaStops, ...heistStops].find((e) => `#${slugOf(e)}` === location.hash);
 
 export function initLinks() {
   addEventListener(
     'hashchange',
     () => {
-      if (location.hash == ownHash) return;
+      if (location.hash === ownHash) return;
       const event = eventInLink();
-      if (!event || event == state.selected) return;
+      if (!event || event === state.selected) return;
       if (state.following && !hasFollowed(event)) setFollowed([]);
       showEvent(event, true);
     },
     { signal: lifetime.signal },
   );
 
-  const copy = byId('copy');
+  const copy = byId('copy-link');
   const say = (text) => {
     copy.textContent = text;
     setTimeout(() => {

@@ -1,0 +1,93 @@
+/* The square orange keys */
+.key {
+  display: grid;
+  place-items: center;
+  min-width: var(--key-size);
+  height: var(--key-size);
+  padding: 0 10px;
+  border: 2px solid var(--orange);
+  border-radius: 2px;
+  background: var(--screen);
+  color: var(--glow);
+  font-size: 26px;
+  line-height: 1;
+
+  &:hover {
+    background: var(--hover);
+  }
+
+  &:active,
+  &[aria-pressed='true'] {
+    background: var(--orange);
+    color: var(--on-orange);
+  }
+}
+
+.key--primary {
+  background: var(--orange);
+  color: var(--on-orange);
+
+  &:hover {
+    background: var(--orange);
+  }
+}
+
+/* sizes, by what's written on them */
+.key--word {
+  font-size: 22px;
+}
+
+.key--tab {
+  font-size: 21px;
+}
+
+.key--small {
+  padding: 0 4px;
+  font-size: 19px;
+}
+
+.key--symbol {
+  font-size: 38px;
+}
+
+.key--close {
+  font-size: 28px;
+}
+
+/* pinching does the same on a phone */
+.key--big-screen {
+  @media (width <= 900px), (height <= 520px) {
+    display: none;
+  }
+}
+
+/* an icon that also gets its name when there's room */
+.key__label {
+  display: none;
+  font-size: 21px;
+}
+
+@media (width >= 1240px) and (height >= 521px) {
+  .key--labelled {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .key__label {
+    display: inline;
+  }
+}
+
+.key-group {
+  display: flex;
+  gap: 6px;
+}
+
+.icon {
+  flex: none;
+  width: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.6;
+}

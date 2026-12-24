@@ -4,7 +4,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 
-const path = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
+const path = (file) => fileURLToPath(new URL(`../${file}`, import.meta.url));
 
 const bundle = async (entry, options = {}) => {
   const result = await build({
@@ -37,7 +37,7 @@ export async function buildPage({ minify = true, extra = '' } = {}) {
   return page.length;
 }
 
-if (process.argv[1] == fileURLToPath(import.meta.url)) {
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const size = await buildPage();
   console.log(`dist/index.html, ${Math.round(size / 1024)} KB`);
 }

@@ -59,7 +59,7 @@ export const data = {
   events: withEarth(eventsByEarth),
   characters: [
     ...withEarth(charactersByEarth),
-    ...tvaCharacters.map((c) => ({ ...c, earth: 'tva' })),
+    ...tvaCharacters.map((character) => ({ ...character, earth: 'tva' })),
   ],
   stones,
   tvaStops,

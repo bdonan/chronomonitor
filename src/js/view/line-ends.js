@@ -10,6 +10,7 @@ import { ctx } from './canvas.js';
 import { isLit, lineAlpha, lineColor } from './emphasis.js';
 import { lineY } from './lines.js';
 import { drawLabel } from './paint.js';
+import { NEXUS_RED, WHITE_HOT } from './colors.js';
 
 const CROSS = ['#...#', '.#.#.', '..#..', '.#.#.', '#...#'];
 const ARROW = ['..#..', '...#.', '#####', '...#.', '..#..'];
@@ -46,7 +47,7 @@ function visibleEnds() {
 
 // clear of the last event, so the symbol isn't hidden behind it
 function placeEnd({ character, at }) {
-  const last = character.meetings.filter((m) => m.event.at <= at + 1e-6).pop();
+  const last = character.meetings.filter((meeting) => meeting.event.at <= at + 1e-6).pop();
   const x = Math.max(xAt(at), last ? xAt(last.event.at) + 26 : xAt(at));
   return { x, y: lineY(character, at) };
 }
@@ -58,12 +59,12 @@ export function drawLineEnds() {
     ctx.fillRect(xAt(at), y - 1, x - xAt(at), 3);
     ctx.fillStyle = '#160a03';
     ctx.fillRect(x - 8, y - 8, 17, 17);
-    ctx.fillStyle = isLit(character) ? '#fff0cf' : lineColor(character);
-    if (kind == 'erased') ctx.fillStyle = '#ff5a36';
-    SYMBOLS[kind].forEach((row, j) =>
+    ctx.fillStyle = isLit(character) ? WHITE_HOT : lineColor(character);
+    if (kind === 'erased') ctx.fillStyle = NEXUS_RED;
+    SYMBOLS[kind].forEach((row, rowIndex) =>
       [...row].forEach((dot, i) => {
-        if (dot == '#')
-          ctx.fillRect(Math.round(x - 7 + i * 3), Math.round(y - 7 + j * 3), 3, 3);
+        if (dot === '#')
+          ctx.fillRect(Math.round(x - 7 + i * 3), Math.round(y - 7 + rowIndex * 3), 3, 3);
       }),
     );
     ctx.globalAlpha = 1;
@@ -73,7 +74,7 @@ export function drawLineEnds() {
 export function drawLineEndLabels() {
   for (const { character, at, kind, x, y } of visibleEnds()) {
     if (!isLit(character)) continue;
-    const text = kind == 'died' ? `${nameAt(character, at)} dies` : ENDING_LABELS[kind];
-    drawLabel(text, x + 13, y + 5, '#fff0cf', 17);
+    const text = kind === 'died' ? `${nameAt(character, at)} dies` : ENDING_LABELS[kind];
+    drawLabel(text, x + 13, y + 5, { color: WHITE_HOT, size: 17 });
   }
 }

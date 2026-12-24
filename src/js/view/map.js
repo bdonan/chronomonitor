@@ -44,6 +44,7 @@ import { findDetours, placeMeetings } from './lines.js';
 import { drawLinks } from './links.js';
 import { meetingGradient, stampLines, strokeStretch } from './paint.js';
 import { drawRail } from './tva-rail.js';
+import { WHITE_HOT } from './colors.js';
 
 export function drawMap() {
   state.drawFrame = 0;
@@ -63,7 +64,7 @@ export function drawMap() {
   drawBlipYears();
   mapCharacters.forEach(placeMeetings);
   mapCharacters.forEach(findDetours);
-  const alphas = new Map(mapCharacters.map((c) => [c, lineAlpha(c)]));
+  const alphas = new Map(mapCharacters.map((character) => [character, lineAlpha(character)]));
   drawCharacterLines(alphas);
   drawEarthLines();
   shadeBattleworld();
@@ -133,7 +134,7 @@ function drawBlipYears() {
     blendY(overviewY(mainEarth + 0.5, snapAt), bandStart + bandHeight(mainEarth, snapAt)),
   );
   if (right <= left || bottom <= top) return;
-  const snapping = setPieceProgress() != null && state.animation.id != KEY.blipReturn;
+  const snapping = setPieceProgress() != null && state.animation.id !== KEY.blipReturn;
   ctx.globalAlpha = snapping ? smooth((state.animation.progress - CLIMAX[KEY.snap]) / 0.5) : 1;
   ctx.fillStyle = '#080301b0';
   ctx.fillRect(left, top, right - left, bottom - top);
@@ -155,69 +156,91 @@ function drawCharacterLines(alphas) {
 
 function drawCharacterLine(character, alpha) {
   const lit = isLit(character);
-  const plain = lineColor(character);
   state.halo = lit ? Math.max(state.detail, state.following ? 1 : 0) : 0;
-  const color =
-    lit && state.detail > 0.3 && !character.stone ? meetingGradient(character, plain) : plain;
-  const emphasis = state.followed.size > 1 ? 1.15 : 1.4;
-  const width =
-    mix(0.9, lit ? 2.5 : 1.5, state.detail) * (state.followed.has(character.id) ? emphasis : 1);
+  const look = {
+    color: strandColor(character, lit),
+    width: strandWidth(character, lit),
+    alpha,
+  };
   const end = Math.min(character.to, drawnUntil(character));
 
-  let from = character.from;
+  let { from } = character;
   for (const gap of character.gaps) {
     if (gap.to <= from) continue; // over before their line begins
-    strokeStretch(character, from, Math.min(gap.from, end), color, width, alpha);
-    drawGap(character, gap, Math.min(gap.to, end), color, width, alpha);
+    strokeStretch(character, { ...look, from, to: Math.min(gap.from, end) });
+    drawGap(character, gap, Math.min(gap.to, end), look);
     from = gap.to;
   }
   // thinner once their story has caught up with the films
-  const fadeFrom =
-    character.stone || character.lastSeen == null ? 1e9 : character.lastSeen + 40 / state.scale;
+  const isEndless = character.stone || character.lastSeen == null;
+  const fadeFrom = isEndless ? 1e9 : character.lastSeen + 40 / state.scale;
   if (Math.min(end, fadeFrom) > from)
-    strokeStretch(character, from, Math.min(end, fadeFrom), color, width, alpha);
+    strokeStretch(character, { ...look, from, to: Math.min(end, fadeFrom) });
   if (end > Math.max(from, fadeFrom))
-    strokeStretch(character, Math.max(from, fadeFrom), end, color, width * 0.6, alpha * 0.6);
+    strokeStretch(character, {
+      ...thinner(look, 0.6, 0.6),
+      from: Math.max(from, fadeFrom),
+      to: end,
+    });
 }
+
+function strandColor(character, lit) {
+  const color = lineColor(character);
+  const glows = lit && state.detail > 0.3 && !character.stone;
+  return glows ? meetingGradient(character, color) : color;
+}
+
+function strandWidth(character, lit) {
+  const width = mix(0.9, lit ? 2.5 : 1.5, state.detail);
+  if (!state.followed.has(character.id)) return width;
+  return width * (state.followed.size > 1 ? 1.15 : 1.4);
+}
+
+const thinner = (look, width, alpha) => ({
+  ...look,
+  width: look.width * width,
+  alpha: look.alpha * alpha,
+});
 
 const INVISIBLE_GAPS = ['gone', 'captive', 'past'];
 
-function drawGap(character, gap, to, color, width, alpha) {
+function drawGap(character, gap, to, look) {
   if (INVISIBLE_GAPS.includes(gap.kind)) return;
-  if (gap.kind == 'quantum') {
-    strokeStretch(character, gap.from, to, color, width * 0.7, alpha, null, true);
-    return;
-  }
-  if (gap.kind != 'blip') {
-    const dots = [PIXEL, PIXEL * 4];
-    strokeStretch(character, gap.from, to, color, width * 0.7, alpha * 0.5, dots);
-    return;
-  }
+  const stretch = { from: gap.from, to };
+  if (gap.kind === 'blip') {
+    strokeStretch(character, { ...stretch, ...dustLook(character, look) });
+    drawReturnPulse(character, gap, look);
+  } else if (gap.kind === 'quantum')
+    strokeStretch(character, { ...stretch, ...thinner(look, 0.7, 1), wavy: true });
+  else
+    strokeStretch(character, {
+      ...stretch,
+      ...thinner(look, 0.7, 0.5),
+      dash: [PIXEL, PIXEL * 4],
+    });
+}
+
+// a solid line breaking up into dots
+function dustLook(character, look) {
   const dust = dustAmount(character);
-  const dots = dust ? [PIXEL * mix(9, 1, Math.sqrt(dust)), PIXEL * mix(1.5, 5, dust)] : null;
-  strokeStretch(
-    character,
-    gap.from,
-    to,
-    color,
-    width * mix(1, 0.7, dust),
-    alpha * mix(1, 0.42, dust),
-    dots,
-  );
-  // a pulse runs along the gap just before everyone comes back
+  return {
+    ...thinner(look, mix(1, 0.7, dust), mix(1, 0.42, dust)),
+    dash: dust ? [PIXEL * mix(9, 1, Math.sqrt(dust)), PIXEL * mix(1.5, 5, dust)] : null,
+  };
+}
+
+// it runs along the gap just before everyone comes back
+function drawReturnPulse(character, gap, look) {
   const { animation } = state;
   const climax = CLIMAX[KEY.blipReturn];
-  if (animation?.id == KEY.blipReturn && animation.progress < climax) {
-    const x = mix(-40, xAt(returnAt), (animation.progress / climax) ** 1.6);
-    strokeStretch(
-      character,
-      Math.max(gap.from, unitsAtX(x - 130)),
-      Math.min(gap.to, unitsAtX(x)),
-      '#fff0cf',
-      width * 1.3,
-      alpha,
-    );
-  }
+  if (animation?.id !== KEY.blipReturn || animation.progress >= climax) return;
+  const x = mix(-40, xAt(returnAt), (animation.progress / climax) ** 1.6);
+  strokeStretch(character, {
+    ...thinner(look, 1.3, 1),
+    from: Math.max(gap.from, unitsAtX(x - 130)),
+    to: Math.min(gap.to, unitsAtX(x)),
+    color: WHITE_HOT,
+  });
 }
 
 function shadeBattleworld() {
@@ -235,7 +258,7 @@ function drawSnapFlash() {
   if (progress <= 0 || progress >= 1) return;
   const width = 2 + Math.round(progress * 5) * 2;
   ctx.globalAlpha = (1 - progress) * 0.7;
-  ctx.fillStyle = '#fff0cf';
+  ctx.fillStyle = WHITE_HOT;
   ctx.fillRect(xAt(animation.at) - width / 2, state.railHeight, width, mapHeight());
   ctx.globalAlpha = 1;
 }

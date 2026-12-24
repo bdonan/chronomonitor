@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const path = (p) => fileURLToPath(new URL(`../data/${p}`, import.meta.url));
+const path = (file) => fileURLToPath(new URL(`../data/${file}`, import.meta.url));
 
 export function readData() {
   const problems = [];

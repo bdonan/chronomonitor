@@ -8,41 +8,43 @@ import { mergeEnd, xAt } from './camera.js';
 import { bloomLayers, ctx, lineCanvas, lineCtx, trailCtx } from './canvas.js';
 import { isLit } from './emphasis.js';
 import { linePath } from './lines.js';
-export const drawBloom = (x, y, rx, ry, rgb, alpha) => {
+export const drawBloom = (x, y, { radiusX, radiusY, rgb, alpha }) => {
   const before = ctx.globalAlpha;
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   ctx.translate(x, y);
-  ctx.scale(1, ry / rx);
-  const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+  ctx.scale(1, radiusY / radiusX);
+  const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, radiusX);
   gradient.addColorStop(0, `rgba(${rgb},${alpha})`);
   gradient.addColorStop(0.4, `rgba(${rgb},${alpha * 0.35})`);
   gradient.addColorStop(1, `rgba(${rgb},0)`);
   ctx.fillStyle = gradient;
-  ctx.fillRect(-rx, -rx, rx * 2, rx * 2);
+  ctx.fillRect(-radiusX, -radiusX, radiusX * 2, radiusX * 2);
   ctx.restore();
   ctx.globalAlpha = before;
 };
 
 const isTaken = (x, y, width, height) =>
   state.labelBoxes.some(
-    (b) => x < b[0] + b[2] && x + width > b[0] && y < b[1] + b[3] && y + height > b[1],
+    (box) =>
+      x < box[0] + box[2] && x + width > box[0] && y < box[1] + box[3] && y + height > box[1],
   );
-export function drawLabel(text, x, y, color, size, force) {
+// Returns whether there was room for it. "force" draws it on top of other labels
+export function drawLabel(text, wantedX, y, { color, size, force = false }) {
   ctx.font = `${size}px VT323,monospace`;
-  const width = ctx.measureText(text).width;
-  x = clamp(x, 6, Math.max(6, state.width - width - 6));
-  if (!force && isTaken(x - 3, y - size * 0.75, width + 6, size)) return 0;
+  const { width } = ctx.measureText(text);
+  const x = clamp(wantedX, 6, Math.max(6, state.width - width - 6));
+  if (!force && isTaken(x - 3, y - size * 0.75, width + 6, size)) return false;
   state.labelBoxes.push([x - 3, y - size * 0.75, width + 6, size]);
   ctx.fillStyle = '#170d05c8';
   ctx.fillRect(x - 3, y - size * 0.72, width + 6, size * 0.95);
   ctx.fillStyle = color;
   ctx.fillText(text, x, y);
-  return 1;
+  return true;
 }
 
-export function strokeGlow(path, color, width, alpha, dash) {
-  width = Math.max(width, state.linePixel * 0.85);
+export function strokeGlow(path, { color, width: wantedWidth, alpha, dash }) {
+  const width = Math.max(wantedWidth, state.linePixel * 0.85);
   lineCtx.lineJoin = lineCtx.lineCap = 'round';
   lineCtx.strokeStyle = color;
   lineCtx.setLineDash(dash || []);
@@ -68,39 +70,33 @@ export function strokeGlow(path, color, width, alpha, dash) {
 }
 
 // strands burn to white gold where they are woven together, like the Loom
+const WHITE_GOLD = [255, 248, 230];
 const hotColor = () =>
-  state.selected.id == KEY.battleworld ? [110, 240, 160] : [255, 205, 120];
+  state.selected.id === KEY.battleworld ? [110, 240, 160] : [255, 205, 120];
+
+const blend = (from, to, amount) => from.map((channel, i) => mix(channel, to[i], amount));
+
 export function meetingGradient(character, color) {
-  const meetings = character.meetings.filter((q) => {
-    const x = xAt(q.event.at);
-    return x > -140 && x < state.width + 140;
-  });
-  if (!meetings.length) return color;
+  const meeting = character.meetings.find(({ event }) => event === state.selected);
+  if (!meeting) return color;
   const base = color.match(/\d+/g).map(Number);
+  const hot = hotColor();
   const gradient = lineCtx.createLinearGradient(0, 0, state.width, 0);
   const stops = Math.min(64, Math.ceil(state.width / 20));
   for (let i = 0; i <= stops; i++) {
-    const x = (state.width * i) / stops;
-    let heat = 0;
-    for (const z of meetings) {
-      const a = xAt(z.event.at);
-      const b = xAt(z.event.at + z.event.hold);
-      const u = x < a ? a - x : x > b ? x - b : 0;
-      heat = Math.max(
-        heat,
-        z.event == state.selected
-          ? clamp(1 - u / 52, 0, 1) ** 1.5 * (z.event.cast.length > 12 ? 0.55 : 0.9)
-          : 0,
-      );
-    }
-    heat *= state.detail;
-    const blend =
-      heat < 0.5
-        ? base.map((n, j) => mix(n, hotColor()[j], heat * 2))
-        : hotColor().map((n, j) => mix(n, [255, 248, 230][j], heat * 2 - 1));
-    gradient.addColorStop(i / stops, `rgb(${blend.map(Math.round)})`);
+    const heat = heatAt((state.width * i) / stops, meeting.event);
+    const channels =
+      heat < 0.5 ? blend(base, hot, heat * 2) : blend(hot, WHITE_GOLD, heat * 2 - 1);
+    gradient.addColorStop(i / stops, `rgb(${channels.map(Math.round)})`);
   }
   return gradient;
+}
+
+// hottest at the event itself, and cold 52 pixels away from it
+function heatAt(x, event) {
+  const distance = Math.max(0, xAt(event.at) - x, x - xAt(event.at + event.hold));
+  const strength = event.cast.length > 12 ? 0.55 : 0.9;
+  return clamp(1 - distance / 52, 0, 1) ** 1.5 * strength * state.detail;
 }
 
 // a branch leaning forward and tapering. The same seed always gives the same shape
@@ -199,29 +195,41 @@ export function stampLines(withGlow, low = state.height) {
 
 // A stretch of a character's line. Trips to another Earth are thin and quiet, and so is
 // everything after the Earths merge, where Battleworld's own strands take over
-export function strokeStretch(character, from, to, color, width, alpha, dash, wavy) {
-  const trips = character.trips.filter((trip) => trip.to > from && trip.from < to);
+export function strokeStretch(character, { from, to, wavy = false, ...look }) {
   const zoomedOut = options.spoilers && state.detail < 0.6 && !state.followed.has(character.id);
-  const inBattleworld = zoomedOut && character.moves.some((move) => move.to == battleworld);
+  const inBattleworld = zoomedOut && character.moves.some((move) => move.to === battleworld);
+  const trips = character.trips.filter((trip) => trip.to > from && trip.from < to);
   // cut the line wherever its look changes
   const cuts = [from, to, ...trips.flatMap((trip) => [trip.from, trip.to])];
   if (zoomedOut) cuts.push(mergeEnd);
   const points = cuts.map((at) => clamp(at, from, to)).sort((a, b) => a - b);
 
-  const erased = earths[character.earthIndex].erased;
-  const merging = state.selected.id == KEY.battleworld && isLit(character);
-  const loud = erased || merging;
   for (let i = 1; i < points.length; i++) {
-    const [start, end] = [points[i - 1], points[i]];
-    if (end - start < 1e-6) continue;
-    const path = linePath(character, start, end, wavy);
+    const start = points[i - 1];
+    const end = points[i];
+    const path = end - start < 1e-6 ? null : linePath(character, start, end, wavy);
     if (!path) continue;
     const middle = (start + end) / 2;
-    if (inBattleworld && middle > mergeEnd) {
-      strokeGlow(path, color, width, alpha * mix(0.16, 1, smooth(state.detail / 0.6)), dash);
-    } else if (trips.some((trip) => middle > trip.from && middle < trip.to)) {
-      const quiet = state.followed.has(character.id) || loud ? 1 : mix(0.75, 0.5, state.detail);
-      strokeGlow(path, color, width * (loud ? 0.8 : 0.5), alpha * quiet, dash || []);
-    } else strokeGlow(path, color, width, alpha, dash);
+    if (inBattleworld && middle > mergeEnd) strokeGlow(path, mergedLook(look));
+    else if (trips.some((trip) => middle > trip.from && middle < trip.to))
+      strokeGlow(path, tripLook(character, look));
+    else strokeGlow(path, look);
   }
+}
+
+const mergedLook = (look) => ({
+  ...look,
+  alpha: look.alpha * mix(0.16, 1, smooth(state.detail / 0.6)),
+});
+
+function tripLook(character, look) {
+  const merging = state.selected.id === KEY.battleworld && isLit(character);
+  const loud = merging || earths[character.earthIndex].erased;
+  const quiet = loud || state.followed.has(character.id) ? 1 : mix(0.75, 0.5, state.detail);
+  return {
+    ...look,
+    width: look.width * (loud ? 0.8 : 0.5),
+    alpha: look.alpha * quiet,
+    dash: look.dash || [], // an empty dash is a solid line without the glow
+  };
 }

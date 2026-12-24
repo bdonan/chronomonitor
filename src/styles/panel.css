@@ -1,0 +1,108 @@
+/* The Find panel. Its two tabs are separate panels with the same frame */
+.panel {
+  position: fixed;
+  top: 56px;
+  bottom: 136px;
+  left: calc(var(--tabs-width) + 12px);
+  z-index: 2;
+  display: grid;
+  width: min(430px, calc(100vw - var(--tabs-width) - 24px));
+  border: 3px solid var(--frame);
+  border-radius: 3px;
+  background: #160a03f7;
+  box-shadow: var(--shadow);
+
+  @media (width <= 900px) {
+    top: 112px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+  }
+  @media (height <= 520px) and (width >= 600px) {
+    top: 38px;
+    right: 8px;
+    bottom: 8px;
+    left: auto;
+    width: min(620px, calc(100vw - var(--tabs-width) - 16px));
+  }
+}
+
+.panel--events {
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+
+  @media (height <= 520px) and (width >= 600px) {
+    grid-template:
+      'tabs list' auto
+      'search list' auto
+      'phases list' 1fr / 250px minmax(0, 1fr);
+  }
+}
+
+.panel--cast {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+
+  @media (height <= 520px) and (width >= 600px) {
+    grid-template:
+      'tabs search' auto
+      'list list' minmax(0, 1fr)
+      'footer footer' auto / 250px minmax(0, 1fr);
+  }
+}
+
+/* the areas only exist on a phone held sideways. Elsewhere it's one column */
+@media (height <= 520px) and (width >= 600px) {
+  .panel__tabs {
+    grid-area: tabs;
+  }
+
+  .panel__search {
+    grid-area: search;
+  }
+
+  .phases {
+    grid-area: phases;
+  }
+
+  .panel__list {
+    grid-area: list;
+  }
+
+  .cast-footer {
+    grid-area: footer;
+  }
+}
+
+.panel__tabs {
+  display: flex;
+  gap: 6px;
+  padding: 9px 9px 0;
+
+  .key--tab {
+    flex: 1;
+  }
+}
+
+.panel__search {
+  padding: 9px 9px 0;
+}
+
+.panel--cast .panel__search {
+  padding-bottom: 8px;
+
+  @media (height <= 520px) and (width >= 600px) {
+    padding-bottom: 9px;
+  }
+}
+
+/* hazard stripes along the top edge */
+.panel__list {
+  border-top: 12px solid;
+  border-image: repeating-linear-gradient(120deg, var(--orange) 0 3px, var(--screen) 3px 8px) 9
+    0 0 / 9px 0 0;
+  overflow-y: auto;
+}
+
+.panel__empty {
+  margin: 14px 0;
+  color: var(--muted);
+}

@@ -31,7 +31,15 @@ import { initEffects, requestDraw, stopEffects, systemCalm } from './view/effect
 import { initNexusGraph } from './view/nexus-graph.js';
 
 // A rebuild puts these elements back to how they were in index.html
-const PARTS = ['chan', 'scr', 'gear', 'set', 'idx', 'pick', 'dock'];
+const PARTS = [
+  'earth-tabs',
+  'map',
+  'menu-button',
+  'menu',
+  'event-panel',
+  'cast-panel',
+  'controls',
+];
 const fresh = PARTS.map((id) => byId(id).outerHTML);
 
 // Listeners on the window use this signal, so a rebuild can remove them all at once
@@ -41,7 +49,7 @@ function start({ spoilers = false, majorOnly = false, restored = null } = {}) {
   options.spoilers = spoilers;
   options.majorOnly = majorOnly;
   options.restored = restored;
-  options.calm = systemCalm || (restored ? restored.still : load('tl-still') == '1');
+  options.calm = systemCalm || (restored ? restored.still : load('tl-still') === '1');
   lifetime = new AbortController();
 
   buildTimeScale();
@@ -89,7 +97,7 @@ export function restart({ spoilers, majorOnly, ...restored }) {
     byId(id).outerHTML = fresh[i];
   });
   start({ spoilers, majorOnly, restored });
-  byId('gear').focus();
+  byId('menu-button').focus();
 }
 
 start();

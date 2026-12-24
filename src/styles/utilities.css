@@ -1,0 +1,15 @@
+/* Small classes for one job each. They win over everything else, see index.css */
+
+/* here for screen readers, not on screen */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+[hidden] {
+  display: none;
+}

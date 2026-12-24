@@ -10,7 +10,7 @@ let trail = [];
 let lastStop = null;
 
 export function rememberStop(event, go) {
-  if (go && !state.isStepping && lastStop && lastStop.event != event) {
+  if (go && !state.isStepping && lastStop && lastStop.event !== event) {
     const { scale, center, panY } = state;
     trail.push({ ...lastStop, scale, center, panY });
     if (trail.length > 30) trail.shift();
@@ -30,7 +30,7 @@ export function initHistory() {
     state.onlyTogether = stop.onlyTogether;
     showEvent(stop.event);
     flyTo({ scale: stop.scale, center: stop.center, panY: stop.panY });
-    byId('say').textContent = `Back to ${stop.event.film}, ${stop.event.title}`;
-    if (byId('back').hidden) byId('who').focus();
+    byId('announcement').textContent = `Back to ${stop.event.film}, ${stop.event.title}`;
+    if (byId('back').hidden) byId('find-button').focus();
   };
 }

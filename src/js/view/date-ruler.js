@@ -2,6 +2,7 @@ import { dateAt, densityAt, unitsAt } from '../model/time-scale.js';
 import { state } from '../state.js';
 import { mapBottom, mapHeight, unitsAtX, xAt } from './camera.js';
 import { ctx } from './canvas.js';
+import { TVA_ORANGE, WHITE_HOT } from './colors.js';
 
 const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const STEPS = [1 / 12, 0.25, 1, 2, 5, 10, 20, 50]; // years between marks
@@ -23,8 +24,8 @@ export function visibleDates() {
     if (step < 1 && step * 9 * state.scale < 8) continue;
     for (let i = Math.ceil(first / step - 1e-6); i * step <= last; i++) {
       const date = i * step;
-      if (stepFor(date, 58, 48) == step) candidates.push(date);
-      else if (stepFor(date, 9, 9) == step) marks.push(date);
+      if (stepFor(date, 58, 48) === step) candidates.push(date);
+      else if (stepFor(date, 9, 9) === step) marks.push(date);
     }
   }
   const labels = [];
@@ -46,7 +47,7 @@ export function drawDateRuler({ labels, marks }) {
   const top = mapBottom();
   ctx.fillStyle = '#2f1a0a';
   ctx.fillRect(0, top, state.width, state.rulerHeight);
-  ctx.fillStyle = '#ff8a1f';
+  ctx.fillStyle = TVA_ORANGE;
   ctx.fillRect(0, top, state.width, 2);
   ctx.font = '20px VT323,monospace';
   ctx.textAlign = 'center';
@@ -56,7 +57,7 @@ export function drawDateRuler({ labels, marks }) {
     const x = xOf(date);
     const year = Math.floor(date + 1e-6);
     const month = Math.round((date - year) * 12);
-    ctx.fillStyle = '#ff8a1f';
+    ctx.fillStyle = TVA_ORANGE;
     ctx.fillRect(x - 1, top, 2, 11);
     ctx.fillStyle = month ? '#e9b877' : '#ffe0a8';
     ctx.fillText(month ? MONTHS[month] : year, x, state.height - 10);
@@ -65,7 +66,7 @@ export function drawDateRuler({ labels, marks }) {
   if (state.selected.tva) return;
   // the pointer under the open event
   const x = xAt(state.selected.at);
-  ctx.fillStyle = '#fff0cf';
+  ctx.fillStyle = WHITE_HOT;
   ctx.beginPath();
   ctx.moveTo(x - 6, top - 7);
   ctx.lineTo(x + 6, top - 7);

@@ -105,7 +105,7 @@ const CHARACTER = {
   busy: undefined,
 };
 
-export const earthIndexOf = (id) => earths.findIndex((earth) => earth.id == id);
+export const earthIndexOf = (id) => earths.findIndex((earth) => earth.id === id);
 
 const visible = (item) => options.spoilers || !item.doomsday;
 // "withoutSpoilers" in the data replaces fields while Doomsday is hidden
@@ -118,7 +118,7 @@ export function buildTimeline() {
   earths = data.earths.filter(visible).map((earth) => ({ ...earth }));
   events = buildEvents();
   characters = buildCharacters();
-  characterById = Object.fromEntries(characters.map((c) => [c.id, c]));
+  characterById = Object.fromEntries(characters.map((character) => [character.id, character]));
   addStones();
   tvaStops = buildTvaStops();
 
@@ -137,11 +137,11 @@ export function buildTimeline() {
     character.mapEvents = character.events.filter((event) => !event.tva);
     trimLine(character);
   }
-  mapCharacters = characters.filter((c) => c.earth != 'tva');
-  mapCharacters.forEach((c, i) => {
-    c.phase = i * 2.39996;
-    c.wobble = 0.62 + ((i * 7) % 5) * 0.13;
-    c.blipped = c.gaps.some((gap) => gap.kind == 'blip');
+  mapCharacters = characters.filter((character) => character.earth !== 'tva');
+  mapCharacters.forEach((character, i) => {
+    character.phase = i * 2.39996;
+    character.wobble = 0.62 + ((i * 7) % 5) * 0.13;
+    character.blipped = character.gaps.some((gap) => gap.kind === 'blip');
   });
   teams = buildGroups(data.teams);
   filmSeries = buildGroups(data.filmSeries);
@@ -166,7 +166,7 @@ function buildEvents() {
 const stonesAt = (event) => [
   ...(event.stones || []),
   ...data.stones
-    .filter((stone) => stone.path.some((step) => step.event == event.id))
+    .filter((stone) => stone.path.some((step) => step.event === event.id))
     .map((stone) => stone.id),
 ];
 
@@ -176,28 +176,29 @@ function buildCharacters() {
       .filter((event) => event.major && visible(event))
       .flatMap((event) => [...event.cast, ...(event.erasedCast || [])]),
   );
-  const kept = (c) => !options.majorOnly || c.keepInMajorView || inMajorEvents.has(c.id);
+  const kept = (character) =>
+    !options.majorOnly || character.keepInMajorView || inMajorEvents.has(character.id);
   const known = data.characters.filter(visible).map(withSpoilerSetting).map(addNames);
-  hiddenCharacters = known.filter((c) => !kept(c));
-  return known.filter(kept).map((c) => {
-    const { from: start = 0 } = c;
-    let { to = 0, gaps = [] } = c;
-    if (!options.spoilers && c.earth != 'tva') {
+  hiddenCharacters = known.filter((character) => !kept(character));
+  return known.filter(kept).map((character) => {
+    const { from: start = 0 } = character;
+    let { to = 0, gaps = [] } = character;
+    if (!options.spoilers && character.earth !== 'tva') {
       // Nobody's fate after 2027 is given away: their line just carries on
-      if (to > 2027 && !c.endIsKnown) to = LAST_YEAR;
+      if (to > 2027 && !character.endIsKnown) to = LAST_YEAR;
       gaps = gaps.filter((gap) => gap.from < 2024);
     }
     return {
       ...CHARACTER,
-      ...c,
+      ...character,
       from: unitsAt(start),
       to: unitsAt(to),
       gaps: gaps.map((gap) => ({ ...gap, from: unitsAt(gap.from), to: unitsAt(gap.to) })),
-      moves: (c.moves || []).map(({ date, earth }) => ({
+      moves: (character.moves || []).map(({ date, earth }) => ({
         at: unitsAt(date),
         to: earthIndexOf(earth),
       })),
-      names: c.names
+      names: character.names
         ?.filter(visible)
         .map(({ from, name }) => ({ from: from ? unitsAt(from) : -1e9, name })),
       events: [],
@@ -206,13 +207,17 @@ function buildCharacters() {
 }
 
 // the hero name goes on the map. Search also finds the real name
-const addNames = (c) => ({ ...c, realName: c.name, name: c.heroName || c.name });
+const addNames = (character) => ({
+  ...character,
+  realName: character.name,
+  name: character.heroName || character.name,
+});
 
 function addStones() {
   data.stones.forEach((stone, i) => {
     const path = stone.path.map((step) => ({
       ...step,
-      at: unitsAt(step.event ? data.events.find((e) => e.id == step.event).date : step.date),
+      at: unitsAt(step.event ? data.events.find((e) => e.id === step.event).date : step.date),
     }));
     const character = {
       ...CHARACTER,
@@ -227,7 +232,7 @@ function addStones() {
       moves: [],
       gaps: path
         .slice(0, -1)
-        .map((step, n) => ({ ...step, next: path[n + 1].at }))
+        .map((step, stepIndex) => ({ ...step, next: path[stepIndex + 1].at }))
         .filter((step) => !step.held)
         .map((step) => ({
           from: step.at,
@@ -246,8 +251,8 @@ function addStones() {
 function buildTvaStops() {
   const stops = data.tvaStops.filter(visible);
   return stops.map((stop) => {
-    const row = stop.row == 'deadpool' ? 1 : 0;
-    const index = stops.filter((other) => other.row == stop.row).indexOf(stop);
+    const row = stop.row === 'deadpool' ? 1 : 0;
+    const index = stops.filter((other) => other.row === stop.row).indexOf(stop);
     return {
       ...EVENT,
       ...stop,
@@ -255,10 +260,15 @@ function buildTvaStops() {
       row,
       index,
       everyone: stop.cast,
-      at: row ? unitsAt(2024.5) + index * 0.01 : stop.date ? unitsAt(stop.date) : index,
+      at: tvaStopAt(stop, row, index),
     };
   });
 }
+
+const tvaStopAt = ({ date }, row, index) => {
+  if (row) return unitsAt(2024.5) + index * 0.01;
+  return date ? unitsAt(date) : index;
+};
 
 // Stops on the time heist sit in the past beside the events they visit
 function buildHeistStops() {
@@ -283,7 +293,7 @@ function trimLine(character) {
   if (character.stone || !list.length) return;
   const [first] = list;
   const last = list.at(-1);
-  if (list.length < 2 && character.ending != 'unknown')
+  if (list.length < 2 && character.ending !== 'unknown')
     character.from = Math.max(character.from, first.at - 1.6);
   else if (!character.keepStart) character.from = first.at;
   if (

@@ -1,0 +1,18 @@
+/* The small animated graph for nexus events */
+.graph {
+  display: block;
+  border: 3px solid var(--orange);
+  background: #0a0402;
+}
+
+.graph--popup {
+  position: absolute;
+  box-shadow: var(--shadow-small);
+  pointer-events: none;
+}
+
+.graph--card {
+  width: min(100%, 326px);
+  height: auto;
+  margin: 4px 0 12px;
+}

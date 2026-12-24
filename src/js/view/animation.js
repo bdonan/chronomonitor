@@ -23,7 +23,7 @@ export let presentCount;
 export const setPieceProgress = () =>
   state.animation && CLIMAX[state.animation.id] ? state.animation.progress : null;
 export const dustAmount = (character) =>
-  state.animation && state.animation.id == KEY.snap
+  state.animation && state.animation.id === KEY.snap
     ? clamp(
         (state.animation.progress - CLIMAX[KEY.snap] - ((character.phase * 1.7) % 1) * 0.34) /
           0.32,
@@ -33,9 +33,9 @@ export const dustAmount = (character) =>
     : 1;
 export const drawnUntil = (character) => {
   if (!state.animation) return 1e9;
-  const p = smooth(state.animation.progress);
-  if (state.animation.id == 'boot') return unitsAtX(state.width * p);
-  if (state.animation.id == KEY.blipReturn && character.blipped)
+  const progress = smooth(state.animation.progress);
+  if (state.animation.id === 'boot') return unitsAtX(state.width * progress);
+  if (state.animation.id === KEY.blipReturn && character.blipped)
     return state.animation.progress < CLIMAX[KEY.blipReturn]
       ? returnAt
       : returnAt +
@@ -45,24 +45,26 @@ export const drawnUntil = (character) => {
             state.scale;
   if (CLIMAX[state.animation.id]) return 1e9;
   if (
-    (state.animation.id == KEY.daysOfFuturePast && earths[character.earthIndex].erased) ||
-    (state.animation.id == KEY.battleworld &&
-      character.moves.some((m) => m.at == eventById[KEY.battleworld].at))
+    (state.animation.id === KEY.daysOfFuturePast && earths[character.earthIndex].erased) ||
+    (state.animation.id === KEY.battleworld &&
+      character.moves.some((move) => move.at === eventById[KEY.battleworld].at))
   )
-    return state.animation.at + (p * state.width * 0.62) / state.scale;
+    return state.animation.at + (progress * state.width * 0.62) / state.scale;
   return 1e9;
 };
 
 export function initAnimation() {
   snapAt = eventById[KEY.snap].at;
   returnAt = eventById[KEY.blipReturn].at;
-  dustCount = mapCharacters.filter((t) => t.blipped).length;
+  dustCount = mapCharacters.filter((character) => character.blipped).length;
   presentCount = mapCharacters.filter(
-    (t) =>
-      !t.stone &&
-      t.earthIndex == mainEarth &&
-      t.from <= snapAt &&
-      t.to > snapAt + 0.02 &&
-      !t.gaps.some((q) => q.kind != 'blip' && q.from <= snapAt && q.to > snapAt),
+    (character) =>
+      !character.stone &&
+      character.earthIndex === mainEarth &&
+      character.from <= snapAt &&
+      character.to > snapAt + 0.02 &&
+      !character.gaps.some(
+        (gap) => gap.kind !== 'blip' && gap.from <= snapAt && gap.to > snapAt,
+      ),
   ).length;
 }

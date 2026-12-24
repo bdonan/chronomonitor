@@ -24,41 +24,53 @@ const LOOKS = {
 
 const status = (label, detail) => ({ label, look: LOOKS[label] ?? 'away', detail });
 
-export function statusOf(character, event) {
-  const part = partAt(character, event);
-  if (part) character = part;
+export function statusOf(someone, event) {
+  const character = partAt(someone, event) || someone;
   const special = event.castStatus?.[character.id] || event.status;
   if (special) return status(special);
   if (event.tva) return status('Outside time');
   if (event.heistStop) return status('Visiting', `In ${Math.floor(event.date)}, from 2023`);
 
   const now = unitsAt(event.date + 0.012) + event.hold;
-  if (character.stone) {
-    const step = character.path.filter((p) => p.at <= now).pop();
-    if (!step?.holder) return status('Destroyed');
-    return status(step.held ? 'Held' : 'Hidden', step.where);
-  }
-  const last = character.mapEvents.at(-1);
-  if (last && (event == last || last.at < event.at)) {
-    if (character.ending == 'died') return status('Deceased');
-    if (character.ending == 'left') return status('In the past');
-    if (character.ending == 'home') return status('Sent home');
-  }
-  if (character.ending == 'erased' && (now >= character.to || event.id == KEY.sentinelsWin))
-    return status('Erased');
-  const gap = character.gaps.find((g) => now >= g.from && now < g.to);
-  if (gap) return status(GAP_LABELS[gap.kind] || 'Unknown');
-  const lostTrack =
-    event == last &&
-    character.ending == 'unknown' &&
-    character.to <= now + 0.05 &&
-    character.to < unitsAt(LAST_YEAR) - 0.01;
-  return status(lostTrack ? 'Unknown' : 'Alive');
+  if (character.stone) return stoneStatus(character, now);
+  return status(
+    endingLabel(character, event, now) ||
+      gapLabel(character, now) ||
+      (isLostTrackOf(character, event, now) ? 'Unknown' : 'Alive'),
+  );
 }
+
+function stoneStatus({ path }, now) {
+  const step = path.filter(({ at }) => at <= now).pop();
+  if (!step?.holder) return status('Destroyed');
+  return status(step.held ? 'Held' : 'Hidden', step.where);
+}
+
+// endings that count from a character's last event on
+const LAST_EVENT_LABELS = { died: 'Deceased', left: 'In the past', home: 'Sent home' };
+
+function endingLabel({ ending, mapEvents, to }, event, now) {
+  const last = mapEvents.at(-1);
+  const isOver = last && (event === last || last.at < event.at);
+  if (isOver && LAST_EVENT_LABELS[ending]) return LAST_EVENT_LABELS[ending];
+  const isErased = ending === 'erased' && (now >= to || event.id === KEY.sentinelsWin);
+  return isErased ? 'Erased' : '';
+}
+
+function gapLabel({ gaps }, now) {
+  const current = gaps.find((gap) => now >= gap.from && now < gap.to);
+  return current ? GAP_LABELS[current.kind] || 'Unknown' : '';
+}
+
+const isLostTrackOf = ({ ending, mapEvents, to }, event, now) =>
+  ending === 'unknown' &&
+  event === mapEvents.at(-1) &&
+  to <= now + 0.05 &&
+  to < unitsAt(LAST_YEAR) - 0.01;
 
 export const nameAt = (character, at) =>
   character.names
-    ? character.names.filter((n) => n.from <= at + 1e-6).pop().name
+    ? character.names.filter((entry) => entry.from <= at + 1e-6).pop().name
     : character.name;
 
 // the moment to use for names. TVA stops come after everything, unless they have a date
@@ -70,11 +82,12 @@ export const nameTime = (event) => {
 // Some people have more than one line, like Steve after he goes back in time. The extra
 // lines say who they are "partOf", and following that person includes them.
 export const ownerId = (id) => characterById[id]?.partOf || id;
-const partsOf = (character) => characters.filter((c) => c.partOf == character.id);
+const partsOf = (character) => characters.filter((other) => other.partOf === character.id);
 const partAt = (character, event) =>
   partsOf(character).find((part) => event.everyone.includes(part.id));
 
-const isSnapped = (c) => c.blipped && !c.events.some((e) => e.at == eventById[KEY.snap].at);
+const isSnapped = (other) =>
+  other.blipped && !other.events.some((e) => e.at === eventById[KEY.snap].at);
 
 // everything that happens to a character, in the order they live through it
 export function eventsFor(character) {

@@ -31,6 +31,7 @@ import { crowdFade, hasFollowed, isFollowed, isLit, leadEarth, lineAlpha } from 
 import { halfHeight } from './events.js';
 import { eventY, lineY, restingY } from './lines.js';
 import { drawLabel } from './paint.js';
+import { QUIET_TEXT, WHITE_HOT } from './colors.js';
 
 const measure = (text, size) => {
   ctx.font = `${size}px VT323,monospace`;
@@ -44,48 +45,53 @@ export function drawRedlineLabel() {
   const lead = leadEarth();
   if (state.detail >= 0.3 || state.following || state.selected.tva || isLandscapePhone())
     return;
-  if (earths[lead].erased || lead == battleworld) return;
+  if (earths[lead].erased || lead === battleworld) return;
   if (options.spoilers && xAt(mergeStart) < state.width - 70) return;
   const y = overviewY(lead, unitsAtX(state.width)) - redlineGap(lead) - 6;
   ctx.globalAlpha = 1 - state.detail / 0.3;
-  drawLabel('Redline', state.width - 58, y, '#ff6a48', 17, true);
+  drawLabel('Redline', state.width - 58, y, { color: '#ff6a48', size: 17, force: true });
   ctx.globalAlpha = 1;
 }
 
 export function drawEarthNames() {
-  const phone = isLandscapePhone();
   earths.forEach((earth, index) => {
-    let x = 10;
-    if (index == battleworld) {
-      // Battleworld's name sits where it begins, not at the left edge
-      x = Math.max(10, xAt(mergeEnd) + 16);
-      if (x > state.width) return;
-      x = Math.min(x, Math.max(10, state.width - 98));
-    }
-    const at = unitsAtX(x);
-    const top = bandTop(index, at) * state.laneScale - state.panY;
-    const bottom = top + bandHeight(index, at) * state.laneScale;
-    const zoomedIn = Math.min(
-      Math.max(top + 20, state.railHeight + 20 + (state.selected.tva ? 24 : 0)),
-      bottom - 14,
-    );
-    const zoomedOut =
-      index == battleworld
-        ? overviewY(index, mergeTo) - rowHeight(index) * 0.38
-        : Math.max(
-            state.railHeight + 17,
-            overviewY(index, at) - Math.max(rowHeight(index) * 0.3, phone ? 13 : 20),
-          );
-    const y = mix(zoomedOut, zoomedIn, state.detail);
-    if (y < state.railHeight + 8 || y > mapBottom()) return;
-
-    let color = state.detail < 0.5 && index != leadEarth() ? '#e0994e' : '#ffd092';
-    if (earth.erased) color = '#ff7d5e';
-    drawLabel(earth.name, x, y, color, phone ? 18 : 22, true);
-    const after = x + ctx.measureText(earth.name).width + 10;
-    if (!phone && (index != battleworld || after + 90 < state.width))
-      drawLabel(earth.subtitle, after, y, '#c4935a', 17, true);
+    const x = earthNameX(index);
+    if (x > state.width) return;
+    const y = earthNameY(index, unitsAtX(x));
+    if (y >= state.railHeight + 8 && y <= mapBottom()) drawEarthName(earth, index, x, y);
   });
+}
+
+// at the left edge, except Battleworld's name, which sits where that world begins
+function earthNameX(index) {
+  if (index !== battleworld) return 10;
+  const x = Math.max(10, xAt(mergeEnd) + 16);
+  return x > state.width ? x : Math.min(x, Math.max(10, state.width - 98));
+}
+
+function earthNameY(index, at) {
+  const top = bandTop(index, at) * state.laneScale - state.panY;
+  const bottom = top + bandHeight(index, at) * state.laneScale;
+  const belowRail = state.railHeight + 20 + (state.selected.tva ? 24 : 0);
+  const zoomedIn = Math.min(Math.max(top + 20, belowRail), bottom - 14);
+  return mix(zoomedOutNameY(index, at), zoomedIn, state.detail);
+}
+
+function zoomedOutNameY(index, at) {
+  if (index === battleworld) return overviewY(index, mergeTo) - rowHeight(index) * 0.38;
+  const lift = Math.max(rowHeight(index) * 0.3, isLandscapePhone() ? 13 : 20);
+  return Math.max(state.railHeight + 17, overviewY(index, at) - lift);
+}
+
+function drawEarthName(earth, index, x, y) {
+  const phone = isLandscapePhone();
+  let color = state.detail < 0.5 && index !== leadEarth() ? '#e0994e' : '#ffd092';
+  if (earth.erased) color = '#ff7d5e';
+  drawLabel(earth.name, x, y, { color, size: phone ? 18 : 22, force: true });
+  const after = x + ctx.measureText(earth.name).width + 10;
+  const hasRoom = index !== battleworld || after + 90 < state.width;
+  if (!phone && hasRoom)
+    drawLabel(earth.subtitle, after, y, { color: QUIET_TEXT, size: 17, force: true });
 }
 
 export function drawEventLabels(visible) {
@@ -93,17 +99,17 @@ export function drawEventLabels(visible) {
     const x = xAt(event.at);
     const y = eventY(event);
     const half = halfHeight(event);
-    if (event == state.selected) {
+    if (event === state.selected) {
       const left = keepIn(x + 22, measure(event.film, 21));
-      drawLabel(event.film, left, y + half + 24, '#fff0cf', 21, true);
-      drawLabel(event.title, left, y + half + 43, '#ffc27a', 18, true);
+      drawLabel(event.film, left, y + half + 24, { color: WHITE_HOT, size: 21, force: true });
+      drawLabel(event.title, left, y + half + 43, { color: '#ffc27a', size: 18, force: true });
       continue;
     }
     if (state.detail < 0.5) continue;
     if (state.following ? !hasFollowed(event) : crowdFade() < 0.7) continue;
     // below the event, or above it if that's taken
-    if (!drawLabel(event.film, x + 14, y + half + 24, '#ffb868', 18))
-      drawLabel(event.film, x + 14, y - half - 14, '#ffb868', 18);
+    if (!drawLabel(event.film, x + 14, y + half + 24, { color: '#ffb868', size: 18 }))
+      drawLabel(event.film, x + 14, y - half - 14, { color: '#ffb868', size: 18 });
   }
 }
 
@@ -113,7 +119,7 @@ export function drawSnapCaption() {
   if (!CLIMAX[selected.id] || state.detail <= 0.5 || state.following) return;
   if (setPieceProgress() != null && state.animation.progress <= CLIMAX[selected.id]) return;
   const text =
-    selected.id == KEY.snap
+    selected.id === KEY.snap
       ? `${dustCount} of ${presentCount} lines turn to dust`
       : `${dustCount} lines come back`;
   const width = measure(text, 21);
@@ -122,9 +128,7 @@ export function drawSnapCaption() {
     text,
     keepIn(xAt(selected.at) - width / 2, width),
     Math.max(state.railHeight + 44, y),
-    '#fff0cf',
-    21,
-    true,
+    { color: WHITE_HOT, size: 21, force: true },
   );
 }
 
@@ -137,8 +141,7 @@ export function drawBlipLabel() {
     'The Blip: five years',
     (left + right) / 2 - 65,
     Math.max(state.railHeight + 44, top),
-    '#c4935a',
-    18,
+    { color: QUIET_TEXT, size: 18 },
   );
 }
 
@@ -166,20 +169,29 @@ function drawName(character) {
   const places = [
     10,
     xAt(character.from) + 8,
-    ...character.meetings.map((m) => xAt(m.event.at + m.event.hold + m.after) + 4),
+    ...character.meetings.map(
+      (meeting) => xAt(meeting.event.at + meeting.event.hold + meeting.after) + 4,
+    ),
   ].sort((a, b) => a - b);
   for (const x of places) {
     const at = unitsAtX(x);
     if (x < 10 || x > state.width - 70) continue;
     if (at < character.from || at > character.to - 40 / state.scale) continue;
-    if (character.gaps.some((g) => HIDDEN_GAPS.includes(g.kind) && at > g.from && at < g.to))
+    if (
+      character.gaps.some(
+        (gap) => HIDDEN_GAPS.includes(gap.kind) && at > gap.from && at < gap.to,
+      )
+    )
       continue;
     const y = lineY(character, at);
     if (y < state.railHeight + 34 || y > mapBottom() - 4) continue;
     if (Math.abs(y - restingY(character, at)) > 16) continue;
     if (Math.abs(lineY(character, at + 30 / state.scale) - y) > 5) continue;
     ctx.globalAlpha = Math.max(lineAlpha(character), 0.9);
-    const drawn = drawLabel(nameAt(character, at), x, y - 5, labelColor(character), 17);
+    const drawn = drawLabel(nameAt(character, at), x, y - 5, {
+      color: labelColor(character),
+      size: 17,
+    });
     ctx.globalAlpha = 1;
     if (drawn) return x;
   }
@@ -189,44 +201,48 @@ function drawName(character) {
 // "now Iron Man", where someone takes on a new name
 function drawNewNames(character, nameX) {
   for (const { from, name } of character.names.slice(1)) {
-    const meeting = character.meetings.find((m) => Math.abs(m.event.at - from) < 0.02);
+    const meeting = character.meetings.find(({ event }) => Math.abs(event.at - from) < 0.02);
     const at = meeting ? meeting.event.at + meeting.event.hold + meeting.after : from;
     const x = xAt(at) + 6;
     if (x < 10 || x < nameX + 130 || x > state.width - 90) continue;
     const y = lineY(character, unitsAtX(x));
-    if (inView(y)) drawLabel(`now ${name}`, x, y - 5, labelColor(character), 17);
+    if (inView(y))
+      drawLabel(`now ${name}`, x, y - 5, { color: labelColor(character), size: 17 });
   }
 }
 
 function drawStoneHolders(stone) {
   stone.path.forEach((step, i) => {
     if (!step.holder) return;
-    const meeting = stone.meetings.find((m) => Math.abs(m.event.at - step.at) < 1e-6);
+    const meeting = stone.meetings.find(({ event }) => Math.abs(event.at - step.at) < 1e-6);
     const x = Math.max(10, xAt(step.at + (meeting?.after || 0)) + 6);
     if (x > state.width - 60 || x > xAt(stone.path[i + 1].at) - 30) return;
     const y = lineY(stone, unitsAtX(x));
     const text = step.held ? step.where : `Hidden: ${step.where}`;
-    if (inView(y)) drawLabel(text, x, y + 17, '#ffe6bd', 17);
+    if (inView(y)) drawLabel(text, x, y + 17, { color: '#ffe6bd', size: 17 });
   });
 }
 
 function drawQuantumLabel() {
   const { scott } = characterById;
   if (state.following && !state.followed.has('scott')) return;
-  const gap = scott.gaps.find((g) => g.kind == 'quantum');
+  const gap = scott.gaps.find(({ kind }) => kind === 'quantum');
   const left = Math.max(xAt(gap.from), 0);
   const right = Math.min(xAt(gap.to), state.width);
   if (right - left <= 150) return;
   const x = (left + right) / 2;
   const y = lineY(scott, unitsAtX(x)) + 26;
-  drawLabel('Quantum Realm: 5 years outside, 5 hours inside', x - 140, y, '#ffe0a8', 18);
+  drawLabel('Quantum Realm: 5 years outside, 5 hours inside', x - 140, y, {
+    color: '#ffe0a8',
+    size: 18,
+  });
 }
 
 export function drawHoverLabel() {
   const { hovered } = state;
-  if (!hovered || hovered == state.selected) return;
-  const node = state.hitNodes.find((n) => n.event == hovered);
+  if (!hovered || hovered === state.selected) return;
+  const node = state.hitNodes.find((candidate) => candidate.event === hovered);
   if (!node) return;
-  const y = node.y < state.railHeight ? node.y + 34 : node.y - node.h - 14;
-  drawLabel(hovered.film, node.x + 14, y, '#fff0cf', 20, true);
+  const y = node.y < state.railHeight ? node.y + 34 : node.y - node.halfHeight - 14;
+  drawLabel(hovered.film, node.x + 14, y, { color: WHITE_HOT, size: 20, force: true });
 }

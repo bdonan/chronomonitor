@@ -5,7 +5,7 @@ import { byId } from './dom.js';
 
 // the spoiler warning shown on a first visit
 export const showHint = (open) => {
-  if (byId('hint').hidden == !open) return;
+  if (byId('hint').hidden === !open) return;
   byId('hint').hidden = !open;
   if (!open) save('tl-tip', '1');
   requestDraw();
