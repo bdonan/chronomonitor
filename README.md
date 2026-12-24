@@ -23,8 +23,13 @@ Open `index.html` in a browser. It's one file with no build step. The info card 
 
 Some dates aren't given on screen. Those are worked out from the films or taken from fan wikis.
 
-## Credits
+## License
 
-The VT323 typeface is built into the page under the SIL Open Font License 1.1.
+The code and the page's original design are under the [MIT License](LICENSE), copyright 2026 Ben Donan.
+
+The license doesn't cover:
+
+- Marvel's characters, names and stories, which belong to Marvel and Disney
+- The VT323 typeface built into the page, which has its own license, the SIL Open Font License 1.1
 
 This is an unofficial fan project. It isn't affiliated with or endorsed by Marvel or Disney, and it uses no official artwork.
