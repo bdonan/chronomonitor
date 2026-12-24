@@ -1,6 +1,8 @@
 # Chronomonitor
 
-An interactive map of Marvel film and show timelines, styled after the TVA screens in *Loki*. Each line is a character. Lines meet where characters share an event, across several Earths.
+An interactive map of Marvel film and show timelines, styled after the TVA screens in _Loki_. Each line is a character. Lines meet where characters share an event, across several Earths.
+
+**[Open the map at chronomonitor.live](http://chronomonitor.live)**
 
 ![The map in its opening view](screenshot.png)
 
@@ -11,13 +13,32 @@ An interactive map of Marvel film and show timelines, styled after the TVA scree
 - Switch between Earths, and see where characters cross from one to another
 - Follow the Infinity Stones and the stops on the time heist
 
-## Spoilers
+_Avengers: Doomsday_ is hidden until you turn it on in the Menu. Everything else is shown, so expect spoilers for every other film and show.
 
-*Avengers: Doomsday* is hidden until you turn it on in the Menu. Everything else is shown, so expect spoilers for every other film and show.
+## Contribute
 
-## Run it
+Spotted a wrong date or a missing scene? You can fix it without writing any code: the events and characters are plain text files in [`data`](data). [CONTRIBUTING.md](CONTRIBUTING.md) shows how, or [open an issue](../../issues/new/choose) and describe it.
 
-Open `index.html` in a browser. It's one file with no build step. The info card font loads from Google Fonts, and everything else is built in.
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 20 or newer.
+
+```sh
+npm install
+npm start
+```
+
+Then open http://localhost:8080. The page reloads when you save a file.
+
+| Command          | What it does                                                           |
+| ---------------- | ---------------------------------------------------------------------- |
+| `npm start`      | Runs the map on your computer                                          |
+| `npm run check`  | Looks for mistakes in the data                                         |
+| `npm test`       | Checks the data, builds the page and tries it in a browser             |
+| `npm run format` | Tidies up the code                                                     |
+| `npm run build`  | Makes `dist/index.html`, the whole map in one file that works anywhere |
+
+`npm test` needs a browser to test in. Get it once with `npx playwright install chromium`.
 
 ## Dates
 
@@ -30,6 +51,6 @@ The code and the page's original design are under the [MIT License](LICENSE), co
 The license doesn't cover:
 
 - Marvel's characters, names and stories, which belong to Marvel and Disney
-- The VT323 typeface built into the page, which has its own license, the SIL Open Font License 1.1
+- The VT323 typeface, which has its own license, the [SIL Open Font License 1.1](src/fonts/OFL.txt)
 
 This is an unofficial fan project. It isn't affiliated with or endorsed by Marvel or Disney, and it uses no official artwork.

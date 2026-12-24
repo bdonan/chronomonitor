@@ -1,0 +1,38 @@
+[
+  {
+    "id": "xavier-838",
+    "name": "Professor X (Earth-838)",
+    "color": "#6fb7ff",
+    "from": 2012,
+    "to": 2025.055,
+    "ending": "died",
+    "alsoKnownAs": "charles xavier illuminati"
+  },
+  {
+    "id": "captain-carter",
+    "name": "Captain Carter",
+    "color": "#5b9bff",
+    "from": 2012,
+    "to": 2025.055,
+    "ending": "died",
+    "alsoKnownAs": "peggy carter"
+  },
+  {
+    "id": "reed-838",
+    "name": "Reed Richards (Earth-838)",
+    "color": "#7fc4ff",
+    "from": 2012,
+    "to": 2025.055,
+    "ending": "died",
+    "alsoKnownAs": "mister fantastic illuminati"
+  },
+  {
+    "id": "maria-838",
+    "name": "Captain Marvel (Earth-838)",
+    "color": "#ffcf4a",
+    "from": 2012,
+    "to": 2025.055,
+    "ending": "died",
+    "alsoKnownAs": "maria rambeau illuminati"
+  }
+]

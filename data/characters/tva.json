@@ -1,0 +1,29 @@
+[
+  {
+    "id": "loki-variant",
+    "name": "Loki (2012 variant)",
+    "color": "#3ddc84",
+    "variant": true,
+    "keepInMajorView": true
+  },
+  {
+    "id": "sylvie",
+    "name": "Sylvie",
+    "color": "#8df0b0",
+    "variant": true,
+    "keepInMajorView": true
+  },
+  {
+    "id": "mobius",
+    "name": "Mobius",
+    "color": "#e0b070",
+    "keepInMajorView": true
+  },
+  {
+    "id": "he-who-remains",
+    "name": "He Who Remains",
+    "color": "#c79aff",
+    "alsoKnownAs": "kang",
+    "keepInMajorView": true
+  }
+]

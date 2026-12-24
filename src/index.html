@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Chronomonitor</title>
+    <meta
+      name="claude:search"
+      content="An interactive map of Marvel film and show timelines styled as a pixelated amber monitor from a retro time bureau. Each line is a character; lines merge at story events across several Earths, with credits scenes marked. Search by film, hero or event, follow one character, or switch Earths. Like a transit map for the Marvel universe."
+    />
+    <link rel="stylesheet" href="styles/index.css" />
+  </head>
+  <body>
+    <header><h1>Chronomonitor: Marvel character timelines</h1></header>
+    <nav id="chan" aria-label="Switch timeline"></nav>
+    <main id="scr">
+      <canvas
+        id="c"
+        tabindex="0"
+        role="application"
+        aria-label="Timeline map. Drag to pan, pinch or scroll to zoom, arrow keys and plus or minus also work."
+      ></canvas
+      ><canvas id="fx" aria-hidden="true"></canvas
+      ><canvas id="red" aria-hidden="true" hidden></canvas>
+      <div id="near" role="group" aria-label="Events close together" hidden></div>
+    </main>
+    <button id="gear" aria-expanded="false" aria-controls="set">Menu</button>
+    <div id="set" role="region" aria-label="Menu" hidden>
+      <details id="help">
+        <summary>How to read this map</summary>
+        <p>
+          Each strand is a Marvel character. Zoomed out, they weave together into one line for
+          each Earth. Zoomed in, they come apart, and meet where characters share an event. On
+          the date ruler, busy years get more room.
+        </p>
+        <ul>
+          <li>
+            <svg viewBox="0 0 44 24">
+              <path d="M0 5h44" stroke="#ff3a1c" />
+              <path d="M0 19h44" stroke="#ffe2ad" />
+              <path d="M10 19q12-3 20-17" stroke="#ff8a5a" /></svg
+            >A branch past the red line: a nexus event
+          </li>
+          <li>
+            <svg viewBox="0 0 44 24">
+              <path
+                d="M2 5c14 0 12 7 20 7s6-7 20-7M2 19c14 0 12-7 20-7s6 7 20 7"
+                stroke="#ffb45c"
+              />
+              <path d="M18 5h8v14h-8z" fill="#160a03" stroke="#fff0cf" /></svg
+            >Characters meeting
+          </li>
+          <li>
+            <svg viewBox="0 0 44 24">
+              <path d="M2 12h40" stroke="#ffb45c" />
+              <path d="M17 7h10v10H17z" fill="#ffb45c" stroke="#160a03" /></svg
+            >A film or show event
+          </li>
+          <li>
+            <svg viewBox="0 0 44 24">
+              <path d="M2 12h40" stroke="#ffb45c" />
+              <path d="M17 7h10v10H17z" fill="#ff5a36" stroke="#160a03" /></svg
+            >A nexus event: it changes or crosses timelines
+          </li>
+          <li>
+            <svg viewBox="0 0 44 24">
+              <path d="M0 12h12M15 6l12 12M27 6L15 18" stroke="#fff0cf" /></svg
+            >The character dies
+          </li>
+        </ul>
+        <p>
+          To follow one character, a team or any mix, tap Find, then Cast. Previous and next
+          then visit their events.
+        </p>
+        <h3>More symbols</h3>
+        <ul>
+          <li>
+            <svg viewBox="0 0 44 24">
+              <path d="M2 12h40" stroke="#ffb45c" />
+              <path d="M17 7h10v10H17z" fill="#160a03" stroke="#cfa564" />
+              <path d="M13 4v16M31 4v16" stroke="#cfa564" stroke-dasharray="3 3" /></svg
+            >A credits scene
+          </li>
+          <li>
+            <svg viewBox="0 0 44 24">
+              <path d="M2 12h40" stroke="#ffb45c" />
+              <path d="M17 7h10v10H17z" fill="#ffb45c" stroke="#160a03" />
+              <path d="M13 4v16" stroke="#cfa564" stroke-dasharray="3 3" /></svg
+            >A film scene shown early, after another film’s credits
+          </li>
+          <li>
+            <svg viewBox="0 0 44 24">
+              <path d="M2 12h40" stroke="#ffb45c" stroke-dasharray="3 6" /></svg
+            >Snapped away, frozen or unaccounted for
+          </li>
+          <li>
+            <svg viewBox="0 0 44 24">
+              <path d="M2 12q3-16 6 0t6 0 6 0 6 0 6 0 6 0 4 0" stroke="#ffb45c" /></svg
+            >In the Quantum Realm, where time runs differently
+          </li>
+          <li>
+            <svg viewBox="0 0 44 24">
+              <path d="M2 20h40" stroke="#ffb45c" />
+              <path d="M8 20C18 20 18 6 28 6h10" stroke="#e23e26" /></svg
+            >A future that was erased
+          </li>
+          <li>
+            <svg viewBox="0 0 44 24">
+              <path d="M0 12h20" stroke="#ffb45c" />
+              <path d="M20 12h24" stroke="#7d4a1c" /></svg
+            >Faded: alive, but no story after this yet
+          </li>
+          <li>
+            <svg viewBox="0 0 44 24"><path d="M0 12h26M20 5l7 7-7 7" stroke="#fff0cf" /></svg
+            >Leaves for another time
+          </li>
+          <li>
+            <svg viewBox="0 0 44 24">
+              <path d="M0 12h12M16 8q0-4 5-4t5 4-5 6M21 18v2" stroke="#fff0cf" /></svg
+            >We don’t know what happened
+          </li>
+          <li>
+            <svg viewBox="0 0 44 24">
+              <path d="M40 18Q24-4 9 13" stroke="#fff0cf" stroke-dasharray="4 4" />
+              <path d="M4 18l3-9 6 6z" fill="#fff0cf" /></svg
+            >A jump back in time
+          </li>
+        </ul>
+        <p>
+          A line starts where someone enters the story, and steps around meetings they aren’t
+          part of.
+        </p>
+        <p>
+          Pick an Infinity Stone in Cast to follow it from hand to hand. Solid means someone
+          holds it, dotted means it’s hidden.
+        </p>
+        <p>The top rail is the TVA, which sits outside time, so it has no dates.</p>
+      </details>
+      <label>Moving effects<input type="checkbox" id="mot" /></label
+      ><label>Major events only<input type="checkbox" id="maj" /></label
+      ><label>Sound<input type="checkbox" id="snd" /></label
+      ><label
+        >Reveal Doomsday spoilers<input type="checkbox" id="spo" aria-controls="sure"
+      /></label>
+      <div id="sure" role="alertdialog" aria-labelledby="sureq" hidden>
+        <p id="sureq">
+          Are you sure? This reveals the full story of Avengers: Doomsday, including the ending.
+        </p>
+        <button class="key" id="yes">Yes, reveal</button
+        ><button class="key hot" id="no">No, keep hidden</button>
+      </div>
+      <small
+        >Contains spoilers for every film and show except Avengers: Doomsday, which stays hidden
+        until you reveal it above.</small
+      ><small
+        >Unofficial fan prototype. Dates are approximate. Not affiliated with Marvel or
+        Disney.</small
+      >
+    </div>
+    <div id="idx" role="region" aria-label="Find an event" hidden>
+      <div class="ft">
+        <button class="key" data-f="ev">Events</button
+        ><button class="key" data-f="cast">Cast</button
+        ><button class="key" data-f="" aria-label="Close">×</button>
+      </div>
+      <div id="find">
+        <input
+          id="q"
+          type="search"
+          placeholder="Film, name or event"
+          aria-label="Search films, characters and events"
+          autocomplete="off"
+        />
+      </div>
+      <div id="ph" role="group" aria-label="Jump to a Marvel phase"><span>Phase</span></div>
+      <div id="rows"></div>
+    </div>
+    <div id="pick" role="region" aria-label="Choose who to follow" hidden>
+      <div class="ft">
+        <button class="key" data-f="ev">Events</button
+        ><button class="key" data-f="cast">Cast</button
+        ><button class="key" data-f="" aria-label="Close">×</button>
+      </div>
+      <div id="pf">
+        <input
+          id="pq"
+          type="search"
+          placeholder="Team or character"
+          aria-label="Find a team or character"
+          autocomplete="off"
+        />
+      </div>
+      <div id="pl"></div>
+      <div id="pb">
+        <p id="pn" role="status"></p>
+        <div id="pm" role="group" aria-label="Which events the next key visits">
+          <button class="key" id="pa">All events</button
+          ><button class="key" id="pt">Only together</button>
+        </div>
+        <div class="nv">
+          <button class="key" id="px">Clear</button
+          ><button class="key hot" id="pd">Done</button>
+        </div>
+      </div>
+    </div>
+    <div id="dock" role="region" aria-label="Controls">
+      <div id="hint">
+        <span
+          ><b>Spoiler warning:</b> endings from every film and show. Only Doomsday stays
+          hidden.<br />Tap a square to see who meets, or tap Find to look up an event or follow
+          a character.</span
+        ><button aria-label="Dismiss">×</button>
+      </div>
+      <div id="sel">
+        <button
+          id="who"
+          aria-label="Find an event or character"
+          aria-expanded="false"
+          aria-controls="idx pick"
+        >
+          <svg viewBox="0 0 20 20"><path d="M12.5 12.5L19 19M8 2a6 6 0 1 0 .01 0z" /></svg
+          ><span>Find</span></button
+        ><button class="key" id="clr" aria-label="Stop following, show everyone" hidden>
+          ×
+        </button>
+      </div>
+      <div id="keys">
+        <button class="key" id="back" aria-label="Back to where you were" hidden>
+          <svg viewBox="0 0 20 20"><path d="M8 3L3 8l5 5M3 8h9a5 5 0 0 1 0 10H8" /></svg
+          ><b>Back</b></button
+        ><button class="key" id="full" aria-label="Full screen" hidden>
+          <svg viewBox="0 0 20 20">
+            <path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" />
+          </svg></button
+        ><button class="key" id="in" aria-label="Zoom in">+</button
+        ><button class="key" id="out" aria-label="Zoom out">−</button
+        ><button class="key" id="fit" aria-label="See all timelines">
+          <svg viewBox="0 0 20 20">
+            <path d="M2 3v14M18 3v14M5 10h10M8 7l-3 3 3 3M12 7l3 3-3 3" /></svg
+          ><b>See all</b>
+        </button>
+      </div>
+      <section id="file" aria-label="Selected event">
+        <p id="say" role="status"></p>
+        <div id="more" hidden>
+          <div id="cno"></div>
+          <p id="evt"></p>
+          <div id="where"></div>
+          <p id="txt"></p>
+          <p id="grp"></p>
+          <canvas id="red2" role="img" hidden></canvas>
+          <div id="stamp"></div>
+          <div id="chips"></div>
+          <button id="copy">Copy link to this event</button>
+        </div>
+        <div id="bar">
+          <i id="tone" hidden></i>
+          <div>
+            <h2 id="ttl"></h2>
+            <div id="meta"><span id="mt"></span> <b id="stat" hidden></b></div>
+          </div>
+          <div class="nv">
+            <button class="key" id="prev" aria-label="Previous event">◀</button
+            ><button class="key" id="next" aria-label="Next event">▶</button
+            ><button class="key" id="tog" aria-expanded="false" aria-controls="more">
+              Info
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

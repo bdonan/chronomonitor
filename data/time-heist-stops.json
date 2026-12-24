@@ -1,0 +1,50 @@
+[
+  {
+    "id": "back-to-new-york-2012",
+    "date": 2012.36,
+    "title": "Back to New York, 2012",
+    "cast": ["tony", "steve", "bruce", "scott"],
+    "stones": ["mind-stone", "time-stone"],
+    "text": "They land in the middle of their own first battle. Steve talks his way out with the Mind Stone, and the Ancient One trusts Bruce with the Time Stone. The Space Stone goes wrong: that year’s Loki grabs it and vanishes, which is how he ends up at the TVA.",
+    "beside": "battle-of-new-york",
+    "side": "above"
+  },
+  {
+    "id": "back-to-camp-lehigh-1970",
+    "date": 1970.3,
+    "title": "Back to Camp Lehigh, 1970",
+    "cast": ["tony", "steve"],
+    "stones": ["space-stone"],
+    "text": "With one stone lost, Tony and Steve gamble on an even older one. Tony takes the Space Stone and meets his own father. Steve takes enough Pym Particles to get home, and sees Peggy through a window."
+  },
+  {
+    "id": "back-to-asgard-2013",
+    "date": 2013.88,
+    "title": "Back to Asgard, 2013",
+    "cast": ["thor", "rocket"],
+    "stones": ["reality-stone"],
+    "text": "Rocket draws the Reality Stone out of Jane Foster. Thor gets one last talk with his mother on the day she dies, and finds he is still worthy of his hammer.",
+    "beside": "the-convergence",
+    "side": "above"
+  },
+  {
+    "id": "back-to-morag-2014",
+    "date": 2014.6,
+    "title": "Back to Morag, 2014",
+    "cast": ["rhodey", "nebula"],
+    "stones": ["power-stone"],
+    "text": "Rhodey and Nebula knock out Peter Quill mid-song and take the Power Stone. But this year’s Thanos sees Nebula’s memories, learns the whole plan and sends his own Nebula back in her place.",
+    "beside": "battle-of-xandar",
+    "side": "above"
+  },
+  {
+    "id": "back-to-vormir-2014",
+    "date": 2014.63,
+    "title": "Back to Vormir, 2014",
+    "cast": ["natasha", "clint"],
+    "stones": ["soul-stone"],
+    "text": "Natasha and Clint reach the cliff where the Soul Stone is kept, and learn what it costs.",
+    "beside": "battle-of-xandar",
+    "side": "below"
+  }
+]

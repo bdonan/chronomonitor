@@ -1,0 +1,91 @@
+[
+  {
+    "id": "liberty-island",
+    "film": "X-Men",
+    "title": "Liberty Island",
+    "date": 2000.5,
+    "cast": [
+      "logan-erased",
+      "charles-erased",
+      "erik-erased",
+      "raven-erased",
+      "jean-erased",
+      "cyclops-erased",
+      "storm-erased",
+      "rogue-erased"
+    ],
+    "text": "Magneto targets a summit of world leaders. The film only says “the not too distant future”. This happens only in the original history.",
+    "major": true
+  },
+  {
+    "id": "alkali-lake",
+    "film": "X2",
+    "title": "Alkali Lake",
+    "date": 2003.4,
+    "cast": [
+      "logan-erased",
+      "charles-erased",
+      "erik-erased",
+      "raven-erased",
+      "jean-erased",
+      "cyclops-erased",
+      "storm-erased",
+      "rogue-erased",
+      "kurt-erased"
+    ],
+    "text": "Rivals unite against Stryker. Jean holds back the flood."
+  },
+  {
+    "id": "jean-comes-back",
+    "film": "X-Men: The Last Stand",
+    "title": "Jean comes back",
+    "date": 2006.2,
+    "cast": ["cyclops-erased", "jean-erased"],
+    "text": "Scott finds Jean alive at Alkali Lake. She isn’t in control, and he doesn’t survive the reunion."
+  },
+  {
+    "id": "battle-of-alcatraz",
+    "film": "X-Men: The Last Stand",
+    "title": "Battle of Alcatraz",
+    "date": 2006.4,
+    "cast": ["logan-erased", "erik-erased", "jean-erased", "storm-erased", "beast-erased"],
+    "text": "The Phoenix is unleashed over the mutant cure, and Jean dies."
+  },
+  {
+    "id": "logan-in-tokyo",
+    "film": "The Wolverine",
+    "title": "Logan in Tokyo",
+    "date": 2013.55,
+    "cast": ["logan-erased"],
+    "text": "Logan goes to Japan to say goodbye to a soldier he once saved, haunted by visions of Jean."
+  },
+  {
+    "id": "a-warning-at-the-airport",
+    "film": "The Wolverine",
+    "title": "A warning at the airport",
+    "date": 2015.55,
+    "cast": ["logan-erased", "charles-erased", "erik-erased"],
+    "text": "Two years later, Magneto stops Logan at an airport, and Charles is with him, alive. They need his help against what’s coming.",
+    "creditsScene": true
+  },
+  {
+    "id": "the-sentinels-win",
+    "film": "X-Men: Days of Future Past",
+    "title": "The Sentinels win",
+    "date": 2023.5,
+    "cast": ["logan-erased", "charles-erased", "erik-erased", "storm-erased"],
+    "text": "With almost no mutants left, Logan’s mind is sent back 50 years to 1973. His success erases this whole branch.",
+    "major": true,
+    "nexus": {
+      "kind": "end",
+      "shape": 5
+    },
+    "links": [
+      {
+        "date": 1973.1,
+        "earth": "10005"
+      }
+    ],
+    "linksAlwaysShown": true
+  }
+]

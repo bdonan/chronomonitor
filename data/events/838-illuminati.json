@@ -1,0 +1,25 @@
+[
+  {
+    "id": "the-illuminati-fall",
+    "film": "Doctor Strange in the Multiverse of Madness",
+    "title": "The Illuminati fall",
+    "date": 2025.05,
+    "cast": [
+      "strange",
+      "wanda",
+      "xavier-838",
+      "captain-carter",
+      "reed-838",
+      "maria-838",
+      "america-chavez"
+    ],
+    "text": "Strange is put on trial by another Earth’s heroes. Wanda arrives and kills them.",
+    "major": true,
+    "nexus": {
+      "kind": "cross",
+      "from": "Earth-616",
+      "to": "Earth-838",
+      "shape": 0
+    }
+  }
+]

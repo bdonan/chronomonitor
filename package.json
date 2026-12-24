@@ -1,0 +1,27 @@
+{
+  "name": "chronomonitor",
+  "version": "1.0.0",
+  "description": "Interactive map of Marvel film and show timelines, styled after the TVA screens in Loki",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/dev.js",
+    "build": "node scripts/build.js",
+    "check": "node scripts/check-data.js",
+    "lint": "eslint . && prettier --check .",
+    "format": "eslint --fix . && prettier --write .",
+    "test": "npm run check && npm run build && node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "playwright": "^1.63.0",
+    "prettier": "^3.10.3"
+  }
+}

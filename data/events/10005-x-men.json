@@ -1,0 +1,125 @@
+[
+  {
+    "id": "cuban-missile-crisis",
+    "film": "X-Men: First Class",
+    "title": "Cuban Missile Crisis",
+    "date": 1962.8,
+    "cast": ["charles", "erik", "raven", "beast"],
+    "text": "Charles and Erik stop a war together, then split over what comes next.",
+    "major": true
+  },
+  {
+    "id": "days-of-future-past",
+    "film": "X-Men: Days of Future Past",
+    "title": "Days of Future Past",
+    "date": 1973.1,
+    "cast": ["logan", "charles", "erik", "raven", "beast"],
+    "erasedCast": [
+      "logan-erased",
+      "charles-erased",
+      "erik-erased",
+      "raven-erased",
+      "beast-erased"
+    ],
+    "text": "Logan’s mind arrives from 2023 to stop Raven from killing Trask. History splits here. The original future peels off as the erased branch, and the new one carries on below it.",
+    "major": true,
+    "nexus": {
+      "kind": "branch",
+      "shape": 1
+    }
+  },
+  {
+    "id": "apocalypse-wakes",
+    "film": "X-Men: Apocalypse",
+    "title": "Apocalypse wakes",
+    "date": 1983.5,
+    "cast": ["charles", "erik", "raven", "jean", "cyclops", "storm", "beast", "kurt"],
+    "text": "The first mutant returns and recruits Magneto."
+  },
+  {
+    "id": "dark-phoenix",
+    "film": "Dark Phoenix",
+    "title": "Dark Phoenix",
+    "date": 1992.5,
+    "cast": ["charles", "erik", "raven", "jean", "cyclops", "storm", "beast", "kurt"],
+    "text": "Jean takes in a cosmic force, and Raven is killed. An older Mystique is still alive in Doomsday, and the films don’t explain how.",
+    "withoutSpoilers": {
+      "text": "Jean takes in a cosmic force, and Raven is killed."
+    }
+  },
+  {
+    "id": "wade-gets-his-revenge",
+    "film": "Deadpool",
+    "title": "Wade gets his revenge",
+    "date": 2016.1,
+    "cast": ["wade"],
+    "text": "Deadpool tracks down the man who made him."
+  },
+  {
+    "id": "cable-comes-back",
+    "film": "Deadpool 2",
+    "title": "Cable comes back",
+    "date": 2017.85,
+    "cast": ["wade"],
+    "text": "Cable travels from the future to change it. Wade ends up with a time machine of his own."
+  },
+  {
+    "id": "logan-wakes-up",
+    "film": "X-Men: Days of Future Past",
+    "title": "Logan wakes up",
+    "date": 2023.5,
+    "cast": ["logan", "charles", "jean", "cyclops", "storm", "rogue", "beast"],
+    "text": "Logan wakes in the repaired 2023. Jean and the others are alive, and only he remembers the other history.",
+    "major": true
+  },
+  {
+    "id": "monica-wakes-up-elsewhere",
+    "film": "The Marvels",
+    "title": "Monica wakes up elsewhere",
+    "date": 2027.02,
+    "cast": ["monica", "beast"],
+    "text": "Monica wakes on another Earth, cared for by Beast and a version of her mother.",
+    "creditsScene": true
+  },
+  {
+    "id": "earth-10005-is-destroyed",
+    "film": "Avengers: Doomsday",
+    "title": "Earth-10005 is destroyed",
+    "date": 2028.67,
+    "cast": [
+      "charles",
+      "erik",
+      "raven",
+      "reed",
+      "sam",
+      "yelena",
+      "shang-chi",
+      "thor",
+      "steve",
+      "doom",
+      "cyclops",
+      "beast",
+      "kurt"
+    ],
+    "text": "Thor and Steve arrive from the TVA to warn everyone. Doom turns the Sentinels on the X-Men and fires the last cannon. Beast, Cyclops and Nightcrawler die, and Mystique is never found. The rest escape to Earth-616.",
+    "major": true,
+    "nexus": {
+      "kind": "end",
+      "shape": 7
+    },
+    "doomsday": true
+  },
+  {
+    "id": "the-last-run-north",
+    "film": "Logan",
+    "title": "The last run north",
+    "date": 2029.3,
+    "cast": ["logan", "laura"],
+    "text": "An ailing Charles is killed on the road. Logan dies getting Laura to safety, and she calls him her father. This date falls after Earth-10005 is destroyed on Earth-616’s calendar. The films don’t line the two up, so the link is dashed.",
+    "major": true,
+    "withoutSpoilers": {
+      "cast": ["logan", "charles", "laura"],
+      "text": "An ailing Charles is killed on the road. Logan dies getting Laura to safety, and she calls him her father."
+    }
+  }
+]

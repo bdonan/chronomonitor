@@ -1,0 +1,18 @@
+name: Wrong or missing event
+description: A date, a scene, a character or a detail that isn't right
+labels: [story]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should change?
+      description: Say if it's about Avengers Doomsday, so others can avoid the spoiler.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: How do you know?
+      description: The film or episode, and roughly when in it. A link is fine too.
+    validations:
+      required: true

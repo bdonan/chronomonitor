@@ -1,0 +1,52 @@
+/* VT323, SIL Open Font License 1.1. The build puts it inside the page, so the first paint never waits for it */
+@font-face {
+  font-family: VT323;
+  font-display: swap;
+  src: url(../fonts/vt323.woff2) format('woff2');
+}
+:root {
+  color-scheme: dark;
+  --case: #160a03;
+  --deep: #2b180c;
+  --cream: #ecd6a8;
+  --org: #ff8a1f;
+  --ink: #ffd9a0;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--case);
+  color: var(--cream);
+  font:
+    20px/1.2 VT323,
+    ui-monospace,
+    monospace;
+  overflow: hidden;
+}
+button,
+select {
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.4;
+}
+:focus-visible {
+  outline: 3px solid var(--org);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

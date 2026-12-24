@@ -1,0 +1,175 @@
+[
+  {
+    "id": "logan",
+    "name": "Logan",
+    "heroName": "Wolverine",
+    "color": "#ffd23f",
+    "from": 1930,
+    "to": 2029.4,
+    "gaps": [
+      {
+        "from": 2028.68,
+        "to": 2029.28,
+        "kind": "unknown"
+      }
+    ],
+    "ending": "died",
+    "withoutSpoilers": {
+      "to": 2029.4
+    }
+  },
+  {
+    "id": "charles",
+    "name": "Charles Xavier",
+    "heroName": "Professor X",
+    "color": "#6fb7ff",
+    "from": 1932,
+    "to": 2028.96,
+    "keepInMajorView": true,
+    "withoutSpoilers": {
+      "to": 2029.35,
+      "ending": "died"
+    }
+  },
+  {
+    "id": "erik",
+    "name": "Magneto",
+    "color": "#d86bff",
+    "from": 1930,
+    "to": 2028.96,
+    "alsoKnownAs": "erik lehnsherr"
+  },
+  {
+    "id": "raven",
+    "name": "Mystique",
+    "color": "#4fe0d0",
+    "from": 1934,
+    "to": 2028.69,
+    "alsoKnownAs": "raven",
+    "withoutSpoilers": {
+      "to": 1992.6,
+      "ending": "died"
+    }
+  },
+  {
+    "id": "beast",
+    "name": "Hank McCoy",
+    "heroName": "Beast",
+    "color": "#4a90ff",
+    "from": 1940,
+    "to": 2028.68,
+    "ending": "died",
+    "withoutSpoilers": {
+      "ending": "unknown"
+    }
+  },
+  {
+    "id": "jean",
+    "name": "Jean Grey",
+    "color": "#ff7a4f",
+    "from": 1967,
+    "to": 2028.68,
+    "alsoKnownAs": "phoenix"
+  },
+  {
+    "id": "cyclops",
+    "name": "Scott Summers",
+    "heroName": "Cyclops",
+    "color": "#ff4f6d",
+    "from": 1967,
+    "to": 2028.68,
+    "ending": "died",
+    "withoutSpoilers": {
+      "ending": "unknown"
+    }
+  },
+  {
+    "id": "storm",
+    "name": "Ororo Munroe",
+    "heroName": "Storm",
+    "color": "#dfe9f2",
+    "from": 1967,
+    "to": 2028.68
+  },
+  {
+    "id": "kurt",
+    "name": "Kurt Wagner",
+    "heroName": "Nightcrawler",
+    "color": "#7a7dff",
+    "from": 1967,
+    "to": 2028.68,
+    "ending": "died",
+    "withoutSpoilers": {
+      "ending": "unknown"
+    }
+  },
+  {
+    "id": "rogue",
+    "name": "Rogue",
+    "color": "#7fd18a",
+    "from": 1980,
+    "to": 2028.68
+  },
+  {
+    "id": "laura",
+    "name": "Laura",
+    "heroName": "X-23",
+    "color": "#ffe08a",
+    "from": 2029,
+    "to": 2031,
+    "alsoKnownAs": "wolverine",
+    "keepInMajorView": true
+  },
+  {
+    "id": "wade",
+    "name": "Deadpool",
+    "color": "#ff4545",
+    "from": 1976,
+    "to": 2031,
+    "gaps": [
+      {
+        "from": 2028.17,
+        "to": 2028.99,
+        "kind": "captive"
+      }
+    ],
+    "moves": [
+      {
+        "date": 2028.99,
+        "earth": "battleworld"
+      }
+    ],
+    "alsoKnownAs": "wade wilson",
+    "keepInMajorView": true,
+    "withoutSpoilers": {
+      "moves": []
+    }
+  },
+  {
+    "id": "worst-wolverine",
+    "name": "Wolverine (the worst one)",
+    "color": "#f0b400",
+    "from": 2024.51,
+    "to": 2031,
+    "gaps": [
+      {
+        "from": 2028.17,
+        "to": 2028.99,
+        "kind": "captive"
+      }
+    ],
+    "moves": [
+      {
+        "date": 2028.99,
+        "earth": "battleworld"
+      }
+    ],
+    "alsoKnownAs": "logan",
+    "variant": true,
+    "keepInMajorView": true,
+    "keepStart": true,
+    "withoutSpoilers": {
+      "moves": []
+    }
+  }
+]

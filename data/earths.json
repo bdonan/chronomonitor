@@ -1,0 +1,81 @@
+[
+  {
+    "id": "1127",
+    "name": "Doomsday’s other Earth",
+    "tabName": "Doomsday",
+    "subtitle": "Earth-1127",
+    "case": "1127",
+    "weight": 0.8,
+    "strand": "#ff5a4a",
+    "destroyedAt": 2028.18,
+    "doomsday": true
+  },
+  {
+    "id": "10005-erased",
+    "name": "X-Men, erased",
+    "subtitle": "Earth-10005",
+    "case": "10005",
+    "weight": 0.9,
+    "erased": true,
+    "endsAt": 2023.55
+  },
+  {
+    "id": "10005",
+    "name": "X-Men",
+    "subtitle": "Earth-10005",
+    "case": "10005",
+    "weight": 1.15,
+    "strand": "#ffd23f",
+    "destroyedAt": 2028.68
+  },
+  {
+    "id": "828",
+    "name": "Fantastic Four",
+    "subtitle": "Earth-828",
+    "case": "828",
+    "weight": 0.95,
+    "strand": "#7fc4ff"
+  },
+  {
+    "id": "battleworld",
+    "name": "Battleworld",
+    "subtitle": "Doom’s world",
+    "case": "w",
+    "weight": 1.3,
+    "doomsday": true
+  },
+  {
+    "id": "616",
+    "name": "Sacred Timeline",
+    "subtitle": "Earth-616",
+    "case": "616",
+    "weight": 2.2,
+    "strand": "#ff9a2e"
+  },
+  {
+    "id": "838",
+    "name": "Earth-838",
+    "subtitle": "The Illuminati",
+    "case": "838",
+    "weight": 0.6,
+    "endsAt": 2025.06
+  },
+  {
+    "id": "96283",
+    "name": "Spider-Man ’02",
+    "subtitle": "Earth-96283",
+    "case": "96283",
+    "weight": 0.9,
+    "strand": "#ff7a5a",
+    "destroyedAt": 2028.2
+  },
+  {
+    "id": "120703",
+    "name": "Spider-Man ’12",
+    "subtitle": "Earth-120703",
+    "case": "120703",
+    "weight": 0.9,
+    "strand": "#5aa2ff",
+    "destroyedAt": 2028.2
+  }
+]

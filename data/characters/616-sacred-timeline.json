@@ -1,0 +1,1055 @@
+[
+  {
+    "id": "steve-past",
+    "name": "Steve Rogers",
+    "color": "#5b9bff",
+    "from": 1949,
+    "to": 1970.9,
+    "lane": 25,
+    "gaps": [
+      {
+        "from": 1949.9,
+        "to": 1957.6,
+        "kind": "past"
+      }
+    ],
+    "ending": "over",
+    "moves": [
+      {
+        "date": 1953,
+        "earth": "828"
+      }
+    ],
+    "partOf": "steve",
+    "joinsAfter": "steve-leaves-with-the-stones",
+    "withoutSpoilers": {
+      "ending": "left",
+      "moves": []
+    }
+  },
+  {
+    "id": "steve-old",
+    "name": "Steve Rogers (old)",
+    "heroName": "Captain America (old)",
+    "color": "#5b9bff",
+    "from": 2023.87,
+    "to": 2023.95,
+    "lane": 26,
+    "partOf": "steve",
+    "joinsAfter": "end"
+  },
+  {
+    "id": "red-skull",
+    "name": "Johann Schmidt",
+    "heroName": "Red Skull",
+    "color": "#ff3a30",
+    "from": 1942,
+    "to": 2028.96,
+    "lane": 4,
+    "gaps": [
+      {
+        "from": 1945.21,
+        "to": 2018.31,
+        "kind": "unknown"
+      }
+    ]
+  },
+  {
+    "id": "peggy",
+    "name": "Peggy Carter",
+    "color": "#e8504f",
+    "from": 1943,
+    "to": 2016.35,
+    "lane": 16,
+    "ending": "died"
+  },
+  {
+    "id": "pepper",
+    "name": "Pepper Potts",
+    "color": "#ffb199",
+    "from": 2008,
+    "to": 2028.96,
+    "lane": 22,
+    "alsoKnownAs": "rescue"
+  },
+  {
+    "id": "valkyrie",
+    "name": "Valkyrie",
+    "color": "#9fd6d2",
+    "from": 2017,
+    "to": 2028.96,
+    "lane": 16
+  },
+  {
+    "id": "america-chavez",
+    "name": "America Chavez",
+    "color": "#ff6fd0",
+    "from": 2025,
+    "to": 2028.96,
+    "lane": 41
+  },
+  {
+    "id": "drax",
+    "name": "Drax",
+    "color": "#7fb6a0",
+    "from": 2014,
+    "to": 2028.96,
+    "lane": 11,
+    "gaps": [
+      {
+        "from": 2018.39,
+        "to": 2023.79,
+        "kind": "blip"
+      }
+    ],
+    "alsoKnownAs": "guardians"
+  },
+  {
+    "id": "mantis",
+    "name": "Mantis",
+    "color": "#b7e07a",
+    "from": 2014,
+    "to": 2028.96,
+    "lane": 10,
+    "gaps": [
+      {
+        "from": 2018.39,
+        "to": 2023.79,
+        "kind": "blip"
+      }
+    ],
+    "alsoKnownAs": "guardians"
+  },
+  {
+    "id": "pietro",
+    "name": "Pietro Maximoff",
+    "heroName": "Quicksilver",
+    "color": "#a9c6ff",
+    "from": 2014,
+    "to": 2015.4,
+    "lane": 32,
+    "ending": "died"
+  },
+  {
+    "id": "ultron",
+    "name": "Ultron",
+    "color": "#c9d1d6",
+    "from": 2015,
+    "to": 2028.96,
+    "lane": 3,
+    "gaps": [
+      {
+        "from": 2015.36,
+        "to": 2028,
+        "kind": "unknown"
+      }
+    ]
+  },
+  {
+    "id": "zemo",
+    "name": "Helmut Zemo",
+    "color": "#b58ae0",
+    "from": 2016,
+    "to": 2028.96,
+    "lane": 8,
+    "alsoKnownAs": "baron"
+  },
+  {
+    "id": "hela",
+    "name": "Hela",
+    "color": "#4fbf8b",
+    "from": 2017,
+    "to": 2017.9,
+    "lane": 2,
+    "ending": "died"
+  },
+  {
+    "id": "killmonger",
+    "name": "Erik Killmonger",
+    "heroName": "Killmonger",
+    "color": "#ffc14a",
+    "from": 2016,
+    "to": 2016.7,
+    "lane": 34,
+    "ending": "died"
+  },
+  {
+    "id": "fisk",
+    "name": "Wilson Fisk",
+    "heroName": "Kingpin",
+    "color": "#f0ece2",
+    "from": 2015,
+    "to": 2028.96,
+    "lane": 44
+  },
+  {
+    "id": "namor",
+    "name": "Namor",
+    "color": "#3fc9b0",
+    "from": 2025,
+    "to": 2028.96,
+    "lane": 37
+  },
+  {
+    "id": "jane",
+    "name": "Jane Foster",
+    "color": "#e4c4ff",
+    "from": 2010,
+    "to": 2025.6,
+    "lane": 5,
+    "gaps": [
+      {
+        "from": 2018.39,
+        "to": 2023.79,
+        "kind": "unknown"
+      }
+    ],
+    "ending": "died",
+    "names": [
+      {
+        "name": "Jane Foster"
+      },
+      {
+        "from": 2025.5,
+        "name": "Mighty Thor"
+      }
+    ],
+    "alsoKnownAs": "mighty thor"
+  },
+  {
+    "id": "yondu",
+    "name": "Yondu",
+    "color": "#4f86f0",
+    "from": 2014,
+    "to": 2014.9,
+    "lane": 8,
+    "ending": "died",
+    "alsoKnownAs": "ravager guardians udonta"
+  },
+  {
+    "id": "talos",
+    "name": "Talos",
+    "color": "#79c7a0",
+    "from": 1995,
+    "to": 2026.55,
+    "lane": 6,
+    "ending": "died",
+    "alsoKnownAs": "skrull"
+  },
+  {
+    "id": "carol",
+    "name": "Carol Danvers",
+    "heroName": "Captain Marvel",
+    "color": "#ffcf4a",
+    "from": 1965,
+    "to": 2031,
+    "lane": 18,
+    "names": [
+      {
+        "name": "Carol Danvers"
+      },
+      {
+        "from": 1995.5,
+        "name": "Captain Marvel"
+      }
+    ],
+    "moves": [
+      {
+        "date": 2028.99,
+        "earth": "battleworld"
+      }
+    ],
+    "withoutSpoilers": {
+      "moves": []
+    }
+  },
+  {
+    "id": "monica",
+    "name": "Monica Rambeau",
+    "color": "#e9e4ff",
+    "from": 1984,
+    "to": 2031,
+    "lane": 9,
+    "gaps": [
+      {
+        "from": 2018.39,
+        "to": 2023.79,
+        "kind": "blip"
+      }
+    ],
+    "moves": [
+      {
+        "date": 2026.8,
+        "earth": "10005"
+      },
+      {
+        "date": 2028.99,
+        "earth": "battleworld"
+      }
+    ],
+    "alsoKnownAs": "photon",
+    "withoutSpoilers": {
+      "moves": [
+        {
+          "date": 2026.8,
+          "earth": "10005"
+        }
+      ]
+    }
+  },
+  {
+    "id": "kamala",
+    "name": "Kamala Khan",
+    "heroName": "Ms. Marvel",
+    "color": "#ffb03a",
+    "from": 2025.5,
+    "to": 2028.96,
+    "lane": 19
+  },
+  {
+    "id": "kate",
+    "name": "Kate Bishop",
+    "color": "#c78bff",
+    "from": 2024.6,
+    "to": 2028.96,
+    "lane": 27,
+    "names": [
+      {
+        "name": "Kate Bishop"
+      },
+      {
+        "from": 2024.97,
+        "name": "Hawkeye (Kate)"
+      }
+    ],
+    "alsoKnownAs": "hawkeye"
+  },
+  {
+    "id": "shang-chi",
+    "name": "Shang-Chi",
+    "color": "#ff8a3d",
+    "from": 2023.9,
+    "to": 2028.96,
+    "lane": 26
+  },
+  {
+    "id": "quill",
+    "name": "Peter Quill",
+    "heroName": "Star-Lord",
+    "color": "#ff8f5a",
+    "from": 1980,
+    "to": 2028.96,
+    "lane": 12,
+    "gaps": [
+      {
+        "from": 2018.39,
+        "to": 2023.79,
+        "kind": "blip"
+      }
+    ],
+    "alsoKnownAs": "guardians of the galaxy"
+  },
+  {
+    "id": "gamora",
+    "name": "Gamora",
+    "color": "#6fdc6f",
+    "from": 1983,
+    "to": 2018.33,
+    "lane": 7,
+    "ending": "died"
+  },
+  {
+    "id": "gamora-2014",
+    "name": "Gamora (from 2014)",
+    "color": "#b4ee9c",
+    "from": 2023.79,
+    "to": 2028.96,
+    "lane": 14,
+    "variant": true
+  },
+  {
+    "id": "rocket",
+    "name": "Rocket",
+    "color": "#d9a35b",
+    "from": 2013.7,
+    "to": 2028.96,
+    "lane": 17,
+    "alsoKnownAs": "raccoon guardians"
+  },
+  {
+    "id": "groot",
+    "name": "Groot",
+    "color": "#a8b84a",
+    "from": 2013.7,
+    "to": 2028.96,
+    "lane": 13,
+    "gaps": [
+      {
+        "from": 2018.39,
+        "to": 2023.79,
+        "kind": "blip"
+      }
+    ],
+    "alsoKnownAs": "guardians"
+  },
+  {
+    "id": "nebula",
+    "name": "Nebula",
+    "color": "#6d9bff",
+    "from": 2013.7,
+    "to": 2028.96,
+    "lane": 15,
+    "alsoKnownAs": "guardians"
+  },
+  {
+    "id": "thanos",
+    "name": "Thanos",
+    "color": "#a874d8",
+    "from": 2012,
+    "to": 2018.515,
+    "lane": 14,
+    "ending": "died"
+  },
+  {
+    "id": "thanos-2014",
+    "name": "Thanos (from 2014)",
+    "color": "#c79ae8",
+    "from": 2023.785,
+    "to": 2023.8,
+    "lane": 19,
+    "ending": "died",
+    "variant": true
+  },
+  {
+    "id": "thor",
+    "name": "Thor",
+    "color": "#8fd0ff",
+    "from": 1930,
+    "to": 2028.81,
+    "lane": 20,
+    "ending": "died",
+    "alsoKnownAs": "odinson",
+    "withoutSpoilers": {
+      "ending": "unknown"
+    }
+  },
+  {
+    "id": "loki",
+    "name": "Loki",
+    "color": "#3ddc84",
+    "from": 1930,
+    "to": 2018.265,
+    "lane": 19,
+    "ending": "died"
+  },
+  {
+    "id": "bruce",
+    "name": "Bruce Banner",
+    "heroName": "Hulk",
+    "color": "#a4e04a",
+    "from": 1969,
+    "to": 2031,
+    "lane": 25,
+    "names": [
+      {
+        "name": "Bruce Banner"
+      },
+      {
+        "from": 2010.52,
+        "name": "Hulk"
+      }
+    ],
+    "moves": [
+      {
+        "date": 2028.99,
+        "earth": "battleworld"
+      }
+    ],
+    "withoutSpoilers": {
+      "moves": []
+    }
+  },
+  {
+    "id": "jennifer",
+    "name": "Jennifer Walters",
+    "heroName": "She-Hulk",
+    "color": "#8fe05a",
+    "from": 2025.4,
+    "to": 2028.96,
+    "lane": 31
+  },
+  {
+    "id": "tony",
+    "name": "Tony Stark",
+    "heroName": "Iron Man",
+    "color": "#ff5140",
+    "from": 1970.4,
+    "to": 2023.8,
+    "lane": 24,
+    "ending": "died",
+    "names": [
+      {
+        "name": "Tony Stark"
+      },
+      {
+        "from": 2008.4,
+        "name": "Iron Man"
+      }
+    ]
+  },
+  {
+    "id": "rhodey",
+    "name": "James Rhodes",
+    "heroName": "War Machine",
+    "color": "#9fb0bd",
+    "from": 2007,
+    "to": 2028.96,
+    "lane": 23
+  },
+  {
+    "id": "fury",
+    "name": "Nick Fury",
+    "color": "#c9b58c",
+    "from": 1988,
+    "to": 2028.96,
+    "lane": 21,
+    "gaps": [
+      {
+        "from": 2018.39,
+        "to": 2023.79,
+        "kind": "blip"
+      }
+    ]
+  },
+  {
+    "id": "steve",
+    "name": "Steve Rogers",
+    "heroName": "Captain America",
+    "color": "#5b9bff",
+    "from": 1930,
+    "to": 2031,
+    "lane": 26,
+    "gaps": [
+      {
+        "from": 1945.21,
+        "to": 2011.8,
+        "kind": "frozen"
+      },
+      {
+        "from": 2023.85,
+        "to": 2028.39,
+        "kind": "past"
+      }
+    ],
+    "names": [
+      {
+        "name": "Steve Rogers"
+      },
+      {
+        "from": 1943.9,
+        "name": "Captain America"
+      },
+      {
+        "from": 2028.99,
+        "name": "Nomad",
+        "doomsday": true
+      }
+    ],
+    "moves": [
+      {
+        "date": 2028.99,
+        "earth": "battleworld"
+      }
+    ],
+    "withoutSpoilers": {
+      "to": 2023.86,
+      "ending": "left",
+      "moves": []
+    }
+  },
+  {
+    "id": "natasha",
+    "name": "Natasha Romanoff",
+    "heroName": "Black Widow",
+    "color": "#ff6fa5",
+    "from": 1984,
+    "to": 2023.705,
+    "lane": 27,
+    "ending": "died"
+  },
+  {
+    "id": "yelena",
+    "name": "Yelena Belova",
+    "color": "#e6e06a",
+    "from": 1989,
+    "to": 2028.96,
+    "lane": 40,
+    "gaps": [
+      {
+        "from": 2018.39,
+        "to": 2023.79,
+        "kind": "blip"
+      }
+    ],
+    "alsoKnownAs": "black widow white widow"
+  },
+  {
+    "id": "clint",
+    "name": "Clint Barton",
+    "heroName": "Hawkeye",
+    "color": "#b78cff",
+    "from": 1971,
+    "to": 2028.96,
+    "lane": 28
+  },
+  {
+    "id": "vision",
+    "name": "Vision",
+    "color": "#e8604c",
+    "from": 2015.3,
+    "to": 2018.395,
+    "lane": 37,
+    "ending": "died"
+  },
+  {
+    "id": "white-vision",
+    "name": "White Vision",
+    "color": "#eef3f7",
+    "from": 2023.96,
+    "to": 2028.96,
+    "lane": 2,
+    "alsoKnownAs": "vision"
+  },
+  {
+    "id": "wanda",
+    "name": "Wanda Maximoff",
+    "heroName": "Scarlet Witch",
+    "color": "#ff3f7f",
+    "from": 1989,
+    "to": 2031,
+    "lane": 31,
+    "gaps": [
+      {
+        "from": 2018.39,
+        "to": 2023.79,
+        "kind": "blip"
+      },
+      {
+        "from": 2025.135,
+        "to": 2028.99,
+        "kind": "unknown"
+      }
+    ],
+    "names": [
+      {
+        "name": "Wanda Maximoff"
+      },
+      {
+        "from": 2023.96,
+        "name": "Scarlet Witch"
+      }
+    ],
+    "moves": [
+      {
+        "date": 2028.99,
+        "earth": "battleworld"
+      }
+    ],
+    "withoutSpoilers": {
+      "to": 2025.14,
+      "moves": []
+    }
+  },
+  {
+    "id": "agatha",
+    "name": "Agatha Harkness",
+    "color": "#b06be0",
+    "from": 2023.7,
+    "to": 2028.96,
+    "lane": 7
+  },
+  {
+    "id": "sam",
+    "name": "Sam Wilson",
+    "color": "#ff9d9d",
+    "from": 1978,
+    "to": 2031,
+    "lane": 29,
+    "gaps": [
+      {
+        "from": 2018.39,
+        "to": 2023.79,
+        "kind": "blip"
+      }
+    ],
+    "names": [
+      {
+        "name": "Falcon"
+      },
+      {
+        "from": 2024.28,
+        "name": "Captain America (Sam)"
+      }
+    ],
+    "moves": [
+      {
+        "date": 2028.99,
+        "earth": "battleworld"
+      }
+    ],
+    "alsoKnownAs": "falcon captain america",
+    "withoutSpoilers": {
+      "moves": []
+    }
+  },
+  {
+    "id": "bucky",
+    "name": "Bucky Barnes",
+    "color": "#b9c4cf",
+    "from": 1930,
+    "to": 2031,
+    "lane": 30,
+    "gaps": [
+      {
+        "from": 1945,
+        "to": 2014.2,
+        "kind": "unknown"
+      },
+      {
+        "from": 2018.39,
+        "to": 2023.79,
+        "kind": "blip"
+      }
+    ],
+    "names": [
+      {
+        "name": "Bucky Barnes"
+      },
+      {
+        "from": 1945.2,
+        "name": "Winter Soldier"
+      },
+      {
+        "from": 2016.73,
+        "name": "Bucky Barnes"
+      }
+    ],
+    "moves": [
+      {
+        "date": 2028.99,
+        "earth": "battleworld"
+      }
+    ],
+    "alsoKnownAs": "winter soldier white wolf",
+    "withoutSpoilers": {
+      "moves": []
+    }
+  },
+  {
+    "id": "tchalla",
+    "name": "T’Challa",
+    "heroName": "Black Panther",
+    "color": "#9a86ff",
+    "from": 1977,
+    "to": 2024.355,
+    "lane": 35,
+    "gaps": [
+      {
+        "from": 2018.39,
+        "to": 2023.79,
+        "kind": "blip"
+      }
+    ],
+    "ending": "died"
+  },
+  {
+    "id": "shuri",
+    "name": "Shuri",
+    "color": "#c3a4ff",
+    "from": 2016,
+    "to": 2031,
+    "lane": 36,
+    "gaps": [
+      {
+        "from": 2018.39,
+        "to": 2023.79,
+        "kind": "blip"
+      }
+    ],
+    "names": [
+      {
+        "name": "Shuri"
+      },
+      {
+        "from": 2025.41,
+        "name": "Black Panther (Shuri)"
+      }
+    ],
+    "moves": [
+      {
+        "date": 2028.99,
+        "earth": "battleworld"
+      }
+    ],
+    "alsoKnownAs": "black panther",
+    "withoutSpoilers": {
+      "moves": []
+    }
+  },
+  {
+    "id": "riri",
+    "name": "Riri Williams",
+    "heroName": "Ironheart",
+    "color": "#ff6a8a",
+    "from": 2025.1,
+    "to": 2028.96,
+    "lane": 35
+  },
+  {
+    "id": "scott",
+    "name": "Scott Lang",
+    "heroName": "Ant-Man",
+    "color": "#ffb14a",
+    "from": 1970,
+    "to": 2028.55,
+    "lane": 38,
+    "gaps": [
+      {
+        "from": 2018.39,
+        "to": 2023.55,
+        "kind": "quantum"
+      }
+    ],
+    "ending": "died",
+    "names": [
+      {
+        "name": "Scott Lang"
+      },
+      {
+        "from": 2015.56,
+        "name": "Ant-Man"
+      }
+    ],
+    "withoutSpoilers": {
+      "ending": "unknown"
+    }
+  },
+  {
+    "id": "hope",
+    "name": "Hope van Dyne",
+    "heroName": "Wasp",
+    "color": "#ffe066",
+    "from": 2014.8,
+    "to": 2028.96,
+    "lane": 39,
+    "gaps": [
+      {
+        "from": 2018.39,
+        "to": 2023.79,
+        "kind": "blip"
+      }
+    ],
+    "names": [
+      {
+        "name": "Hope van Dyne"
+      },
+      {
+        "from": 2018.1,
+        "name": "Wasp"
+      }
+    ]
+  },
+  {
+    "id": "strange",
+    "name": "Stephen Strange",
+    "heroName": "Doctor Strange",
+    "color": "#ff7bd5",
+    "from": 1976,
+    "to": 2031,
+    "lane": 34,
+    "gaps": [
+      {
+        "from": 2018.39,
+        "to": 2023.79,
+        "kind": "blip"
+      }
+    ],
+    "names": [
+      {
+        "name": "Stephen Strange"
+      },
+      {
+        "from": 2017.05,
+        "name": "Doctor Strange"
+      }
+    ],
+    "moves": [
+      {
+        "date": 2028.99,
+        "earth": "battleworld"
+      }
+    ],
+    "alsoKnownAs": "dr",
+    "withoutSpoilers": {
+      "moves": []
+    }
+  },
+  {
+    "id": "wong",
+    "name": "Wong",
+    "color": "#e79a5a",
+    "from": 2016.5,
+    "to": 2031,
+    "lane": 33,
+    "moves": [
+      {
+        "date": 2028.99,
+        "earth": "battleworld"
+      }
+    ],
+    "withoutSpoilers": {
+      "moves": []
+    }
+  },
+  {
+    "id": "peter",
+    "name": "Peter Parker",
+    "heroName": "Spider-Man",
+    "color": "#ff6666",
+    "from": 2001.6,
+    "to": 2031,
+    "lane": 32,
+    "gaps": [
+      {
+        "from": 2018.39,
+        "to": 2023.79,
+        "kind": "blip"
+      }
+    ],
+    "names": [
+      {
+        "name": "Peter Parker"
+      },
+      {
+        "from": 2016.45,
+        "name": "Spider-Man"
+      }
+    ],
+    "moves": [
+      {
+        "date": 2028.99,
+        "earth": "battleworld"
+      }
+    ],
+    "withoutSpoilers": {
+      "moves": []
+    }
+  },
+  {
+    "id": "norman-in-2024",
+    "name": "Norman Osborn (in 2024)",
+    "heroName": "Green Goblin (in 2024)",
+    "color": "#b6e34a",
+    "from": 2024.83,
+    "to": 2024.95,
+    "lane": 37,
+    "ending": "home",
+    "alsoKnownAs": "no way home",
+    "variant": true
+  },
+  {
+    "id": "otto-in-2024",
+    "name": "Otto Octavius (in 2024)",
+    "heroName": "Doctor Octopus (in 2024)",
+    "color": "#c9b458",
+    "from": 2024.83,
+    "to": 2024.95,
+    "lane": 35,
+    "ending": "home",
+    "alsoKnownAs": "doc ock no way home",
+    "variant": true
+  },
+  {
+    "id": "max-in-2024",
+    "name": "Max Dillon (in 2024)",
+    "heroName": "Electro (in 2024)",
+    "color": "#5fe3ff",
+    "from": 2024.83,
+    "to": 2024.95,
+    "lane": 41,
+    "ending": "home",
+    "alsoKnownAs": "no way home",
+    "variant": true
+  },
+  {
+    "id": "matt",
+    "name": "Matt Murdock",
+    "heroName": "Daredevil",
+    "color": "#e02848",
+    "from": 2014.6,
+    "to": 2028.96,
+    "lane": 43
+  },
+  {
+    "id": "frank",
+    "name": "Frank Castle",
+    "heroName": "Punisher",
+    "color": "#d5d9dc",
+    "from": 2015,
+    "to": 2028.96,
+    "lane": 42
+  },
+  {
+    "id": "jessica",
+    "name": "Jessica Jones",
+    "color": "#9d8cf5",
+    "from": 2015,
+    "to": 2028.96,
+    "lane": 46,
+    "alsoKnownAs": "defenders alias"
+  },
+  {
+    "id": "luke",
+    "name": "Luke Cage",
+    "color": "#f2d24a",
+    "from": 2015,
+    "to": 2028.96,
+    "lane": 47,
+    "alsoKnownAs": "power man defenders"
+  },
+  {
+    "id": "maya",
+    "name": "Maya Lopez",
+    "heroName": "Echo",
+    "color": "#e08f62",
+    "from": 2024,
+    "to": 2028.96,
+    "lane": 45
+  },
+  {
+    "id": "marc",
+    "name": "Marc Spector",
+    "heroName": "Moon Knight",
+    "color": "#f2f0e6",
+    "from": 2025,
+    "to": 2028.96,
+    "lane": 24
+  },
+  {
+    "id": "sersi",
+    "name": "Sersi",
+    "color": "#5fd6a8",
+    "from": 2024.4,
+    "to": 2028.96,
+    "lane": 0
+  },
+  {
+    "id": "simon",
+    "name": "Simon Williams",
+    "heroName": "Wonder Man",
+    "color": "#ff5fa0",
+    "from": 2027.2,
+    "to": 2028.96,
+    "lane": 1
+  }
+]

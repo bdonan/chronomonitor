@@ -1,0 +1,15 @@
+name: Something doesn't work
+description: The map looks wrong or does something odd
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Which device and browser?
+      placeholder: iPhone 15, Safari

@@ -1,0 +1,1181 @@
+[
+  {
+    "id": "the-tesseract-is-taken",
+    "film": "Captain America: The First Avenger",
+    "title": "The Tesseract is taken",
+    "date": 1942.2,
+    "cast": ["red-skull"],
+    "text": "Hydra’s Red Skull steals the Tesseract from a church in Norway and builds weapons from it."
+  },
+  {
+    "id": "the-howling-commandos",
+    "film": "Captain America: The First Avenger",
+    "title": "The Howling Commandos",
+    "date": 1943.9,
+    "cast": ["steve", "bucky", "peggy"],
+    "text": "Steve frees Bucky’s unit and the team forms."
+  },
+  {
+    "id": "into-the-ice",
+    "film": "Captain America: The First Avenger",
+    "title": "Into the ice",
+    "date": 1945.2,
+    "cast": ["steve", "peggy", "red-skull"],
+    "text": "Red Skull is swallowed by the Tesseract. Steve promises Peggy a dance, then puts the Valkyrie into the ice. He stays frozen until 2011."
+  },
+  {
+    "id": "the-dance-with-peggy",
+    "film": "Avengers: Endgame",
+    "title": "The dance with Peggy",
+    "date": 1949.3,
+    "cast": ["steve-past"],
+    "text": "With the stones returned, Steve goes back to Peggy and they finally get their dance. He stays, and that starts a branch. The film gives no year, but 1949 is the usual reading.",
+    "nexus": {
+      "kind": "branch",
+      "shape": 3
+    },
+    "journey": "steve",
+    "castStatus": {
+      "steve-past": "In the past"
+    }
+  },
+  {
+    "id": "carol-breaks-free",
+    "film": "Captain Marvel",
+    "title": "Carol breaks free",
+    "date": 1995.5,
+    "cast": ["carol", "monica", "fury", "talos"],
+    "text": "Carol learns the truth about the Kree and sides with Talos and his Skrulls. She meets young Monica again."
+  },
+  {
+    "id": "i-am-iron-man",
+    "film": "Iron Man",
+    "title": "“I am Iron Man”",
+    "date": 2008.4,
+    "cast": ["tony", "rhodey", "pepper"],
+    "text": "Tony tells the world who he is.",
+    "major": true
+  },
+  {
+    "id": "the-avengers-initiative",
+    "film": "Iron Man",
+    "title": "The Avengers Initiative",
+    "date": 2008.75,
+    "cast": ["tony", "fury"],
+    "text": "Nick Fury is waiting in Tony’s house with an idea about a team.",
+    "creditsScene": true
+  },
+  {
+    "id": "fury-at-the-donut-shop",
+    "film": "Iron Man 2",
+    "title": "Fury at the donut shop",
+    "date": 2010.35,
+    "cast": ["tony", "natasha", "fury"],
+    "text": "Fury finds a hungover Tony inside a giant donut. Natasha drops her cover and turns up in her S.H.I.E.L.D. suit."
+  },
+  {
+    "id": "stark-expo-attack",
+    "film": "Iron Man 2",
+    "title": "Stark Expo attack",
+    "date": 2010.42,
+    "cast": ["tony", "natasha", "rhodey", "pepper"],
+    "text": "Natasha works undercover beside Tony."
+  },
+  {
+    "id": "thor-is-banished",
+    "film": "Thor",
+    "title": "Thor is banished",
+    "date": 2010.46,
+    "cast": ["thor", "loki", "clint", "jane"],
+    "text": "Thor lands in New Mexico and meets Jane Foster, while Loki takes the throne. Same week as the Expo."
+  },
+  {
+    "id": "harlem",
+    "film": "The Incredible Hulk",
+    "title": "Harlem",
+    "date": 2010.52,
+    "cast": ["bruce"],
+    "text": "Bruce lets the Hulk loose to stop the Abomination, days after the Expo."
+  },
+  {
+    "id": "fury-and-the-tesseract",
+    "film": "Thor",
+    "title": "Fury and the Tesseract",
+    "date": 2010.8,
+    "cast": ["fury", "loki"],
+    "text": "Fury shows Selvig the Tesseract while Loki quietly watches.",
+    "creditsScene": true,
+    "stones": ["space-stone"]
+  },
+  {
+    "id": "steve-gets-a-mission",
+    "film": "The Avengers",
+    "title": "Steve gets a mission",
+    "date": 2011.95,
+    "cast": ["steve", "fury"],
+    "text": "Newly awake in modern New York, Steve is asked to help save the world.",
+    "shownAfter": "Captain America: The First Avenger"
+  },
+  {
+    "id": "battle-of-new-york",
+    "film": "The Avengers",
+    "title": "Battle of New York",
+    "date": 2012.34,
+    "lasts": 0.08,
+    "cast": ["tony", "steve", "thor", "natasha", "clint", "bruce", "loki", "fury"],
+    "text": "Six people who can barely share a room become the Avengers. In 2023 the time heist returns here, and a Loki variant slips away to the TVA.",
+    "major": true,
+    "nexus": {
+      "kind": "branch",
+      "shape": 9
+    }
+  },
+  {
+    "id": "the-one-behind-it",
+    "film": "The Avengers",
+    "title": "The one behind it",
+    "date": 2012.6,
+    "cast": ["thanos"],
+    "text": "Thanos hears that Earth fought back, and smiles.",
+    "creditsScene": true
+  },
+  {
+    "id": "the-mandarin",
+    "film": "Iron Man 3",
+    "title": "The Mandarin",
+    "date": 2012.96,
+    "cast": ["tony", "rhodey", "pepper"],
+    "text": "Tony takes on Killian over Christmas."
+  },
+  {
+    "id": "tony-tells-bruce-everything",
+    "film": "Iron Man 3",
+    "title": "Tony tells Bruce everything",
+    "date": 2013.08,
+    "cast": ["tony", "bruce"],
+    "text": "The whole film turns out to be Tony’s story to Bruce, who fell asleep near the start.",
+    "creditsScene": true
+  },
+  {
+    "id": "the-convergence",
+    "film": "Thor: The Dark World",
+    "title": "The Convergence",
+    "date": 2013.86,
+    "cast": ["thor", "loki", "jane"],
+    "text": "The Aether gets inside Jane, and the brothers work together against Malekith."
+  },
+  {
+    "id": "shield-falls",
+    "film": "Captain America: The Winter Soldier",
+    "title": "S.H.I.E.L.D. falls",
+    "date": 2014.25,
+    "cast": ["steve", "natasha", "sam", "bucky", "fury"],
+    "text": "Hydra has been inside S.H.I.E.L.D. all along, and its best assassin is Steve’s best friend."
+  },
+  {
+    "id": "the-twins",
+    "film": "Captain America: The Winter Soldier",
+    "title": "The twins",
+    "date": 2014.4,
+    "cast": ["wanda", "pietro"],
+    "text": "Hydra’s Strucker is keeping Wanda and Pietro in cells.",
+    "creditsScene": true,
+    "stones": ["mind-stone"]
+  },
+  {
+    "id": "battle-of-xandar",
+    "film": "Guardians of the Galaxy",
+    "title": "Battle of Xandar",
+    "date": 2014.6,
+    "cast": ["quill", "gamora", "rocket", "groot", "nebula", "drax", "yondu"],
+    "text": "Groot gives his life to shield his friends, and four outlaws hold the Power Stone together. A cutting grows into a new Groot."
+  },
+  {
+    "id": "the-living-planet",
+    "film": "Guardians of the Galaxy Vol. 2",
+    "title": "The living planet",
+    "date": 2014.85,
+    "cast": ["quill", "gamora", "rocket", "groot", "nebula", "drax", "mantis", "yondu"],
+    "text": "Quill finds his real father and has to destroy him. Yondu, the one who raised him, dies bringing him home."
+  },
+  {
+    "id": "the-man-without-fear",
+    "film": "Daredevil",
+    "title": "The man without fear",
+    "date": 2015.1,
+    "cast": ["matt", "fisk"],
+    "text": "Matt Murdock puts on a mask and takes on Wilson Fisk."
+  },
+  {
+    "id": "jessica-faces-kilgrave",
+    "film": "Jessica Jones",
+    "title": "Jessica faces Kilgrave",
+    "date": 2015.22,
+    "cast": ["jessica", "luke"],
+    "text": "A detective with super strength hunts the man who once controlled her mind. The case leads her to Luke Cage, whose skin can’t be broken."
+  },
+  {
+    "id": "battle-of-sokovia",
+    "film": "Avengers: Age of Ultron",
+    "title": "Battle of Sokovia",
+    "date": 2015.35,
+    "cast": [
+      "tony",
+      "steve",
+      "thor",
+      "natasha",
+      "clint",
+      "bruce",
+      "rhodey",
+      "vision",
+      "wanda",
+      "fury",
+      "pietro",
+      "ultron"
+    ],
+    "text": "Ultron lifts a city into the sky. Vision is born, Wanda changes sides, and she loses her brother Pietro.",
+    "major": true
+  },
+  {
+    "id": "thanos-takes-the-gauntlet",
+    "film": "Avengers: Age of Ultron",
+    "title": "Thanos takes the gauntlet",
+    "date": 2015.45,
+    "cast": ["thanos"],
+    "text": "Tired of others failing him, Thanos decides to collect the stones himself.",
+    "creditsScene": true
+  },
+  {
+    "id": "break-in-at-avengers-hq",
+    "film": "Ant-Man",
+    "title": "Break-in at Avengers HQ",
+    "date": 2015.56,
+    "cast": ["scott", "sam"],
+    "text": "Scott shrinks past Sam to steal a device."
+  },
+  {
+    "id": "scott-goes-subatomic",
+    "film": "Ant-Man",
+    "title": "Scott goes subatomic",
+    "date": 2015.68,
+    "cast": ["scott", "hope"],
+    "text": "Scott shrinks past the limit to beat Yellowjacket, and makes it back."
+  },
+  {
+    "id": "meeting-the-punisher",
+    "film": "Daredevil",
+    "title": "Meeting the Punisher",
+    "date": 2015.84,
+    "cast": ["matt", "frank"],
+    "text": "Frank Castle goes to war on the gangs he blames for killing his family. Matt stops him, then defends him in court."
+  },
+  {
+    "id": "peggys-funeral",
+    "film": "Captain America: Civil War",
+    "title": "Peggy’s funeral",
+    "date": 2016.33,
+    "cast": ["peggy", "steve", "sam"],
+    "text": "Peggy dies in her sleep. Her niece’s words at the service make up Steve’s mind about the Accords."
+  },
+  {
+    "id": "under-midland-circle",
+    "film": "The Defenders",
+    "title": "Under Midland Circle",
+    "date": 2016.38,
+    "cast": ["matt", "jessica", "luke"],
+    "text": "Daredevil, Jessica Jones, Luke Cage and Iron Fist team up against the Hand. Matt stays behind as the building falls, and the others think he’s dead."
+  },
+  {
+    "id": "the-airport-fight",
+    "film": "Captain America: Civil War",
+    "title": "The airport fight",
+    "date": 2016.42,
+    "cast": [
+      "tony",
+      "steve",
+      "natasha",
+      "rhodey",
+      "clint",
+      "vision",
+      "wanda",
+      "sam",
+      "bucky",
+      "scott",
+      "tchalla",
+      "peter"
+    ],
+    "text": "The Sokovia Accords split the Avengers in two. Friends fight friends, and Rhodey is badly hurt.",
+    "major": true
+  },
+  {
+    "id": "the-truth-in-siberia",
+    "film": "Captain America: Civil War",
+    "title": "The truth in Siberia",
+    "date": 2016.5,
+    "cast": ["tony", "steve", "bucky", "tchalla", "zemo"],
+    "text": "Zemo plays a tape: Bucky killed Tony’s parents, and Steve knew. The friendship ends there. T’Challa, done with revenge, turns Zemo in."
+  },
+  {
+    "id": "the-red-room-falls",
+    "film": "Black Widow",
+    "title": "The Red Room falls",
+    "date": 2016.58,
+    "cast": ["natasha", "yelena"],
+    "text": "Natasha goes back for the sister she left behind, and they bring down the program that made them."
+  },
+  {
+    "id": "the-throne-of-wakanda",
+    "film": "Black Panther",
+    "title": "The throne of Wakanda",
+    "date": 2016.66,
+    "cast": ["tchalla", "shuri", "killmonger"],
+    "text": "T’Challa loses his crown to Killmonger, the cousin his father abandoned. He wins it back and opens Wakanda to the world.",
+    "major": true
+  },
+  {
+    "id": "bucky-wakes-in-wakanda",
+    "film": "Black Panther",
+    "title": "Bucky wakes in Wakanda",
+    "date": 2016.75,
+    "cast": ["bucky", "shuri"],
+    "text": "Shuri has cleared Hydra’s programming from his mind.",
+    "creditsScene": true
+  },
+  {
+    "id": "the-vulture",
+    "film": "Spider-Man: Homecoming",
+    "title": "The Vulture",
+    "date": 2016.83,
+    "cast": ["peter", "tony"],
+    "text": "Peter stops Toomes without his Stark suit, then turns down the Avengers."
+  },
+  {
+    "id": "dormammus-bargain",
+    "film": "Doctor Strange",
+    "title": "Dormammu’s bargain",
+    "date": 2017.05,
+    "cast": ["strange", "wong"],
+    "text": "Strange traps himself in a loop to save Earth."
+  },
+  {
+    "id": "thor-asks-for-directions",
+    "film": "Thor: Ragnarok",
+    "title": "Thor asks for directions",
+    "date": 2017.55,
+    "cast": ["strange", "thor"],
+    "text": "Strange agrees to help Thor find Odin.",
+    "shownAfter": "Doctor Strange"
+  },
+  {
+    "id": "ragnarok",
+    "film": "Thor: Ragnarok",
+    "title": "Ragnarok",
+    "date": 2017.86,
+    "cast": ["thor", "loki", "bruce", "valkyrie", "hela"],
+    "text": "Hela, the sister Thor never knew about, takes the throne. He finally understands that Asgard is its people, and lets the place burn to save them."
+  },
+  {
+    "id": "janet-comes-home",
+    "film": "Ant-Man and the Wasp",
+    "title": "Janet comes home",
+    "date": 2018.1,
+    "cast": ["scott", "hope"],
+    "text": "Hope and Hank bring Janet back after 30 years in the Quantum Realm."
+  },
+  {
+    "id": "avengers-interview",
+    "film": "Deadpool & Wolverine",
+    "title": "Avengers interview",
+    "date": 2018.17,
+    "cast": ["wade"],
+    "text": "Wade crosses to Earth-616 to apply for the Avengers. He is turned down."
+  },
+  {
+    "id": "a-much-bigger-ship",
+    "film": "Thor: Ragnarok",
+    "title": "A much bigger ship",
+    "date": 2018.22,
+    "cast": ["thor", "loki", "bruce", "thanos"],
+    "text": "The last Asgardians are looking for a home when Thanos’s ship fills the sky.",
+    "creditsScene": true
+  },
+  {
+    "id": "lokis-last-trick",
+    "film": "Avengers: Infinity War",
+    "title": "Loki’s last trick",
+    "date": 2018.26,
+    "cast": ["thor", "loki", "bruce", "thanos"],
+    "text": "Loki tries to stab Thanos and is killed in front of his brother. The Tesseract changes hands."
+  },
+  {
+    "id": "thanoss-children-reach-new-york",
+    "film": "Avengers: Infinity War",
+    "title": "Thanos’s children reach New York",
+    "date": 2018.268,
+    "cast": ["tony", "strange", "bruce", "wong", "peter"],
+    "text": "Bruce crashes into Strange’s house with a warning. Tony meets the wizards, Peter follows them into space, and Wong stays to guard the door."
+  },
+  {
+    "id": "thor-meets-the-guardians",
+    "film": "Avengers: Infinity War",
+    "title": "Thor meets the Guardians",
+    "date": 2018.277,
+    "cast": ["thor", "quill", "gamora", "rocket", "groot", "drax", "mantis"],
+    "text": "The Guardians answer a distress call and find Thor floating among the dead. He leaves with Rocket and Groot to get a new weapon."
+  },
+  {
+    "id": "rescue-in-edinburgh",
+    "film": "Avengers: Infinity War",
+    "title": "Rescue in Edinburgh",
+    "date": 2018.286,
+    "cast": ["steve", "natasha", "sam", "wanda", "vision"],
+    "text": "Wanda and Vision are ambushed for the Mind Stone. Steve steps out of the shadows, with Natasha and Sam beside him."
+  },
+  {
+    "id": "too-late-at-knowhere",
+    "film": "Avengers: Infinity War",
+    "title": "Too late at Knowhere",
+    "date": 2018.295,
+    "cast": ["quill", "gamora", "thanos", "drax", "mantis"],
+    "text": "Thanos already has the Reality Stone when the Guardians arrive. He takes Gamora with him.",
+    "stones": ["space-stone", "power-stone"]
+  },
+  {
+    "id": "thanos-gives-up-gamora",
+    "film": "Avengers: Infinity War",
+    "title": "Thanos gives up Gamora",
+    "date": 2018.325,
+    "cast": ["gamora", "thanos", "red-skull"],
+    "text": "Red Skull guards the Soul Stone and names its price: whoever you love most. Thanos throws Gamora from the cliff.",
+    "major": true,
+    "stones": ["space-stone", "power-stone", "reality-stone"]
+  },
+  {
+    "id": "stormbreaker",
+    "film": "Avengers: Infinity War",
+    "title": "Stormbreaker",
+    "date": 2018.341,
+    "cast": ["thor", "rocket", "groot"],
+    "text": "Thor takes the full force of a star to restart the forge at Nidavellir, and Groot gives his own arm for the handle."
+  },
+  {
+    "id": "fight-on-titan",
+    "film": "Avengers: Infinity War",
+    "title": "Fight on Titan",
+    "date": 2018.355,
+    "cast": ["tony", "strange", "peter", "quill", "nebula", "thanos", "drax", "mantis"],
+    "text": "They nearly get the gauntlet off, until Quill learns Gamora is dead. Strange trades the Time Stone for Tony’s life.",
+    "stones": ["space-stone", "power-stone", "reality-stone", "soul-stone"]
+  },
+  {
+    "id": "the-snap-in-wakanda",
+    "film": "Avengers: Infinity War",
+    "title": "The snap in Wakanda",
+    "date": 2018.39,
+    "cast": [
+      "steve",
+      "thor",
+      "natasha",
+      "bruce",
+      "rhodey",
+      "sam",
+      "bucky",
+      "vision",
+      "wanda",
+      "tchalla",
+      "shuri",
+      "rocket",
+      "groot",
+      "thanos"
+    ],
+    "text": "Wanda kills the man she loves to save everyone. Thanos rewinds it, takes the stone from Vision and snaps. Half of all life is gone. Dotted lines are the people who turned to dust.",
+    "major": true,
+    "stones": ["space-stone", "power-stone", "reality-stone", "soul-stone", "time-stone"]
+  },
+  {
+    "id": "fury-sends-a-page",
+    "film": "Avengers: Infinity War",
+    "title": "Fury sends a page",
+    "date": 2018.39,
+    "cast": ["fury"],
+    "text": "At the moment of the snap, Maria Hill turns to dust, then Fury. His pager reaches Captain Marvel.",
+    "creditsScene": true
+  },
+  {
+    "id": "nobody-pulls-him-out",
+    "film": "Ant-Man and the Wasp",
+    "title": "Nobody pulls him out",
+    "date": 2018.39,
+    "cast": ["scott", "hope"],
+    "text": "At the same moment, Hope and her parents turn to dust. Nobody is left to pull Scott out of the Quantum Realm.",
+    "creditsScene": true
+  },
+  {
+    "id": "wheres-fury",
+    "film": "Captain Marvel",
+    "title": "“Where’s Fury?”",
+    "date": 2018.46,
+    "cast": ["carol", "steve", "natasha", "bruce", "rhodey"],
+    "text": "The Avengers are studying Fury’s pager when Carol appears behind them.",
+    "creditsScene": true
+  },
+  {
+    "id": "carol-brings-tony-home",
+    "film": "Avengers: Endgame",
+    "title": "Carol brings Tony home",
+    "date": 2018.487,
+    "cast": [
+      "carol",
+      "tony",
+      "nebula",
+      "steve",
+      "pepper",
+      "rhodey",
+      "natasha",
+      "bruce",
+      "rocket"
+    ],
+    "text": "Tony and Nebula have been drifting in space for weeks when a light fills the window. Carol carries the ship back to Earth."
+  },
+  {
+    "id": "the-garden",
+    "film": "Avengers: Endgame",
+    "title": "The Garden",
+    "date": 2018.51,
+    "cast": [
+      "thor",
+      "steve",
+      "natasha",
+      "bruce",
+      "rhodey",
+      "carol",
+      "rocket",
+      "nebula",
+      "thanos"
+    ],
+    "text": "Three weeks after the snap, the Avengers find Thanos. He has destroyed the stones, so nothing can be undone. Thor kills him, and it doesn’t help.",
+    "major": true
+  },
+  {
+    "id": "the-time-heist",
+    "film": "Avengers: Endgame",
+    "title": "The time heist",
+    "date": 2023.61,
+    "cast": [
+      "tony",
+      "steve",
+      "bruce",
+      "thor",
+      "natasha",
+      "clint",
+      "rhodey",
+      "scott",
+      "rocket",
+      "nebula"
+    ],
+    "text": "Scott’s five hours in the Quantum Realm give Tony the answer. The team splits up to borrow the stones from 1970, 2012, 2013 and 2014.",
+    "links": [
+      {
+        "date": 1970.3,
+        "earth": "616"
+      },
+      {
+        "date": 2012.34,
+        "earth": "616"
+      },
+      {
+        "date": 2013.86,
+        "earth": "616"
+      },
+      {
+        "date": 2014.6,
+        "earth": "616"
+      }
+    ]
+  },
+  {
+    "id": "the-sacrifice-on-vormir",
+    "film": "Avengers: Endgame",
+    "title": "The sacrifice on Vormir",
+    "date": 2023.7,
+    "cast": ["natasha", "clint", "red-skull"],
+    "text": "Natasha and Clint jump back to 2014 for the Soul Stone, and it takes a life. They fight over who gets to die. She wins, so he can go home to his family.",
+    "links": [
+      {
+        "date": 2014.6,
+        "earth": "616"
+      }
+    ]
+  },
+  {
+    "id": "battle-of-earth-tonys-sacrifice",
+    "film": "Avengers: Endgame",
+    "title": "Battle of Earth: Tony’s sacrifice",
+    "date": 2023.79,
+    "cast": [
+      "carol",
+      "quill",
+      "gamora-2014",
+      "rocket",
+      "groot",
+      "nebula",
+      "thor",
+      "bruce",
+      "tony",
+      "rhodey",
+      "steve",
+      "clint",
+      "wanda",
+      "sam",
+      "bucky",
+      "tchalla",
+      "shuri",
+      "scott",
+      "hope",
+      "strange",
+      "wong",
+      "peter",
+      "thanos-2014",
+      "pepper",
+      "valkyrie",
+      "drax",
+      "mantis"
+    ],
+    "text": "Everyone comes back for one last stand. Tony takes the stones, snaps Thanos’s army away and dies saving them all. This Gamora is from 2014, so she has her own line.",
+    "major": true,
+    "nexus": {
+      "kind": "cross",
+      "from": "2014",
+      "to": "2023",
+      "title": "CROSSING TIME",
+      "shape": 23
+    },
+    "links": [
+      {
+        "date": 2014.6,
+        "earth": "616",
+        "arrivesHere": true
+      }
+    ]
+  },
+  {
+    "id": "tonys-funeral",
+    "film": "Avengers: Endgame",
+    "title": "Tony’s funeral",
+    "date": 2023.83,
+    "cast": [
+      "pepper",
+      "rhodey",
+      "steve",
+      "thor",
+      "bruce",
+      "clint",
+      "wanda",
+      "sam",
+      "bucky",
+      "peter",
+      "strange",
+      "wong",
+      "scott",
+      "hope",
+      "tchalla",
+      "shuri",
+      "quill",
+      "drax",
+      "mantis",
+      "nebula",
+      "rocket",
+      "groot",
+      "carol",
+      "fury"
+    ],
+    "text": "Pepper floats his first arc reactor out onto the lake. Nearly everyone he fought beside is there, and Fury watches from the porch."
+  },
+  {
+    "id": "steve-leaves-with-the-stones",
+    "film": "Avengers: Endgame",
+    "title": "Steve leaves with the stones",
+    "date": 2023.85,
+    "cast": ["steve", "sam", "bucky", "bruce"],
+    "text": "Steve takes the stones, and Thor’s hammer, back to where they came from. He’s due back in five seconds. He doesn’t come back.",
+    "links": [
+      {
+        "date": 1949.3,
+        "earth": "616"
+      }
+    ],
+    "linksShownFor": ["steve"],
+    "journey": "steve"
+  },
+  {
+    "id": "steve-passes-on-the-shield",
+    "film": "Avengers: Endgame",
+    "title": "Steve passes on the shield",
+    "date": 2023.876,
+    "cast": ["steve-old", "sam", "bucky"],
+    "text": "An old Steve is waiting on a bench by the lake, and he hands Sam the shield. This comes from later in his life. In Doomsday he’s still young and hasn’t done it yet, and the film doesn’t explain how he gets here.",
+    "links": [
+      {
+        "date": 2029.6,
+        "earth": "battleworld",
+        "arrivesHere": true
+      }
+    ],
+    "linksShownFor": ["steve"],
+    "journey": "steve",
+    "castStatus": {
+      "steve-old": "Old man"
+    },
+    "withoutSpoilers": {
+      "text": "Moments later, an old Steve is waiting on a bench by the lake. He stayed in the past, finally got his dance with Peggy, and lived a whole life. He hands Sam the shield.",
+      "links": [
+        {
+          "date": 1949.3,
+          "earth": "616",
+          "arrivesHere": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "the-westview-hex",
+    "film": "WandaVision",
+    "title": "The Westview hex",
+    "date": 2023.96,
+    "cast": ["wanda", "white-vision", "agatha", "monica"],
+    "text": "Wanda built a town out of grief. To free the people in it, she has to say goodbye to Vision and their boys. The rebuilt White Vision flies off alone."
+  },
+  {
+    "id": "wanda-reads-the-darkhold",
+    "film": "WandaVision",
+    "title": "Wanda reads the Darkhold",
+    "date": 2024.05,
+    "cast": ["wanda"],
+    "text": "Hiding in the mountains, Wanda hears her sons call for help.",
+    "creditsScene": true
+  },
+  {
+    "id": "yelenas-next-target",
+    "film": "Black Widow",
+    "title": "Yelena’s next target",
+    "date": 2024.12,
+    "cast": ["yelena"],
+    "text": "At Natasha’s grave, Yelena is told that Clint is to blame.",
+    "creditsScene": true
+  },
+  {
+    "id": "zemo-gets-out",
+    "film": "The Falcon and the Winter Soldier",
+    "title": "Zemo gets out",
+    "date": 2024.21,
+    "cast": ["bucky", "sam", "zemo"],
+    "text": "Bucky breaks Zemo out of prison, because he needs the one man who hates super soldiers more than anyone."
+  },
+  {
+    "id": "a-new-shield",
+    "film": "The Falcon and the Winter Soldier",
+    "title": "A new shield",
+    "date": 2024.3,
+    "cast": ["sam", "bucky"],
+    "text": "Sam gave the shield away once. Now he takes it back, on his own terms, as Captain America."
+  },
+  {
+    "id": "tchallas-funeral",
+    "film": "Black Panther: Wakanda Forever",
+    "title": "T’Challa’s funeral",
+    "date": 2024.37,
+    "cast": ["tchalla", "shuri"],
+    "text": "T’Challa dies of an illness Shuri couldn’t cure in time."
+  },
+  {
+    "id": "the-ten-rings",
+    "film": "Shang-Chi and the Legend of the Ten Rings",
+    "title": "The Ten Rings",
+    "date": 2024.42,
+    "cast": ["shang-chi"],
+    "text": "Shang-Chi faces his father and takes up the rings."
+  },
+  {
+    "id": "a-signal-from-the-rings",
+    "film": "Shang-Chi and the Legend of the Ten Rings",
+    "title": "A signal from the rings",
+    "date": 2024.48,
+    "cast": ["shang-chi", "wong", "carol", "bruce"],
+    "text": "Wong, Carol and Bruce learn that the rings are calling out to someone.",
+    "creditsScene": true
+  },
+  {
+    "id": "mysterio-in-london",
+    "film": "Spider-Man: Far From Home",
+    "title": "Mysterio in London",
+    "date": 2024.55,
+    "cast": ["peter", "talos"],
+    "text": "Still grieving Tony, Peter trusts the wrong man. Mysterio loses the fight but tells the world who Spider-Man is."
+  },
+  {
+    "id": "that-wasnt-fury",
+    "film": "Spider-Man: Far From Home",
+    "title": "That wasn’t Fury",
+    "date": 2024.62,
+    "cast": ["talos", "fury"],
+    "text": "The Fury in London was Talos, a Skrull in disguise. The real one is out in space on a Skrull ship.",
+    "creditsScene": true
+  },
+  {
+    "id": "the-emergence",
+    "film": "Eternals",
+    "title": "The Emergence",
+    "date": 2024.72,
+    "cast": ["sersi"],
+    "text": "Sersi stops a Celestial from hatching out of the Earth."
+  },
+  {
+    "id": "a-really-good-lawyer",
+    "film": "Spider-Man: No Way Home",
+    "title": "A really good lawyer",
+    "date": 2024.79,
+    "cast": ["peter", "matt"],
+    "text": "Matt Murdock gets the Mysterio charges against Peter dropped, then catches a brick as it flies through the window."
+  },
+  {
+    "id": "villains-from-other-earths",
+    "film": "Spider-Man: No Way Home",
+    "title": "Villains from other Earths",
+    "date": 2024.84,
+    "cast": ["peter", "strange", "norman-in-2024", "otto-in-2024", "max-in-2024"],
+    "text": "Strange’s spell goes wrong and pulls in people who know Peter Parker. Peter tries to cure them instead of sending them home to die, and the Goblin turns on him."
+  },
+  {
+    "id": "three-spider-men",
+    "film": "Spider-Man: No Way Home",
+    "title": "Three Spider-Men",
+    "date": 2024.88,
+    "lasts": 0.03,
+    "cast": [
+      "peter",
+      "strange",
+      "peter-2002",
+      "peter-2012",
+      "norman-in-2024",
+      "otto-in-2024",
+      "max-in-2024"
+    ],
+    "text": "Three Peters fight side by side and cure the villains, who go home to their own Earths. Ours loses Aunt May, then saves the multiverse by making everyone he loves forget him.",
+    "major": true,
+    "nexus": {
+      "kind": "cross",
+      "from": "Other Earths",
+      "to": "Earth-616",
+      "shape": 31
+    },
+    "links": [
+      {
+        "date": 2002.4,
+        "earth": "96283",
+        "arrivesHere": true
+      },
+      {
+        "date": 2004.5,
+        "earth": "96283",
+        "arrivesHere": true
+      },
+      {
+        "date": 2014.36,
+        "earth": "120703",
+        "arrivesHere": true
+      }
+    ],
+    "variantsHere": ["peter-2002", "peter-2012"]
+  },
+  {
+    "id": "christmas-in-new-york",
+    "film": "Hawkeye",
+    "title": "Christmas in New York",
+    "date": 2024.97,
+    "cast": ["clint", "kate", "yelena", "maya", "fisk"],
+    "text": "Yelena comes to kill Clint for Natasha’s death, and learns what Natasha chose. Kate earns the name Hawkeye. Maya Lopez finds out Fisk had her father killed, and shoots him."
+  },
+  {
+    "id": "the-darkhold",
+    "film": "Doctor Strange in the Multiverse of Madness",
+    "title": "The Darkhold",
+    "date": 2025.13,
+    "cast": ["strange", "wong", "wanda", "america-chavez"],
+    "text": "Wanda hunts America Chavez for her power to cross worlds. She sees her sons are afraid of her, and brings the temple down on herself."
+  },
+  {
+    "id": "judgment-in-cairo",
+    "film": "Moon Knight",
+    "title": "Judgment in Cairo",
+    "date": 2025.26,
+    "cast": ["marc"],
+    "text": "Marc and Steven learn to share a body in time to stop Ammit."
+  },
+  {
+    "id": "maya-faces-kingpin",
+    "film": "Echo",
+    "title": "Maya faces Kingpin",
+    "date": 2025.35,
+    "cast": ["maya", "fisk"],
+    "text": "Maya goes home to Oklahoma, and Fisk comes after her. She uses a power passed down by her ancestors to reach the pain that made him."
+  },
+  {
+    "id": "a-new-black-panther",
+    "film": "Black Panther: Wakanda Forever",
+    "title": "A new Black Panther",
+    "date": 2025.41,
+    "cast": ["shuri", "riri", "namor"],
+    "text": "Shuri takes up her brother’s mantle, and chooses mercy for Namor over revenge.",
+    "major": true
+  },
+  {
+    "id": "the-god-butcher",
+    "film": "Thor: Love and Thunder",
+    "title": "The God Butcher",
+    "date": 2025.55,
+    "cast": [
+      "thor",
+      "jane",
+      "quill",
+      "rocket",
+      "groot",
+      "nebula",
+      "drax",
+      "mantis",
+      "valkyrie"
+    ],
+    "text": "Thor leaves the Guardians to hunt Gorr, and finds Jane carrying his old hammer. Using it stops her body fighting her cancer, and she dies in his arms."
+  },
+  {
+    "id": "jen-rewrites-her-ending",
+    "film": "She-Hulk: Attorney at Law",
+    "title": "Jen rewrites her ending",
+    "date": 2025.68,
+    "cast": ["jennifer", "bruce", "wong", "matt"],
+    "text": "Jen Walters learns to be a hero, a lawyer and her own showrunner."
+  },
+  {
+    "id": "jersey-citys-hero",
+    "film": "Ms. Marvel",
+    "title": "Jersey City’s hero",
+    "date": 2025.8,
+    "cast": ["kamala"],
+    "text": "Kamala finds her powers and a hint that she is a mutant."
+  },
+  {
+    "id": "riris-bargain",
+    "film": "Ironheart",
+    "title": "Riri’s bargain",
+    "date": 2025.94,
+    "cast": ["riri"],
+    "text": "Riri builds her best suit yet, and makes a deal she may regret."
+  },
+  {
+    "id": "trapped-with-kang",
+    "film": "Ant-Man and the Wasp: Quantumania",
+    "title": "Trapped with Kang",
+    "date": 2026.1,
+    "cast": ["scott", "hope"],
+    "text": "Scott’s family is pulled back into the Quantum Realm, where dates on the ruler stop applying."
+  },
+  {
+    "id": "the-last-mission",
+    "film": "Guardians of the Galaxy Vol. 3",
+    "title": "The last mission",
+    "date": 2026.35,
+    "cast": ["quill", "gamora-2014", "rocket", "groot", "nebula", "drax", "mantis"],
+    "text": "The Guardians save Rocket, then go their separate ways. This Gamora never lived the years Quill remembers."
+  },
+  {
+    "id": "the-skrull-infiltration",
+    "film": "Secret Invasion",
+    "title": "The Skrull infiltration",
+    "date": 2026.5,
+    "cast": ["fury", "rhodey", "talos"],
+    "text": "Fury exposes Skrulls in high places. Talos is killed protecting the president, and the man posing as Rhodey is one of them."
+  },
+  {
+    "id": "kamala-trades-places",
+    "film": "The Marvels",
+    "title": "Kamala trades places",
+    "date": 2026.61,
+    "cast": ["kamala", "carol"],
+    "text": "Kamala vanishes, and Captain Marvel appears in her bedroom.",
+    "shownAfter": "Ms. Marvel"
+  },
+  {
+    "id": "the-witches-road",
+    "film": "Agatha All Along",
+    "title": "The Witches’ Road",
+    "date": 2026.7,
+    "cast": ["agatha"],
+    "text": "Agatha leads a new coven, with a teenager who turns out to be Billy Maximoff."
+  },
+  {
+    "id": "valkyrie-takes-in-the-skrulls",
+    "film": "The Marvels",
+    "title": "Valkyrie takes in the Skrulls",
+    "date": 2026.76,
+    "cast": ["carol", "monica", "kamala", "valkyrie"],
+    "text": "A Skrull colony loses its air, and Carol calls an old friend. Valkyrie arrives to take the survivors to safety."
+  },
+  {
+    "id": "the-tear-in-space",
+    "film": "The Marvels",
+    "title": "The tear in space",
+    "date": 2026.8,
+    "cast": ["carol", "monica", "kamala", "fury"],
+    "text": "Monica seals the breach from the far side. Her line crosses to another Earth, drawn here as the X-Men universe.",
+    "major": true,
+    "nexus": {
+      "kind": "cross",
+      "from": "Earth-616",
+      "to": "Earth-10005",
+      "shape": 38
+    }
+  },
+  {
+    "id": "kamala-starts-a-team",
+    "film": "The Marvels",
+    "title": "Kamala starts a team",
+    "date": 2026.89,
+    "cast": ["kamala", "kate"],
+    "text": "Kamala surprises Kate Bishop with a very familiar pitch.",
+    "creditsScene": true
+  },
+  {
+    "id": "mayor-fisk",
+    "film": "Daredevil: Born Again",
+    "title": "Mayor Fisk",
+    "date": 2027.08,
+    "cast": ["matt", "frank", "fisk"],
+    "text": "Fisk runs New York, and Matt goes back to being Daredevil."
+  },
+  {
+    "id": "buckys-pep-talk",
+    "film": "Captain America: Brave New World",
+    "title": "Bucky’s pep talk",
+    "date": 2027.15,
+    "cast": ["sam", "bucky"],
+    "text": "With Joaquin in surgery, Sam wonders if Steve chose the wrong man. Bucky, now running for Congress, tells him he didn’t."
+  },
+  {
+    "id": "red-hulk",
+    "film": "Captain America: Brave New World",
+    "title": "Red Hulk",
+    "date": 2027.2,
+    "cast": ["sam"],
+    "text": "Sam’s first big test as Captain America."
+  },
+  {
+    "id": "the-leaders-warning",
+    "film": "Captain America: Brave New World",
+    "title": "The Leader’s warning",
+    "date": 2027.28,
+    "cast": ["sam"],
+    "text": "From his cell, Sterns tells Sam that other worlds are coming.",
+    "creditsScene": true
+  },
+  {
+    "id": "the-void-in-new-york",
+    "film": "Thunderbolts*",
+    "title": "The Void in New York",
+    "date": 2027.4,
+    "cast": ["yelena", "bucky"],
+    "text": "A team of outcasts is renamed the New Avengers."
+  },
+  {
+    "id": "jessica-joins-the-fight",
+    "film": "Daredevil: Born Again",
+    "title": "Jessica joins the fight",
+    "date": 2027.5,
+    "cast": ["matt", "jessica", "fisk"],
+    "text": "Jessica Jones has a daughter now, and gunmen come to her house. She joins Daredevil against Mayor Fisk."
+  },
+  {
+    "id": "luke-comes-home",
+    "film": "Daredevil: Born Again",
+    "title": "Luke comes home",
+    "date": 2027.55,
+    "cast": ["jessica", "luke"],
+    "text": "Luke Cage has been away on government work. In the last minutes of the season, he walks back in to Jessica and their daughter."
+  },
+  {
+    "id": "simon-gets-the-part",
+    "film": "Wonder Man",
+    "title": "Simon gets the part",
+    "date": 2027.6,
+    "cast": ["simon"],
+    "text": "Simon Williams hides real powers while chasing a superhero role."
+  },
+  {
+    "id": "vision-and-ultron",
+    "film": "VisionQuest",
+    "title": "Vision and Ultron",
+    "date": 2028.01,
+    "cast": ["white-vision", "ultron"],
+    "text": "White Vision faces the AIs in his own mind, Ultron included, to work out who he is."
+  },
+  {
+    "id": "a-city-that-forgot-him",
+    "film": "Spider-Man: Brand New Day",
+    "title": "A city that forgot him",
+    "date": 2028.08,
+    "cast": ["peter", "bruce", "frank"],
+    "text": "Four years after the spell, Peter protects New York alone and crosses paths with the Hulk and the Punisher.",
+    "major": true
+  },
+  {
+    "id": "a-ship-from-earth-828",
+    "film": "Avengers: Doomsday",
+    "title": "A ship from Earth-828",
+    "date": 2028.4,
+    "cast": [
+      "yelena",
+      "bucky",
+      "sam",
+      "thor",
+      "scott",
+      "shang-chi",
+      "steve",
+      "reed",
+      "sue",
+      "johnny",
+      "ben",
+      "doom"
+    ],
+    "text": "The New Avengers spot the ship first. The Fantastic Four arrive with Steve and Doom to propose a plan: three cannons, one on each surviving Earth, to stop the collisions. Scott and Sam agree not to tell Steve that he’s the one who gives Sam the shield.",
+    "major": true,
+    "shownAfter": "Thunderbolts*",
+    "links": [
+      {
+        "date": 1970.5,
+        "earth": "828",
+        "arrivesHere": true
+      }
+    ],
+    "linksShownFor": ["steve", "reed", "sue", "johnny", "ben", "doom"],
+    "journey": "steve",
+    "withoutSpoilers": {
+      "title": "A ship from another Earth",
+      "cast": ["yelena", "bucky", "reed", "sue", "johnny", "ben"],
+      "text": "Fourteen months after the New Avengers form, a craft marked with a 4 arrives. The Four’s years in between are dashed because their Earth keeps its own calendar. Who meets them when it lands is a Doomsday spoiler, so it stays hidden.",
+      "links": [
+        {
+          "date": 1970,
+          "earth": "828",
+          "arrivesHere": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "drowning-the-cannon",
+    "film": "Avengers: Doomsday",
+    "title": "Drowning the cannon",
+    "date": 2028.53,
+    "cast": ["sue", "ben", "bucky", "namor"],
+    "text": "Doom has turned the cannons into weapons. Sue and Namor raise a wave that destroys the one on Earth-616.",
+    "doomsday": true
+  }
+]
