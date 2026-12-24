@@ -28,21 +28,23 @@ export function buildLayout() {
   mergeTo = unitsAt(2028.9);
   totalHeight = 0;
   earths.forEach((earth, index) => {
-    earth.characters = mapCharacters.filter((c) => c.earth == earth.id && !c.stone);
+    earth.characters = mapCharacters.filter(
+      (character) => character.earth === earth.id && !character.stone,
+    );
     const lanes = shareLanes(earth.characters);
-    earth.characters.forEach((c) => {
-      c.earthIndex = index;
-      c.lane = lanes.get(c);
+    earth.characters.forEach((character) => {
+      character.earthIndex = index;
+      character.lane = lanes.get(character);
     });
     earth.laneCount = new Set(lanes.values()).size;
     // people who move here later get lanes of their own at the bottom
-    for (const c of mapCharacters)
-      for (const move of c.moves) if (move.to == index) move.lane = earth.laneCount++;
+    for (const character of mapCharacters)
+      for (const move of character.moves) if (move.to === index) move.lane = earth.laneCount++;
     earth.height = (earth.laneCount + 3) * LANE;
     earth.top = totalHeight;
     totalHeight += earth.height;
   });
-  for (const c of characters) if (c.stone) c.earthIndex = mainEarth;
+  for (const character of characters) if (character.stone) character.earthIndex = mainEarth;
   placeEvents();
 }
 
@@ -50,18 +52,26 @@ export function buildLayout() {
 // Earth-616, "lane" in the data keeps people who meet often close together. Anyone
 // without a lane gets the first one that's free for their whole story.
 function shareLanes(list) {
-  if (!list.some((c) => c.lane != null)) return new Map(list.map((c, i) => [c, i]));
-  const wanted = new Map(list.filter((c) => c.lane != null).map((c) => [c, c.lane]));
-  for (const c of list) {
-    if (wanted.has(c)) continue;
+  if (!list.some((character) => character.lane != null))
+    return new Map(list.map((character, i) => [character, i]));
+  const wanted = new Map(
+    list
+      .filter((character) => character.lane != null)
+      .map((character) => [character, character.lane]),
+  );
+  for (const character of list) {
+    if (wanted.has(character)) continue;
     let lane = 0;
-    const taken = (n) =>
-      [...wanted].some(([other, l]) => l == n && other.from < c.to && other.to > c.from);
+    const taken = (candidate) =>
+      [...wanted].some(
+        ([other, usedLane]) =>
+          usedLane === candidate && other.from < character.to && other.to > character.from,
+      );
     while (taken(lane)) lane++;
-    wanted.set(c, lane);
+    wanted.set(character, lane);
   }
   const used = [...new Set(wanted.values())].sort((a, b) => a - b);
-  return new Map([...wanted].map(([c, lane]) => [c, used.indexOf(lane)]));
+  return new Map([...wanted].map(([character, lane]) => [character, used.indexOf(lane)]));
 }
 
 // Battleworld's band is nearly shut until 2028, then the worlds above and below part around it
@@ -75,13 +85,15 @@ const slack = (at) =>
 export const bandTop = (index, at) =>
   earths[index].top + (index <= battleworld ? slack(at) : 0);
 export const bandHeight = (index, at) =>
-  earths[index].height - (index == battleworld ? slack(at) : 0);
+  earths[index].height - (index === battleworld ? slack(at) : 0);
 export const laneY = (index, lane, at) =>
   bandTop(index, at) + ((lane + 2.2) * LANE * bandHeight(index, at)) / earths[index].height;
 
-const laneOnEarth = (c, index) => {
-  if (c.stone) return null;
-  return c.earthIndex == index ? c.lane : c.moves.find((move) => move.to == index)?.lane;
+const laneOnEarth = (character, index) => {
+  if (character.stone) return null;
+  return character.earthIndex === index
+    ? character.lane
+    : character.moves.find((move) => move.to === index)?.lane;
 };
 
 function placeEvents() {
@@ -96,7 +108,7 @@ function placeEvents() {
   keepSnapScenesApart();
   for (const stop of heistStops) {
     const visited = eventById[stop.beside];
-    const side = stop.side == 'above' ? -1 : 1;
+    const side = stop.side === 'above' ? -1 : 1;
     stop.laneCenter = visited
       ? visited.laneCenter + side * (visited.spread * 4.5 + stop.spread * 4.5 + 84)
       : laneY(stop.earthIndex, characterById.steve.lane, stop.at);
@@ -137,13 +149,10 @@ function keepSnapScenesApart() {
     );
 }
 
-const laneYBefore = (c, at) => {
-  let { earthIndex, lane } = c;
-  for (const move of c.moves)
-    if (at > move.at + 1e-6) {
-      earthIndex = move.to;
-      lane = move.lane;
-    }
+const laneYBefore = (character, at) => {
+  let { earthIndex, lane } = character;
+  for (const move of character.moves)
+    if (at > move.at + 1e-6) ({ to: earthIndex, lane } = move);
   return laneY(earthIndex, lane, at);
 };
 

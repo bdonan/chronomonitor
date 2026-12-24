@@ -1,181 +1,74 @@
-h1 {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  margin: 0;
-}
-#scr {
+.map {
   position: fixed;
-  inset: 0 0 0 var(--cw);
+  inset: 0 0 0 var(--tabs-width);
   background: radial-gradient(ellipse 75% 70% at 50% 48%, #2b1a09, #190e05 60%, #0c0602);
-}
-#chan {
-  position: fixed;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: var(--cw);
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 6px 8px 10px 6px;
-  background: #160a03;
-  border-right: 2px solid #6b4420;
-  z-index: 1;
-}
-#chan button {
-  flex: 1 1 0;
-  max-height: 74px;
-  min-height: 0;
-  border: 2px solid #a8612a;
-  border-radius: 2px;
-  text-align: left;
-  padding: 0 6px 0 18px;
-  position: relative;
-  background: #0d0602;
-  color: #ffb45c;
-  line-height: 0.95;
-  font-size: 20px;
-  white-space: nowrap;
-  overflow: hidden;
-}
-#chan button span {
-  display: block;
-  font-size: 16px;
-  color: #cf9f62;
-  margin-top: 3px;
-}
-#chan button::before {
-  content: '';
-  position: absolute;
-  left: 7px;
-  top: calc(50% - 8px);
-  width: 5px;
-  height: 16px;
-  background: #6b4420;
-}
-#chan button:hover {
-  background: #3a2110;
-  border-color: #ff8a1f;
-}
-#chan button[aria-pressed='true'] {
-  background: #ff8a1f;
-  border-color: #ff8a1f;
-  color: #1c0a02;
-}
-#chan button[aria-pressed='true'] span {
-  color: #2b1206;
-}
-#chan button[aria-pressed='true']::before {
-  background: #1c0a02;
-}
-#chan .cut {
-  border-color: #b32812;
-}
-#chan .cut::before {
-  background: #ff5a36;
-}
-:root {
-  --cw: 160px;
-}
-@media (max-width: 900px) {
-  :root {
-    --cw: 0px;
+
+  /* scan lines and darker corners, like the glass of an old monitor */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(#0000 0 2px, #00000026 2px 3px),
+      radial-gradient(ellipse 72% 76% at center, #0000 66%, #00000085);
+    pointer-events: none;
   }
-  #scr {
+
+  @media (width <= 900px) {
     top: 60px;
   }
-  #chan {
-    right: 0;
-    bottom: auto;
-    width: auto;
-    height: 60px;
-    flex-direction: row;
-    overflow-x: auto;
-    padding: 7px 8px;
-    border: 0;
-    border-bottom: 2px solid #6b4420;
-    scrollbar-width: none;
-  }
-  #chan button {
-    flex: 0 0 auto;
-    max-height: none;
-    padding-right: 12px;
-    font-size: 20px;
-  }
-  #chan button span {
-    font-size: 14px;
-    margin-top: 1px;
-  }
-  #gear {
-    top: 60px !important;
-  }
-  #set {
-    top: 112px !important;
-    max-height: calc(100% - 122px) !important;
-  }
-}
-@media (max-height: 520px) and (min-width: 600px) {
-  :root {
-    --cw: 122px;
-  }
-  #scr {
+  @media (height <= 520px) and (width >= 600px) {
     top: 0;
   }
-  #chan {
-    right: auto;
-    bottom: 0;
-    width: var(--cw);
-    height: auto;
-    flex-direction: column;
-    gap: 4px;
-    padding: 4px;
-    overflow: hidden;
-    border-right: 2px solid #6b4420;
-    border-bottom: 0;
-  }
-  #chan button {
-    flex: 1 1 0;
-    font-size: 16px;
-    padding: 0 2px 0 13px;
-  }
-  #chan button span {
-    font-size: 13px;
-    margin-top: 0;
-  }
-  #chan button::before {
-    left: 5px;
-    width: 5px;
-  }
-  #gear {
-    top: 0 !important;
-    height: 34px !important;
-  }
-  #set {
-    top: 40px !important;
-    max-height: calc(100% - 50px) !important;
-  }
 }
-#scr > canvas:not(#red) {
+
+.map__canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  touch-action: none;
   cursor: grab;
+  touch-action: none;
 }
-#scr #fx {
-  pointer-events: none;
+
+.map__canvas--effects {
   image-rendering: pixelated;
-}
-#scr::after {
-  content: '';
-  position: absolute;
-  inset: 0;
   pointer-events: none;
-  background:
-    repeating-linear-gradient(#0000 0 2px, #00000026 2px 3px),
-    radial-gradient(ellipse 72% 76% at center, #0000 66%, #00000085);
+}
+
+/* the choice of events too close together to tap */
+.nearby {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: 5px;
+  width: 250px;
+  padding: 6px;
+  border: 3px solid var(--orange);
+  background: var(--screen);
+  box-shadow: var(--shadow-small);
+}
+
+.nearby__event {
+  min-height: 48px;
+  padding: 4px 9px;
+  border: 2px solid var(--edge);
+  border-radius: 2px;
+  background: var(--well);
+  color: var(--glow);
+  font-size: 20px;
+  line-height: 1.05;
+  text-align: left;
+
+  &:hover {
+    border-color: var(--orange);
+    background: var(--hover);
+  }
+}
+
+.nearby__title {
+  display: block;
+  margin-top: 2px;
+  color: #d9a765;
+  font-size: 16px;
 }

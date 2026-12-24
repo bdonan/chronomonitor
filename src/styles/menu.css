@@ -1,180 +1,85 @@
-#help summary {
-  min-height: 46px;
-  display: flex;
-  align-items: center;
-  font-size: 21px;
-  color: #ffb45c;
-  cursor: pointer;
-}
-#help summary::before {
-  content: '+';
-  width: 18px;
-  font-size: 24px;
-}
-#help[open] summary::before {
-  content: '\2212';
-}
-#help {
-  border-bottom: 2px solid #3a2110;
-  color: #ffcf94;
-  font-size: 19px;
-  line-height: 1.3;
-}
-#help h3 {
-  font-size: 21px;
-  font-weight: 400;
-  margin: 14px 0 0;
-  color: #ffe0a8;
-}
-#help p {
-  margin: 0 0 10px;
-}
-#help ul {
-  list-style: none;
-  margin: 8px 0;
-  padding: 0;
-}
-#help li {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  gap: 12px;
-  align-items: center;
-  min-height: 36px;
-  border-bottom: 2px solid #3a2110;
-}
-#help svg {
-  width: 48px;
-  fill: none;
-  stroke-width: 2.6;
-}
-#say {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  margin: 0;
-}
-#hint {
-  grid-area: hint;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  justify-self: start;
-  max-width: 100%;
-  background: #d96a12;
-  color: #1c0a02;
-  border-radius: 3px;
-  padding: 6px 4px 6px 12px;
-  font-size: 20px;
-  line-height: 1.3;
-}
-#hint[hidden] {
-  display: none;
-}
-#hint b {
-  font-weight: 400;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-#hint button {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  background: none;
-  color: inherit;
-  font-size: 28px;
-  line-height: 1;
-}
-#gear {
+.menu-button {
   position: fixed;
-  right: 0;
   top: 0;
+  right: 0;
   width: 62px;
-  height: 44px;
+  height: var(--key-size);
   border: 0;
   background: none;
-  color: #ffb45c;
+  color: var(--amber);
   font-size: 21px;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    color: var(--white-hot);
+  }
+
+  @media (width <= 900px) {
+    top: 60px;
+  }
+  @media (height <= 520px) and (width >= 600px) {
+    top: 0;
+    height: 34px;
+  }
 }
-#gear:hover,
-#gear[aria-expanded='true'] {
-  color: #fff0cf;
-}
-#set {
+
+.menu {
   position: fixed;
-  right: 10px;
   top: 52px;
-  width: min(350px, calc(100vw - 20px));
-  background: #160a03;
-  border: 3px solid #6b4420;
-  border-radius: 3px;
-  padding: 4px 14px 14px;
-  box-shadow: 0 10px 30px #000c;
+  right: 10px;
   z-index: 3;
+  width: min(350px, calc(100vw - 20px));
+  max-height: calc(100% - 60px);
+  padding: 4px 14px 14px;
+  border: 3px solid var(--frame);
+  border-radius: 3px;
+  overflow: auto;
+  background: var(--screen);
+  box-shadow: var(--shadow);
+
+  @media (width <= 900px) {
+    top: 112px;
+    max-height: calc(100% - 122px);
+  }
+  @media (height <= 520px) and (width >= 600px) {
+    top: 40px;
+    max-height: calc(100% - 50px);
+  }
 }
-#set[hidden] {
-  display: none;
-}
-#set label {
+
+.menu__choice {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   min-height: 46px;
+  border-bottom: 2px solid var(--hover);
+  color: var(--amber);
   font-size: 21px;
-  color: #ffb45c;
-  cursor: pointer;
-  border-bottom: 2px solid #3a2110;
-}
-#set input {
-  appearance: none;
-  width: 46px;
-  height: 24px;
-  margin: 0;
-  border: 2px solid #a8612a;
-  border-radius: 2px;
-  background: linear-gradient(#d8bd8a, #b8965c) 2px 2px/18px 16px no-repeat #0d0602;
   cursor: pointer;
 }
-#set input:checked {
-  background-position: 22px 2px;
-  background-color: #d96a12;
-  border-color: #ffb45c;
+
+.menu__note {
+  display: block;
+  margin-top: 10px;
+  color: #d3a870;
+  font: 13px/1.4 var(--paper-font);
 }
-#sure {
+
+/* "Are you sure?" before showing Doomsday */
+.question {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
   margin-top: 10px;
   padding: 10px 10px 14px;
-  border: 2px solid #ff5a36;
+  border: 2px solid var(--red);
   background: #33100a;
 }
-#sure[hidden] {
-  display: none;
-}
-#sure p {
-  grid-column: 1/-1;
+
+.question__text {
+  grid-column: 1 / -1;
   margin: 0 0 2px;
-  color: #ffe0a8;
+  color: var(--cream);
   font-size: 19px;
   line-height: 1.3;
-}
-#sure .key {
-  font-size: 19px;
-  padding: 0 4px;
-}
-#set {
-  max-height: calc(100% - 60px);
-  overflow: auto;
-}
-#set small {
-  display: block;
-  margin-top: 10px;
-  font:
-    13px/1.4 'Courier Prime',
-    Courier,
-    monospace;
-  color: #d3a870;
 }

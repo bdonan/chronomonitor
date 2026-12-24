@@ -1,7 +1,7 @@
 import { byId } from '../ui/dom.js';
 const makeLayer = () => {
-  const c = document.createElement('canvas');
-  return [c, c.getContext('2d')];
+  const layer = document.createElement('canvas');
+  return [layer, layer.getContext('2d')];
 };
 
 export let canvas;
@@ -22,9 +22,9 @@ const BLOOM = [
 export let bloomLayers;
 export const PIXEL = 2;
 export function initCanvas() {
-  canvas = byId('c');
+  canvas = byId('map-canvas');
   ctx = canvas.getContext('2d');
-  effectsCanvas = byId('fx');
+  effectsCanvas = byId('effects-canvas');
   effectsCtx = effectsCanvas.getContext('2d');
   [lineCanvas, lineCtx] = makeLayer();
   [trailCanvas, trailCtx] = makeLayer();

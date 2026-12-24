@@ -13,21 +13,21 @@ const isOpen = (id) => !byId(id).hidden;
 
 // Escape closes one thing at a time, the one on top first
 function closeTopmost() {
-  if (isOpen('set')) {
+  if (isOpen('menu')) {
     openMenu(false);
-    byId('gear').focus();
-  } else if (isOpen('idx')) {
+    byId('menu-button').focus();
+  } else if (isOpen('event-panel')) {
     openEventList(false);
-    byId('who').focus();
-  } else if (isOpen('pick')) {
+    byId('find-button').focus();
+  } else if (isOpen('cast-panel')) {
     openCastList(false);
-    byId('who').focus();
-  } else if (isOpen('near')) {
+    byId('find-button').focus();
+  } else if (isOpen('nearby-events')) {
     showNearby(null);
     canvas.focus();
-  } else if (isOpen('more')) {
-    byId('tog').click();
-    byId('tog').focus();
+  } else if (isOpen('event-card')) {
+    byId('card-button').click();
+    byId('card-button').focus();
   } else if (state.following) followCharacter('');
 }
 
@@ -35,10 +35,10 @@ export function initKeyboard() {
   addEventListener(
     'keydown',
     (e) => {
-      if (e.key == 'Escape') closeTopmost();
+      if (e.key === 'Escape') closeTopmost();
       const direction = { PageUp: -1, PageDown: 1 }[e.key];
       // inside a list, these keys scroll it
-      if (!direction || e.target.closest('#idx,#more,#pick')) return;
+      if (!direction || e.target.closest('#event-panel, #event-card, #cast-panel')) return;
       e.preventDefault();
       switchBy(direction);
     },

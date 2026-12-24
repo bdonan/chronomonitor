@@ -7,8 +7,8 @@ export const alarmed = new Set();
 let audio = null;
 
 // delay and length in seconds
-export function playTone(frequency, delay, length, volume, type) {
-  if (!byId('snd').checked) return;
+export function playTone(frequency, { delay, length, volume, type }) {
+  if (!byId('sound').checked) return;
   try {
     audio ??= new AudioContext();
     audio.resume();
@@ -28,16 +28,17 @@ export function playTone(frequency, delay, length, volume, type) {
 }
 
 export function clack() {
-  playTone(170, 0, 0.035, 0.25, 'square');
-  playTone(90, 0.02, 0.05, 0.2, 'triangle');
+  playTone(170, { delay: 0, length: 0.035, volume: 0.25, type: 'square' });
+  playTone(90, { delay: 0.02, length: 0.05, volume: 0.2, type: 'triangle' });
 }
 
 export function beep() {
-  for (const delay of [0.6, 1]) playTone(520, delay, 0.22, 0.09, 'square');
+  for (const delay of [0.6, 1])
+    playTone(520, { delay, length: 0.22, volume: 0.09, type: 'square' });
 }
 
 export function initSound() {
-  byId('dock').addEventListener('pointerdown', (e) => {
-    if (e.target.closest('.key,#chips button')) clack();
+  byId('controls').addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.key, .event-cast__key')) clack();
   });
 }

@@ -60,9 +60,11 @@ const stoneIds = new Set(data.stones.map((stone) => stone.id));
 const earthIds = new Set(data.earths.map((earth) => earth.id));
 
 // ----- small helpers
-const isDate = (value) => typeof value == 'number' && value >= 1900 && value <= 2032;
+const isDate = (value) => typeof value === 'number' && value >= 1900 && value <= 2032;
 const suggest = (id, known) => {
-  const near = [...known].filter((k) => k.includes(id) || id.includes(k)).slice(0, 3);
+  const near = [...known]
+    .filter((other) => other.includes(id) || id.includes(other))
+    .slice(0, 3);
   return near.length ? ` Did you mean ${near.join(' or ')}?` : '';
 };
 const checkIds = (where, ids, known, kind) => {
@@ -114,13 +116,13 @@ for (const { item: event, file } of data.events) {
   }
   if (event.nexus && !NEXUS.includes(event.nexus.kind))
     problems.push(`${where}: the nexus kind should be one of ${NEXUS.join(', ')}.`);
-  if (event.nexus && typeof event.nexus.shape != 'number')
+  if (event.nexus && typeof event.nexus.shape !== 'number')
     problems.push(`${where}: a nexus event needs a "shape", any whole number.`);
   if (event.doomsday && event.withoutSpoilers)
     problems.push(`${where}: a "doomsday" event is hidden, so "withoutSpoilers" does nothing.`);
 }
 for (const file of new Set(data.events.map((e) => e.file))) {
-  const dates = data.events.filter((e) => e.file == file).map((e) => e.item.date);
+  const dates = data.events.filter((e) => e.file === file).map((e) => e.item.date);
   const wrong = dates.findIndex((date, i) => i && date < dates[i - 1]);
   if (wrong > 0)
     problems.push(

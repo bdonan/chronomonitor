@@ -1,0 +1,144 @@
+/* Everything along the bottom: the hint, the event bar, Find and the view keys */
+.controls {
+  position: fixed;
+  right: 12px;
+  bottom: 52px;
+  left: calc(var(--tabs-width) + 12px);
+  display: grid;
+  grid-template:
+    'hint hint hint hint' auto
+    'event finder . keys' auto / minmax(0, 430px) 230px 1fr auto;
+  gap: 12px;
+  align-items: end;
+  pointer-events: none; /* the map can be dragged through the gaps */
+
+  & > * {
+    pointer-events: auto;
+  }
+
+  @media (width <= 900px) {
+    grid-template:
+      'hint hint' auto
+      'finder keys' auto
+      'event event' auto / minmax(0, 1fr) auto;
+    gap: 8px 10px;
+  }
+  @media (height <= 520px) and (width >= 600px) {
+    grid-template:
+      'hint hint hint' auto
+      'event finder keys' auto / minmax(0, 1fr) 132px auto;
+    gap: 8px;
+    right: 8px;
+    bottom: 38px;
+    left: calc(var(--tabs-width) + 8px);
+
+    .key {
+      padding: 0 6px;
+    }
+  }
+}
+
+.hint {
+  display: flex;
+  grid-area: hint;
+  gap: 10px;
+  align-items: center;
+  justify-self: start;
+  max-width: 100%;
+  padding: 6px 4px 6px 12px;
+  border-radius: 3px;
+  background: var(--alert);
+  color: var(--on-orange);
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.hint__title {
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hint__close {
+  flex: none;
+  width: var(--key-size);
+  height: var(--key-size);
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.finder {
+  display: flex;
+  grid-area: finder;
+  gap: 6px;
+}
+
+.view-keys {
+  display: flex;
+  grid-area: keys;
+  gap: 7px;
+
+  @media (height <= 520px) and (width >= 600px) {
+    gap: 4px;
+  }
+}
+
+/* on a phone held upright, the open card needs their room */
+.controls--card-open {
+  .finder,
+  .view-keys {
+    @media (width <= 900px) {
+      display: none;
+    }
+    @media (height <= 520px) and (width >= 600px) {
+      display: flex;
+    }
+  }
+}
+
+.find-button {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  align-items: center;
+  height: var(--key-size);
+  padding: 0 8px;
+  border: 2px solid var(--orange);
+  border-radius: 2px;
+  background: var(--screen);
+  color: var(--glow);
+  font-size: 21px;
+  text-align: left;
+
+  /* the small arrow on the right */
+  &::after {
+    content: '';
+    margin: 6px 0 0 6px;
+    border: 6px solid transparent;
+    border-top-color: currentcolor;
+  }
+
+  @media (height <= 520px) and (width >= 600px) {
+    font-size: 19px;
+  }
+}
+
+/* while someone is followed, their name replaces the magnifying glass */
+.find-button--following {
+  background: var(--orange);
+  color: var(--on-orange);
+
+  .icon {
+    display: none;
+  }
+}
+
+.find-button__label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

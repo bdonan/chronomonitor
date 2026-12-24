@@ -1,0 +1,124 @@
+/* The Info card: a paper file from the TVA's records */
+.selected-event {
+  grid-area: event;
+}
+
+.event-card {
+  position: relative;
+  margin: 0 10px;
+  padding: 32px 14px 12px;
+  border-radius: 2px 2px 0 0;
+  background: var(--paper);
+  box-shadow: 0 -6px 24px #0009;
+  color: var(--on-paper);
+  font: 15px/1.4 var(--paper-font);
+  clip-path: polygon(0 0, 150px 0, 164px 16px, 100% 16px, 100% 100%, 0 100%);
+
+  @media (width <= 900px) {
+    max-height: 36vh;
+    overflow: auto;
+  }
+  @media (height <= 520px) and (width >= 600px) {
+    position: fixed;
+    top: 40px;
+    right: 8px;
+    bottom: 96px;
+    width: 300px;
+    max-height: none;
+    margin: 0;
+    overflow: auto;
+  }
+}
+
+/* the case number is on the file's tab */
+.event-card__case {
+  position: absolute;
+  top: 5px;
+  left: 14px;
+  color: #5a3414;
+  font: 18px/1 var(--screen-font);
+}
+
+.event-card__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.event-card__place {
+  margin: 3px 0 8px;
+  padding-bottom: 7px;
+  border-bottom: 2px solid var(--on-paper);
+}
+
+.event-card__text {
+  margin: 0 0 8px;
+}
+
+.event-card__text--group {
+  color: #5a2410;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.event-card__copy {
+  height: var(--key-size);
+  margin-top: 8px;
+  padding: 0 12px;
+  border: 2px solid var(--on-paper);
+  border-radius: 2px;
+  background: none;
+  color: var(--on-paper);
+  font: 18px/1 var(--screen-font);
+
+  &:hover {
+    background: #d3b077;
+  }
+}
+
+/* "Nexus event", stamped in red ink */
+.stamp {
+  width: max-content;
+  margin: 2px 4px 10px auto;
+  padding: 3px 9px;
+  border: 3px solid var(--ink-red);
+  color: var(--ink-red);
+  font: 28px/1 var(--screen-font);
+  opacity: 0.85;
+  transform: rotate(-4deg);
+}
+
+/* who is in it. Each key's left edge has the character's color */
+.event-cast {
+  display: flex;
+  gap: 6px;
+  padding: 2px 2px 4px;
+  overflow-x: auto;
+}
+
+.event-cast__key {
+  flex: none;
+  height: var(--key-size);
+  padding: 0 10px;
+  border: 0;
+  border-left: 9px solid;
+  border-radius: 2px;
+  background: var(--raised);
+  color: var(--cream);
+  font: 20px var(--screen-font);
+
+  &[aria-pressed='true'] {
+    outline: 3px solid var(--ink-red);
+  }
+}
+
+.event-cast__note {
+  display: block;
+  color: #ff9a7a;
+  font-size: 15px;
+  line-height: 1;
+  text-align: left;
+}

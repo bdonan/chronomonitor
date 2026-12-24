@@ -9,30 +9,37 @@ import { ctx } from './canvas.js';
 import { hasFollowed, isHeistOpen } from './emphasis.js';
 import { eventY } from './lines.js';
 import { strokeGlow } from './paint.js';
+import { WHITE_HOT } from './colors.js';
 
 export function drawLinks() {
   for (const event of events) {
     if (!event.links) continue;
     const open = isOpen(event);
-    const theirs = event.linksShownFor?.some((id) => state.followed.has(id));
-    if (!open && !theirs && !event.linksAlwaysShown) continue;
-    let alpha = open ? 0.95 : 0.35;
-    if (!open && state.following) alpha = hasFollowed(event) ? 0.6 : 0;
+    if (!open && !isAlwaysShown(event)) continue;
+    const alpha = open ? 0.95 : quietAlpha(event);
     for (const link of linksOf(event)) {
       // on one stop of the time heist, only that stop's link shows
-      if (state.selected.heistStop && link.stop != state.selected) continue;
-      drawLink(event, link, alpha, open);
+      const isOtherStop = state.selected.heistStop && link.stop !== state.selected;
+      if (!isOtherStop) drawLink(event, link, alpha, open);
     }
   }
 }
 
+const isAlwaysShown = ({ linksAlwaysShown, linksShownFor }) =>
+  linksAlwaysShown || linksShownFor?.some((id) => state.followed.has(id));
+
+const quietAlpha = (event) => {
+  if (!state.following) return 0.35;
+  return hasFollowed(event) ? 0.6 : 0;
+};
+
 const isOpen = (event) =>
-  state.selected == event ||
-  (event.id == KEY.sentinelsWin && state.selected == eventById[KEY.daysOfFuturePast]) ||
-  (event.id == KEY.heist && state.selected.heistStop);
+  state.selected === event ||
+  (event.id === KEY.sentinelsWin && state.selected === eventById[KEY.daysOfFuturePast]) ||
+  (event.id === KEY.heist && state.selected.heistStop);
 
 const linksOf = (event) =>
-  event.id == KEY.heist && isHeistOpen()
+  event.id === KEY.heist && isHeistOpen()
     ? heistStops.map((stop) => ({ date: stop.date, earth: '616', stop }))
     : event.links;
 
@@ -49,7 +56,7 @@ function drawLink(event, link, alpha, open) {
   const path = new Path2D();
   path.moveTo(here.x, here.y);
   path.quadraticCurveTo(middle.x, middle.y, there.x, there.y);
-  strokeGlow(path, '#fff0cf', open ? 1.8 : 1.2, alpha, [5, 6]);
+  strokeGlow(path, { color: WHITE_HOT, width: open ? 1.8 : 1.2, alpha, dash: [5, 6] });
   drawArrow(link.arrivesHere ? here : there, middle, alpha);
 }
 
@@ -60,7 +67,7 @@ function otherEnd({ date, earth, stop }) {
   const earthIndex = earthIndexOf(earth);
   const distance = (event) => Math.abs(event.at - at);
   const [nearest] = events
-    .filter((event) => event.earthIndex == earthIndex && distance(event) < 0.25)
+    .filter((event) => event.earthIndex === earthIndex && distance(event) < 0.25)
     .sort((a, b) => distance(a) - distance(b));
   const y = nearest
     ? eventY(nearest)
@@ -71,7 +78,7 @@ function otherEnd({ date, earth, stop }) {
 function drawArrow(tip, from, alpha) {
   const angle = Math.atan2(tip.y - from.y, tip.x - from.x);
   ctx.globalAlpha = alpha;
-  ctx.fillStyle = '#fff0cf';
+  ctx.fillStyle = WHITE_HOT;
   ctx.beginPath();
   ctx.moveTo(tip.x - 9 * Math.cos(angle), tip.y - 9 * Math.sin(angle));
   for (const turn of [-0.4, 0.4])

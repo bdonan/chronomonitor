@@ -7,18 +7,18 @@ import { openCastList, openEventList } from './finder.js';
 import { showHint } from './hint.js';
 
 export function openCard(open) {
-  if (open && !byId('idx').hidden) openEventList(false);
-  byId('dock').classList.toggle('info', open);
-  byId('more').hidden = !open;
-  byId('tog').setAttribute('aria-pressed', open);
-  byId('tog').setAttribute('aria-expanded', open);
+  if (open && !byId('event-panel').hidden) openEventList(false);
+  byId('controls').classList.toggle('controls--card-open', open);
+  byId('event-card').hidden = !open;
+  byId('card-button').setAttribute('aria-pressed', open);
+  byId('card-button').setAttribute('aria-expanded', open);
 }
 
 export function initCard() {
-  byId('tog').onclick = () => {
+  byId('card-button').onclick = () => {
     showHint(false);
-    if (!byId('pick').hidden) openCastList(false);
-    const open = byId('more').hidden;
+    if (!byId('cast-panel').hidden) openCastList(false);
+    const open = byId('event-card').hidden;
     state.cardClosed = !open;
     openCard(open);
     keepEventInView();

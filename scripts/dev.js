@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { buildPage } from './build.js';
 
 const PORT = Number(process.env.PORT) || 8080;
-const path = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
+const path = (file) => fileURLToPath(new URL(`../${file}`, import.meta.url));
 const RELOAD =
   "<script>new EventSource('/reload').onmessage = () => location.reload();</script>";
 
@@ -31,7 +31,7 @@ for (const folder of ['src', 'data'])
   });
 
 createServer(async (request, response) => {
-  if (request.url == '/reload') {
+  if (request.url === '/reload') {
     response.writeHead(200, { 'Content-Type': 'text/event-stream' });
     browsers.add(response);
     request.on('close', () => browsers.delete(response));

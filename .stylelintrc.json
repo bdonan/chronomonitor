@@ -1,0 +1,26 @@
+{
+  "extends": "stylelint-config-standard",
+  "rules": {
+    "declaration-no-important": true,
+    "selector-max-id": 0,
+    "selector-max-specificity": "0,3,1",
+    "selector-class-pattern": [
+      "^[a-z]+(-[a-z]+)*(__[a-z]+(-[a-z]+)*)?(--[a-z]+(-[a-z]+)*)?$",
+      {
+        "message": "Name classes block, block__part or block--variant, in lower case"
+      }
+    ],
+    "import-notation": "string",
+    "value-keyword-case": [
+      "lower",
+      {
+        "ignoreKeywords": ["VT323", "Courier"]
+      }
+    ],
+    "custom-property-empty-line-before": null,
+    "comment-empty-line-before": null,
+    "at-rule-empty-line-before": null,
+    "font-family-name-quotes": null,
+    "declaration-block-no-redundant-longhand-properties": null
+  }
+}

@@ -19,36 +19,32 @@ export const crowdFade = () =>
         0.75,
       )
     : 0.75;
-export const isLit = (character) =>
-  state.following
-    ? isFollowed(character.id)
-    : state.selected &&
-      !state.selected.tva &&
-      (state.selected.everyone.includes(character.id) ||
-        (character.blipped && !!CLIMAX[state.selected.id]));
+export const isLit = (character) => {
+  const { selected } = state;
+  if (state.following) return isFollowed(character.id);
+  if (!selected || selected.tva) return false;
+  // the snap and the return light up everyone who vanished
+  const isDusted = character.blipped && CLIMAX[selected.id] != null;
+  return isDusted || selected.everyone.includes(character.id);
+};
+
 export const lineAlpha = (character) => {
-  if (character.stone)
-    return state.following
-      ? state.followed.has(character.id)
-        ? 1
-        : 0
-      : isLit(character)
-        ? state.detail
-        : 0;
+  if (character.stone) return stoneAlpha(character);
   if (state.following) return isFollowed(character.id) ? 1 : 0.16;
-  return mix(
-    character.earthIndex == leadEarth()
-      ? character.earthIndex == mainEarth
-        ? 0.27
-        : 0.6
-      : earths[character.earthIndex].erased
-        ? 0.5
-        : character.earthIndex == mainEarth
-          ? 0.2
-          : 0.4,
-    isLit(character) ? 1 : crowdFade(),
-    state.detail,
-  );
+  return mix(zoomedOutAlpha(character), isLit(character) ? 1 : crowdFade(), state.detail);
+};
+
+const stoneAlpha = (stone) => {
+  if (state.following) return state.followed.has(stone.id) ? 1 : 0;
+  return isLit(stone) ? state.detail : 0;
+};
+
+// Earth-616 has so many lines that each one is fainter
+const zoomedOutAlpha = ({ earthIndex }) => {
+  const isMain = earthIndex === mainEarth;
+  if (earthIndex === leadEarth()) return isMain ? 0.27 : 0.6;
+  if (earths[earthIndex].erased) return 0.5;
+  return isMain ? 0.2 : 0.4;
 };
 
 export const lineColor = (character) =>
@@ -58,4 +54,4 @@ export const lineColor = (character) =>
     earths[character.earthIndex].erased ? RED : ORANGE,
   );
 export const isHeistOpen = () =>
-  state.selected && (state.selected.heistStop || state.selected.id == KEY.heist);
+  state.selected && (state.selected.heistStop || state.selected.id === KEY.heist);

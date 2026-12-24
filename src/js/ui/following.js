@@ -14,7 +14,7 @@ export const isWholeGroup = (ids) =>
 
 export const groupName = () => {
   const group = [...teams, ...filmSeries].find(
-    ({ members }) => members.length == state.followed.size && isWholeGroup(members),
+    ({ members }) => members.length === state.followed.size && isWholeGroup(members),
   );
   return group ? group.name : `${state.followed.size} characters`;
 };
@@ -28,13 +28,13 @@ export function setFollowed(ids) {
   let label = 'Find';
   if (state.following)
     label = state.followed.size > 1 ? groupName() : characterById[first].name;
-  byId('who').querySelector('span').textContent = label;
-  byId('who').setAttribute(
+  byId('find-label').textContent = label;
+  byId('find-button').setAttribute(
     'aria-label',
     state.following ? `Following ${label}. Change` : 'Find an event or character',
   );
-  byId('clr').hidden = !state.following;
-  if (!byId('pick').hidden) renderCastFooter();
+  byId('stop-following').hidden = !state.following;
+  if (!byId('cast-panel').hidden) renderCastFooter();
 }
 
 export function followCharacter(id) {
@@ -69,43 +69,59 @@ export function showFirstShared() {
   showEvent(shared[0] || list[0] || state.selected, true);
 }
 
+// look: 'bad', 'away' or '' for the normal one, see model/status.js
+export function setStatusLook(look) {
+  byId('character-status').className = look ? `status status--${look}` : 'status';
+}
+
 const FINE = ['Alive', 'Held', 'Visiting'];
 
 // a group's card counts how everyone in it is doing at the open event
 export function showGroupStatus(event) {
+  const { present, counts } = countStatuses(event);
+  const { Alive = 0, Visiting = 0, Held = 0 } = counts;
+  byId('character-status').textContent = groupStatusText(present, Alive + Visiting, Held);
+  setStatusLook(present ? '' : 'away');
+  byId('group-status').textContent = othersText(event, counts);
+  byId('character-color').style.background = stripes(
+    [...state.followed].map((id) => characterById[id].color),
+  );
+}
+
+// how many are in the story by now, and how many have each status
+function countStatuses(event) {
   const counts = {};
   let present = 0;
   for (const id of state.followed) {
     const character = characterById[id];
     const attends = event.everyone.includes(id);
-    if (event.tva && !attends) continue;
-    if (!event.tva && character.from > nameTime(event) + 0.05) continue;
+    const isPresent = event.tva ? attends : character.from <= nameTime(event) + 0.05;
+    if (!isPresent) continue;
     // someone who isn't on this stop of the heist is still back in 2023
-    const { label } = statusOf(
-      character,
-      event.heistStop && !attends ? eventById[KEY.heist] : event,
-    );
+    const moment = event.heistStop && !attends ? eventById[KEY.heist] : event;
+    const { label } = statusOf(character, moment);
     present++;
     counts[label] = (counts[label] || 0) + 1;
   }
-  const alive = (counts.Alive || 0) + (counts.Visiting || 0);
-  byId('stat').textContent = groupStatusText(present, alive, counts.Held || 0);
-  byId('stat').className = present ? '' : 'away';
+  return { present, counts };
+}
 
+// "Avengers, as of 2018: 3 snapped away, 1 deceased."
+function othersText(event, counts) {
   const others = Object.entries(counts)
     .filter(([label]) => !FINE.includes(label))
     .map(([label, count]) => `${count} ${label.toLowerCase()}`);
+  if (!others.length) return '';
   const when = event.heistStop ? 2023 : Math.floor(event.date);
-  byId('grp').textContent = others.length
-    ? `${groupName()}, ${event.tva ? 'at the TVA' : `as of ${when}`}: ${others.join(', ')}.`
-    : '';
+  const moment = event.tva ? 'at the TVA' : `as of ${when}`;
+  return `${groupName()}, ${moment}: ${others.join(', ')}.`;
+}
 
-  const colors = [...state.followed].map((id) => characterById[id].color);
-  const stripes = colors.map((color, i) => {
-    const percent = (n) => `${(n / colors.length) * 100}%`;
-    return `${color} ${percent(i)} ${percent(i + 1)}`;
-  });
-  byId('tone').style.background = `linear-gradient(${stripes.join()})`;
+// one equal stripe for each color
+function stripes(colors) {
+  const percent = (position) => `${(position / colors.length) * 100}%`;
+  const parts = colors.map((color, i) => `${color} ${percent(i)} ${percent(i + 1)}`);
+  return `linear-gradient(${parts.join()})`;
 }
 
 function groupStatusText(present, alive, held) {

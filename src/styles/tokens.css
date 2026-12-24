@@ -1,0 +1,54 @@
+/* Every color and measurement that's used in more than one place */
+:root {
+  color-scheme: dark;
+
+  /* surfaces, darkest first */
+  --well: #0d0602;
+  --screen: #160a03;
+  --raised: #2b180c;
+  --hover: #3a2110;
+  --paper: #e2c48c;
+
+  /* borders */
+  --frame: #6b4420;
+  --edge: #7a4d29;
+  --edge-strong: #a8612a;
+
+  /* text and light, brightest first */
+  --white-hot: #fff0cf;
+  --cream: #ffe0a8;
+  --light: #ffcf94;
+  --glow: #ffc27a;
+  --amber: #ffb45c;
+  --orange: #ff8a1f;
+  --muted: #e0a868;
+  --film: #e8c890;
+
+  /* text on orange and on paper */
+  --on-orange: #1c0a02;
+  --on-orange-soft: #2b1206;
+  --on-paper: #2a170a;
+
+  /* alarms */
+  --alert: #d96a12;
+  --red: #ff5a36;
+  --ink-red: #b32812;
+
+  --screen-font: VT323, ui-monospace, monospace;
+  --paper-font: 'Courier Prime', Courier, monospace;
+
+  --key-size: 44px; /* the smallest comfortable size for a finger */
+  --shadow: 0 10px 30px #000c;
+  --shadow-small: 0 8px 24px #000c;
+
+  /* the room the Earth tabs take on the left. On a phone they're along the top instead */
+  --tabs-width: 160px;
+
+  @media (width <= 900px) {
+    --tabs-width: 0px;
+  }
+  /* a phone held sideways */
+  @media (height <= 520px) and (width >= 600px) {
+    --tabs-width: 122px;
+  }
+}

@@ -9,12 +9,13 @@ import { ctx } from './canvas.js';
 import { hasFollowed } from './emphasis.js';
 import { eventY, lineY } from './lines.js';
 import { drawLabel, stampLines, strokeGlow } from './paint.js';
+import { TVA_ORANGE, WHITE_HOT } from './colors.js';
 
 const ROWS = [
   { name: 'Loki', owner: 'loki-variant' },
   { name: 'Deadpool', owner: 'wade' },
 ];
-const stopsIn = (row) => tvaStops.filter((stop) => stop.row == row);
+const stopsIn = (row) => tvaStops.filter((stop) => stop.row === row);
 const isWide = () => state.width >= 700;
 
 function railPosition(stop) {
@@ -34,8 +35,8 @@ export function drawRail() {
   const rows = ROWS.map(({ owner }, row) => {
     const stops = stopsIn(row);
     const theirs =
-      state.followed.has(owner) || (state.selected.tva && state.selected.cast[0] == owner);
-    const color = theirs ? characterById[owner].color : '#ff8a1f';
+      state.followed.has(owner) || (state.selected.tva && state.selected.cast[0] === owner);
+    const color = theirs ? characterById[owner].color : TVA_ORANGE;
     const away = state.following && !state.followed.has(owner) && !stops.some(hasFollowed);
     const alpha = away || isDestroyed() ? 0.25 : 1;
     const path = new Path2D();
@@ -43,7 +44,7 @@ export function drawRail() {
       if (i) path.lineTo(x, y);
       else path.moveTo(x, y);
     });
-    strokeGlow(path, color, 2, alpha);
+    strokeGlow(path, { color, width: 2, alpha });
     for (const tie of tiesFor(row, owner, stops))
       lowest = Math.max(lowest, drawTie(tie, color, alpha));
     return { stops, color, alpha };
@@ -55,7 +56,11 @@ export function drawRail() {
   if (state.selected.tva) {
     const { x } = railPosition(state.selected);
     state.labelBoxes = [];
-    drawLabel(state.selected.title, x - 7, state.railHeight + 20, '#fff0cf', 20, true);
+    drawLabel(state.selected.title, x - 7, state.railHeight + 20, {
+      color: WHITE_HOT,
+      size: 20,
+      force: true,
+    });
   }
 }
 
@@ -65,7 +70,7 @@ function drawBar() {
   const middle = state.railHeight / 2;
   ctx.fillStyle = '#241206';
   ctx.fillRect(0, 0, state.width, state.railHeight);
-  ctx.fillStyle = '#ff8a1f';
+  ctx.fillStyle = TVA_ORANGE;
   ctx.fillRect(0, state.railHeight - 2, state.width, 2);
   ctx.font = '24px VT323,monospace';
   ctx.fillText('TVA', 12, middle + 7);
@@ -92,10 +97,10 @@ function tiesFor(row, owner, stops) {
   const newYork = eventById[KEY.newYork];
   const shown =
     state.followed.has(owner) ||
-    (state.selected.tva && state.selected.cast[0] == owner) ||
-    (row == 0 && state.selected == newYork);
+    (state.selected.tva && state.selected.cast[0] === owner) ||
+    (row === 0 && state.selected === newYork);
   if (!shown) return [];
-  if (row == 0) return [{ at: newYork.at, y: eventY(newYork), stop: stops[0] }];
+  if (row === 0) return [{ at: newYork.at, y: eventY(newYork), stop: stops[0] }];
   const { at } = eventById[KEY.wadeTaken];
   const y = lineY(characterById.wade, at);
   return [
@@ -111,7 +116,7 @@ function drawTie({ at, y, stop }, color, alpha) {
   const path = new Path2D();
   path.moveTo(x, Math.max(y, state.railHeight));
   path.bezierCurveTo(x, state.railHeight - 6, end.x, state.railHeight + 16, end.x, end.y);
-  strokeGlow(path, color, 1.6, alpha * 0.8, [3, 5]);
+  strokeGlow(path, { color, width: 1.6, alpha: alpha * 0.8, dash: [3, 5] });
   return y;
 }
 
@@ -120,7 +125,7 @@ function drawVisitorTies() {
   const stop = eventById[KEY.tooLateForLoki];
   let lowest = 0;
   for (const id of stop?.tiedTo || []) {
-    const shown = state.followed.has(id) || (state.selected == stop && !state.following);
+    const shown = state.followed.has(id) || (state.selected === stop && !state.following);
     const x = xAt(stop.at);
     if (!shown || x < -60 || x > state.width + 60) continue;
     const y = lineY(characterById[id], stop.at);
@@ -137,7 +142,12 @@ function drawVisitorTies() {
         end.x + side * 0.6,
         end.y,
       );
-      strokeGlow(path, characterById[id].color, 1.6, 0.85, [4, 5]);
+      strokeGlow(path, {
+        color: characterById[id].color,
+        width: 1.6,
+        alpha: 0.85,
+        dash: [4, 5],
+      });
     }
   }
   return lowest;
@@ -146,13 +156,13 @@ function drawVisitorTies() {
 function drawStops({ stops, color, alpha }) {
   for (const stop of stops) {
     const { x, y } = railPosition(stop);
-    const open = stop == state.selected;
+    const open = stop === state.selected;
     ctx.globalAlpha = alpha;
-    ctx.fillStyle = open ? '#fff0cf' : color;
+    ctx.fillStyle = open ? WHITE_HOT : color;
     ctx.fillRect(x - 7, y - 7, 14, 14);
-    ctx.fillStyle = open ? '#ff8a1f' : '#2f1a0a';
+    ctx.fillStyle = open ? TVA_ORANGE : '#2f1a0a';
     ctx.fillRect(x - 4, y - 4, 8, 8);
     ctx.globalAlpha = 1;
-    state.hitNodes.push({ event: stop, x, y, h: 0 });
+    state.hitNodes.push({ event: stop, x, y, halfHeight: 0 });
   }
 }

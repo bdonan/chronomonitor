@@ -1,0 +1,122 @@
+/* One key for each Earth: a column on the left, or a row along the top of a phone */
+.earth-tabs {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: var(--tabs-width);
+  padding: 6px 8px 10px 6px;
+  border-right: 2px solid var(--frame);
+  background: var(--screen);
+
+  @media (width <= 900px) {
+    inset: 0 0 auto;
+    flex-direction: row;
+    width: auto;
+    height: 60px;
+    padding: 7px 8px;
+    border: 0;
+    border-bottom: 2px solid var(--frame);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  @media (height <= 520px) and (width >= 600px) {
+    inset: 0 auto 0 0;
+    flex-direction: column;
+    gap: 4px;
+    width: var(--tabs-width);
+    height: auto;
+    padding: 4px;
+    border-right: 2px solid var(--frame);
+    border-bottom: 0;
+    overflow: hidden;
+  }
+}
+
+.earth-tab {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 74px;
+  padding: 0 6px 0 18px;
+  border: 2px solid var(--edge-strong);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--well);
+  color: var(--amber);
+  font-size: 20px;
+  line-height: 0.95;
+  text-align: left;
+  white-space: nowrap;
+
+  /* the small light on the left */
+  &::before {
+    content: '';
+    position: absolute;
+    top: calc(50% - 8px);
+    left: 7px;
+    width: 5px;
+    height: 16px;
+    background: var(--frame);
+  }
+
+  &:hover {
+    border-color: var(--orange);
+    background: var(--hover);
+  }
+
+  @media (width <= 900px) {
+    flex: 0 0 auto;
+    max-height: none;
+    padding-right: 12px;
+  }
+  @media (height <= 520px) and (width >= 600px) {
+    flex: 1 1 0;
+    padding: 0 2px 0 13px;
+    font-size: 16px;
+
+    &::before {
+      left: 5px;
+    }
+  }
+}
+
+.earth-tab__subtitle {
+  display: block;
+  margin-top: 3px;
+  color: #cf9f62;
+  font-size: 16px;
+
+  @media (width <= 900px) {
+    margin-top: 1px;
+    font-size: 14px;
+  }
+  @media (height <= 520px) and (width >= 600px) {
+    margin-top: 0;
+    font-size: 13px;
+  }
+}
+
+.earth-tab--erased {
+  border-color: var(--ink-red);
+
+  &::before {
+    background: var(--red);
+  }
+}
+
+.earth-tab[aria-pressed='true'] {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: var(--on-orange);
+
+  &::before {
+    background: var(--on-orange);
+  }
+
+  .earth-tab__subtitle {
+    color: var(--on-orange-soft);
+  }
+}

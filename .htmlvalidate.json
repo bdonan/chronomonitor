@@ -1,0 +1,21 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "void-style": "off",
+    "no-inline-style": "error",
+    "id-pattern": [
+      "error",
+      {
+        "pattern": "kebabcase"
+      }
+    ],
+    "class-pattern": [
+      "error",
+      {
+        "pattern": "bem"
+      }
+    ],
+    "doctype-style": "off",
+    "empty-heading": "off"
+  }
+}

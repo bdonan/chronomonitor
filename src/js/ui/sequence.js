@@ -8,7 +8,7 @@ import { byId } from './dom.js';
 import { showEvent } from './show-event.js';
 
 const onSameEarth = () =>
-  events.filter((event) => event.earthIndex == state.selected.earthIndex);
+  events.filter((event) => event.earthIndex === state.selected.earthIndex);
 
 // an Earth with a single event steps through every timeline instead
 export const isLoneEvent = () =>
@@ -70,6 +70,6 @@ function step(direction) {
 }
 
 export function initSequence() {
-  byId('prev').onclick = () => step(-1);
-  byId('next').onclick = () => step(1);
+  byId('previous-event').onclick = () => step(-1);
+  byId('next-event').onclick = () => step(1);
 }

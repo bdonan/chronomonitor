@@ -38,17 +38,22 @@ const closest = (list, distance) =>
   list.reduce((best, item) => (distance(item) < distance(best) ? item : best), list[0]);
 // events are tall, so distance is measured to the nearest part of them
 const distanceTo = (node, x, y) =>
-  Math.hypot(node.x - x, Math.max(0, Math.abs(node.y - y) - node.h));
+  Math.hypot(node.x - x, Math.max(0, Math.abs(node.y - y) - node.halfHeight));
 
 // a small menu for events too close together to tell which one was meant
 export function showNearby(list, x, y) {
-  const box = byId('near');
+  const box = byId('nearby-events');
   box.hidden = !list;
   if (!list) return;
   box.replaceChildren(
     ...list.map((event) => {
-      const button = element('button', { text: event.film });
-      button.append(element('small', { text: `${event.title}, ${Math.floor(event.date)}` }));
+      const button = element('button', { text: event.film, className: 'nearby__event' });
+      button.append(
+        element('small', {
+          text: `${event.title}, ${Math.floor(event.date)}`,
+          className: 'nearby__title',
+        }),
+      );
       button.onclick = () => {
         clack();
         showNearby(null);
@@ -68,10 +73,10 @@ export function showNearby(list, x, y) {
 function tap(x, y, pointerType) {
   const zoomedOut = state.detail < 0.5;
   if (zoomedOut) {
-    const crowd = eventsNear(x, y, pointerType == 'mouse' ? 8 : 22);
+    const crowd = eventsNear(x, y, pointerType === 'mouse' ? 8 : 22);
     if (crowd.length > 1) return showNearby(crowd, x, y);
   }
-  const node = closest(state.hitNodes, (n) => distanceTo(n, x, y));
+  const node = closest(state.hitNodes, (candidate) => distanceTo(candidate, x, y));
   if (node && distanceTo(node, x, y) < 24) {
     if (!state.cardClosed) openCard(true);
     // the open card would cover it, so move the map
@@ -109,7 +114,9 @@ function tapLine(x, y) {
   const at = unitsAtX(x);
   const distance = (character) => Math.abs(lineY(character, at) - y);
   const line = closest(
-    mapCharacters.filter((c) => lineAlpha(c) >= 0.1 && at >= c.from && at <= c.to),
+    mapCharacters.filter(
+      (character) => lineAlpha(character) >= 0.1 && at >= character.from && at <= character.to,
+    ),
     distance,
   );
   if (line && distance(line) < 13) {
@@ -119,9 +126,9 @@ function tapLine(x, y) {
 }
 
 function hover(x, y) {
-  const node = state.hitNodes.find((n) => distanceTo(n, x, y) < 14);
+  const node = state.hitNodes.find((candidate) => distanceTo(candidate, x, y) < 14);
   const event = node ? node.event : null;
-  if (event == state.hovered) return;
+  if (event === state.hovered) return;
   state.hovered = event;
   canvas.style.cursor = event ? 'pointer' : '';
   requestDraw();
@@ -141,10 +148,10 @@ function movePointer(e) {
   const before = pointers.get(e.pointerId);
   const now = { x: e.offsetX, y: e.offsetY };
   if (!before) {
-    if (e.pointerType == 'mouse') hover(now.x, now.y);
+    if (e.pointerType === 'mouse') hover(now.x, now.y);
     return;
   }
-  if (pointers.size == 1) {
+  if (pointers.size === 1) {
     pointers.set(e.pointerId, now);
     dragDistance += Math.abs(now.x - before.x) + Math.abs(now.y - before.y);
     if (dragDistance > TAP_DISTANCE) pan(now.x - before.x, now.y - before.y);
@@ -195,10 +202,10 @@ export function initMapInput() {
   canvas.onpointermove = movePointer;
   canvas.onpointercancel = release;
   canvas.onpointerup = (e) => {
-    const isTap = pointers.size == 1 && dragDistance <= TAP_DISTANCE;
+    const isTap = pointers.size === 1 && dragDistance <= TAP_DISTANCE;
     release(e);
     if (!isTap) return;
-    if (byId('near').hidden) tap(e.offsetX, e.offsetY, e.pointerType);
+    if (byId('nearby-events').hidden) tap(e.offsetX, e.offsetY, e.pointerType);
     else showNearby(null);
   };
   canvas.onpointerleave = () => {

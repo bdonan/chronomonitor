@@ -7,38 +7,39 @@ import { renderEventList } from './event-list.js';
 import { showHint } from './hint.js';
 import { clack } from './sound.js';
 
-let lastTab = 'ev';
+let lastTab = 'events';
 
-// tab: 'ev', 'cast', or '' to close. The typed words can carry over between tabs
+// tab: 'events', 'cast', or '' to close. The typed words can carry over between tabs
 function openFinder(tab, keepQuery) {
   let query = '';
-  if (keepQuery) query = byId(tab == 'cast' ? 'q' : 'pq').value;
+  if (keepQuery) query = byId(tab === 'cast' ? 'event-search' : 'cast-search').value;
   if (tab) lastTab = tab;
-  openCastList(tab == 'cast', query);
-  if (tab == 'ev') byId('q').value = query;
-  openEventList(tab == 'ev');
-  if (!tab) byId('who').focus();
+  openCastList(tab === 'cast', query);
+  if (tab === 'events') byId('event-search').value = query;
+  openEventList(tab === 'events');
+  if (!tab) byId('find-button').focus();
   // on a touch screen, focusing the search box would bring up the keyboard
-  else if (matchMedia('(pointer:fine)').matches) byId(tab == 'ev' ? 'q' : 'pq').focus();
+  else if (matchMedia('(pointer:fine)').matches)
+    byId(tab === 'events' ? 'event-search' : 'cast-search').focus();
 }
 
 export function openEventList(open) {
-  byId('idx').hidden = !open;
-  byId('who').setAttribute('aria-expanded', open);
+  byId('event-panel').hidden = !open;
+  byId('find-button').setAttribute('aria-expanded', open);
   if (!open) return;
   makeRoom();
   renderEventList();
 }
 
 export function openCastList(open, query = '') {
-  byId('pick').hidden = !open;
-  byId('who').setAttribute('aria-expanded', open);
+  byId('cast-panel').hidden = !open;
+  byId('find-button').setAttribute('aria-expanded', open);
   if (!open) return;
-  byId('idx').hidden = true;
+  byId('event-panel').hidden = true;
   makeRoom();
-  byId('pq').value = query;
+  byId('cast-search').value = query;
   renderCastList();
-  byId('pl').scrollTop = 0;
+  byId('cast-list').scrollTop = 0;
 }
 
 const makeRoom = () => {
@@ -48,19 +49,22 @@ const makeRoom = () => {
 };
 
 export function initFinder() {
-  lastTab = 'ev';
-  for (const button of document.querySelectorAll('.ft button')) {
-    const tab = button.dataset.f;
+  lastTab = 'events';
+  for (const button of document.querySelectorAll('.panel__tabs button')) {
+    const { tab } = button.dataset;
     if (tab)
-      button.setAttribute('aria-pressed', !!button.closest(tab == 'ev' ? '#idx' : '#pick'));
+      button.setAttribute(
+        'aria-pressed',
+        Boolean(button.closest(tab === 'events' ? '#event-panel' : '#cast-panel')),
+      );
     button.onclick = () => {
       clack();
-      openFinder(tab, tab && tab != lastTab);
+      openFinder(tab, tab && tab !== lastTab);
     };
   }
-  byId('who').onclick = () => {
+  byId('find-button').onclick = () => {
     clack();
-    const closed = byId('idx').hidden && byId('pick').hidden;
+    const closed = byId('event-panel').hidden && byId('cast-panel').hidden;
     if (closed) openFinder(state.following ? 'cast' : lastTab);
     else openFinder('');
   };

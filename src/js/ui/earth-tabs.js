@@ -15,15 +15,15 @@ let currentDate = 2012;
 export const earthIdOf = (event) => (event.tva ? 'tva' : earths[event.earthIndex].id);
 
 export const tabName = (id) => {
-  if (id == 'tva') return 'TVA';
-  const earth = earths.find((e) => e.id == id);
+  if (id === 'tva') return 'TVA';
+  const earth = earths.find((e) => e.id === id);
   return earth.tabName || earth.name;
 };
 
 export const eventsOnEarth = (id) =>
-  id == 'tva'
+  id === 'tva'
     ? tvaStops
-    : events.filter((event) => earthIdOf(event) == id).sort((a, b) => a.date - b.date);
+    : events.filter((event) => earthIdOf(event) === id).sort((a, b) => a.date - b.date);
 
 // jump to another timeline at the event closest to the date you are on
 function switchEarth(id) {
@@ -33,7 +33,7 @@ function switchEarth(id) {
   const closest = list.reduce((best, event) =>
     distance(event) < distance(best) ? event : best,
   );
-  showEvent(id == 'tva' ? list[0] : closest, true);
+  showEvent(id === 'tva' ? list[0] : closest, true);
 }
 
 // Page Up and Page Down go through the TVA too, which has no key of its own
@@ -45,15 +45,15 @@ export function switchBy(direction) {
 
 export function syncTabs(event) {
   if (!event.tva) currentDate = event.date;
-  for (const tab of byId('chan').children)
-    tab.setAttribute('aria-pressed', tab.dataset.earth == earthIdOf(event));
+  for (const tab of byId('earth-tabs').children)
+    tab.setAttribute('aria-pressed', tab.dataset.earth === earthIdOf(event));
   scrollToOpenTab(options.calm ? 'auto' : 'smooth');
   renderEventList();
 }
 
 // on a phone the tabs are a row that scrolls sideways
 export function scrollToOpenTab(behavior) {
-  const row = byId('chan');
+  const row = byId('earth-tabs');
   const open = row.querySelector('[aria-pressed=true]');
   if (!open || !isNarrow()) return;
   const left = open.offsetLeft - row.clientWidth / 2 + open.offsetWidth / 2;
@@ -65,9 +65,9 @@ export function initEarthTabs() {
   const makeTab = (earth) => {
     const tab = element('button', {
       text: tabName(earth.id),
-      className: earth.erased ? 'cut' : '',
+      className: earth.erased ? 'earth-tab earth-tab--erased' : 'earth-tab',
     });
-    tab.append(element('span', { text: earth.subtitle }));
+    tab.append(element('span', { text: earth.subtitle, className: 'earth-tab__subtitle' }));
     tab.dataset.earth = earth.id;
     tab.onclick = () => {
       clack();
@@ -75,5 +75,5 @@ export function initEarthTabs() {
     };
     return tab;
   };
-  byId('chan').append(...earths.map(makeTab));
+  byId('earth-tabs').append(...earths.map(makeTab));
 }

@@ -1,15 +1,15 @@
 export const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 export const mix = (from, to, amount) => from + (to - from) * amount;
 // 0 to 1, easing in and out
-export const smooth = (x) => {
-  x = clamp(x, 0, 1);
+export const smooth = (amount) => {
+  const x = clamp(amount, 0, 1);
   return x * x * (3 - 2 * x);
 };
 
 // the same "random" number between 0 and 1 for the same two inputs
-export const noise = (i, j) => {
-  const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453;
-  return v - Math.floor(v);
+export const noise = (i, seed) => {
+  const value = Math.sin(i * 127.1 + seed * 311.7) * 43758.5453;
+  return value - Math.floor(value);
 };
 
 // lower case, no accents or punctuation: used for search and for links
