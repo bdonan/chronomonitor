@@ -1,0 +1,18 @@
+[
+  {
+    "id": "war-between-two-earths",
+    "film": "Avengers: Doomsday",
+    "title": "War between two Earths",
+    "date": 2028.17,
+    "cast": ["wade", "worst-wolverine", "erik", "peter-1127"],
+    "text": "Earth-10005 and Earth-1127 are about to collide, so they fight. This Earth and its Peter Parker are lost. Wade and Logan seem to die, but Doom has taken them.",
+    "major": true,
+    "nexus": {
+      "kind": "merge",
+      "from": "Earth-10005",
+      "to": "Earth-1127",
+      "shape": 0
+    },
+    "doomsday": true
+  }
+]

@@ -1,0 +1,91 @@
+[
+  {
+    "id": "logan-erased",
+    "name": "Logan (erased)",
+    "heroName": "Wolverine (erased)",
+    "color": "#ffd23f",
+    "from": 1973.1,
+    "to": 2023.55,
+    "ending": "erased"
+  },
+  {
+    "id": "charles-erased",
+    "name": "Charles Xavier (erased)",
+    "heroName": "Professor X (erased)",
+    "color": "#6fb7ff",
+    "from": 1973.1,
+    "to": 2023.55,
+    "ending": "erased"
+  },
+  {
+    "id": "erik-erased",
+    "name": "Magneto (erased)",
+    "color": "#d86bff",
+    "from": 1973.1,
+    "to": 2023.55,
+    "ending": "erased",
+    "alsoKnownAs": "erik lehnsherr"
+  },
+  {
+    "id": "raven-erased",
+    "name": "Mystique (erased)",
+    "color": "#4fe0d0",
+    "from": 1973.1,
+    "to": 2023.55,
+    "ending": "erased",
+    "alsoKnownAs": "raven"
+  },
+  {
+    "id": "beast-erased",
+    "name": "Hank McCoy (erased)",
+    "heroName": "Beast (erased)",
+    "color": "#4a90ff",
+    "from": 1973.1,
+    "to": 2023.55,
+    "ending": "erased"
+  },
+  {
+    "id": "jean-erased",
+    "name": "Jean Grey (erased)",
+    "color": "#ff7a4f",
+    "from": 1974,
+    "to": 2006.45,
+    "ending": "died",
+    "alsoKnownAs": "phoenix"
+  },
+  {
+    "id": "cyclops-erased",
+    "name": "Scott Summers (erased)",
+    "heroName": "Cyclops (erased)",
+    "color": "#ff4f6d",
+    "from": 1974,
+    "to": 2006.3,
+    "ending": "died"
+  },
+  {
+    "id": "storm-erased",
+    "name": "Ororo Munroe (erased)",
+    "heroName": "Storm (erased)",
+    "color": "#dfe9f2",
+    "from": 1974,
+    "to": 2023.55,
+    "ending": "erased"
+  },
+  {
+    "id": "rogue-erased",
+    "name": "Rogue (erased)",
+    "color": "#7fd18a",
+    "from": 1980,
+    "to": 2023.55,
+    "ending": "erased"
+  },
+  {
+    "id": "kurt-erased",
+    "name": "Kurt Wagner (erased)",
+    "heroName": "Nightcrawler (erased)",
+    "color": "#7a7dff",
+    "from": 1980,
+    "to": 2023.55,
+    "ending": "erased"
+  }
+]

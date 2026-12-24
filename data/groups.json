@@ -1,0 +1,178 @@
+{
+  "teams": [
+    {
+      "name": "Original Avengers",
+      "members": ["tony", "steve", "thor", "bruce", "natasha", "clint"]
+    },
+    {
+      "name": "Later Avengers",
+      "members": ["rhodey", "vision", "wanda", "sam", "peter"]
+    },
+    {
+      "name": "Guardians of the Galaxy",
+      "members": ["quill", "gamora", "drax", "rocket", "groot", "nebula", "mantis", "yondu"]
+    },
+    {
+      "name": "X-Men",
+      "members": ["logan", "charles", "jean", "cyclops", "storm", "beast", "rogue", "kurt"]
+    },
+    {
+      "name": "Fantastic Four",
+      "members": ["reed", "sue", "johnny", "ben"]
+    },
+    {
+      "name": "New Avengers",
+      "members": ["yelena", "bucky"]
+    },
+    {
+      "name": "Team Cap",
+      "members": ["steve", "sam", "bucky", "clint", "wanda", "scott"]
+    },
+    {
+      "name": "Team Iron Man",
+      "members": ["tony", "rhodey", "natasha", "vision", "tchalla", "peter"]
+    },
+    {
+      "name": "Time heist crew",
+      "members": [
+        "tony",
+        "steve",
+        "bruce",
+        "scott",
+        "thor",
+        "rocket",
+        "rhodey",
+        "nebula",
+        "natasha",
+        "clint"
+      ]
+    },
+    {
+      "name": "Mystic arts",
+      "members": ["strange", "wong", "wanda", "agatha"]
+    },
+    {
+      "name": "Wakanda",
+      "members": ["tchalla", "shuri", "killmonger", "bucky"]
+    },
+    {
+      "name": "The Defenders",
+      "members": ["matt", "jessica", "luke"]
+    },
+    {
+      "name": "Street level",
+      "members": ["matt", "frank", "jessica", "luke", "maya", "fisk", "peter", "kate"]
+    },
+    {
+      "name": "Next generation",
+      "members": ["kamala", "kate", "riri", "america-chavez"]
+    },
+    {
+      "name": "The Marvels",
+      "members": ["carol", "monica", "kamala"]
+    },
+    {
+      "name": "Three Spider-Men",
+      "members": ["peter", "peter-2002", "peter-2012"]
+    },
+    {
+      "name": "The TVA",
+      "members": ["loki-variant", "sylvie", "mobius", "he-who-remains"]
+    },
+    {
+      "name": "Villains",
+      "members": [
+        "thanos",
+        "loki",
+        "ultron",
+        "hela",
+        "killmonger",
+        "red-skull",
+        "zemo",
+        "fisk",
+        "erik",
+        "norman",
+        "otto",
+        "max",
+        "doom"
+      ]
+    },
+    {
+      "name": "Infinity Stones",
+      "members": [
+        "space-stone",
+        "mind-stone",
+        "reality-stone",
+        "power-stone",
+        "time-stone",
+        "soul-stone"
+      ]
+    }
+  ],
+  "filmSeries": [
+    {
+      "name": "Iron Man",
+      "members": ["tony", "rhodey", "pepper"]
+    },
+    {
+      "name": "Captain America",
+      "members": ["steve", "peggy", "bucky", "sam", "natasha", "red-skull", "zemo"]
+    },
+    {
+      "name": "Thor",
+      "members": ["thor", "jane", "loki", "valkyrie", "hela", "bruce"]
+    },
+    {
+      "name": "Ant-Man",
+      "members": ["scott", "hope"]
+    },
+    {
+      "name": "Black Panther",
+      "members": ["tchalla", "shuri", "killmonger", "namor", "riri"]
+    },
+    {
+      "name": "Doctor Strange",
+      "members": ["strange", "wong", "wanda", "america-chavez"]
+    },
+    {
+      "name": "Spider-Man (MCU)",
+      "members": ["peter"]
+    },
+    {
+      "name": "Spider-Man (2002)",
+      "members": ["peter-2002", "mary-jane", "harry-2002", "norman", "otto"]
+    },
+    {
+      "name": "Amazing Spider-Man",
+      "members": ["peter-2012", "gwen", "harry-2014", "max"]
+    },
+    {
+      "name": "X-Men films",
+      "members": [
+        "logan",
+        "charles",
+        "erik",
+        "raven",
+        "beast",
+        "jean",
+        "cyclops",
+        "storm",
+        "kurt",
+        "rogue",
+        "laura"
+      ]
+    },
+    {
+      "name": "Deadpool",
+      "members": ["wade", "worst-wolverine", "laura"]
+    }
+  ],
+  "phases": [
+    "i-am-iron-man",
+    "the-mandarin",
+    "the-airport-fight",
+    "the-westview-hex",
+    "trapped-with-kang",
+    "simon-gets-the-part"
+  ]
+}

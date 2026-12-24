@@ -1,0 +1,140 @@
+[
+  {
+    "id": "reed",
+    "name": "Reed Richards",
+    "color": "#7fc4ff",
+    "from": 1930,
+    "to": 2031,
+    "gaps": [
+      {
+        "from": 1970.9,
+        "to": 2028.38,
+        "kind": "past"
+      }
+    ],
+    "moves": [
+      {
+        "date": 2028.99,
+        "earth": "battleworld"
+      }
+    ],
+    "alsoKnownAs": "mister fantastic mr",
+    "withoutSpoilers": {
+      "moves": [
+        {
+          "date": 2028.4,
+          "earth": "616"
+        }
+      ]
+    }
+  },
+  {
+    "id": "sue",
+    "name": "Sue Storm",
+    "color": "#c5ecff",
+    "from": 1932,
+    "to": 2031,
+    "gaps": [
+      {
+        "from": 1970.9,
+        "to": 2028.38,
+        "kind": "past"
+      }
+    ],
+    "moves": [
+      {
+        "date": 2028.99,
+        "earth": "battleworld"
+      }
+    ],
+    "alsoKnownAs": "invisible woman",
+    "withoutSpoilers": {
+      "moves": [
+        {
+          "date": 2028.4,
+          "earth": "616"
+        }
+      ]
+    }
+  },
+  {
+    "id": "johnny",
+    "name": "Johnny Storm",
+    "color": "#ff9340",
+    "from": 1935,
+    "to": 2031,
+    "gaps": [
+      {
+        "from": 1970.9,
+        "to": 2028.38,
+        "kind": "past"
+      }
+    ],
+    "moves": [
+      {
+        "date": 2028.99,
+        "earth": "battleworld"
+      }
+    ],
+    "alsoKnownAs": "human torch",
+    "withoutSpoilers": {
+      "moves": [
+        {
+          "date": 2028.4,
+          "earth": "616"
+        }
+      ]
+    }
+  },
+  {
+    "id": "doom",
+    "name": "Victor von Doom",
+    "heroName": "Doctor Doom",
+    "color": "#5fd08a",
+    "from": 1930,
+    "to": 2031,
+    "gaps": [
+      {
+        "from": 1970.9,
+        "to": 2028.38,
+        "kind": "past"
+      }
+    ],
+    "moves": [
+      {
+        "date": 2028.99,
+        "earth": "battleworld"
+      }
+    ],
+    "doomsday": true
+  },
+  {
+    "id": "ben",
+    "name": "Ben Grimm",
+    "color": "#d9a066",
+    "from": 1930,
+    "to": 2031,
+    "gaps": [
+      {
+        "from": 1970.9,
+        "to": 2028.38,
+        "kind": "past"
+      }
+    ],
+    "moves": [
+      {
+        "date": 2028.99,
+        "earth": "battleworld"
+      }
+    ],
+    "alsoKnownAs": "the thing",
+    "withoutSpoilers": {
+      "moves": [
+        {
+          "date": 2028.4,
+          "earth": "616"
+        }
+      ]
+    }
+  }
+]

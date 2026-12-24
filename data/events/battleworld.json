@@ -1,0 +1,48 @@
+[
+  {
+    "id": "battleworld",
+    "film": "Avengers: Doomsday",
+    "title": "Battleworld",
+    "date": 2028.99,
+    "cast": [
+      "doom",
+      "reed",
+      "sue",
+      "johnny",
+      "ben",
+      "steve",
+      "sam",
+      "bucky",
+      "wanda",
+      "bruce",
+      "carol",
+      "monica",
+      "strange",
+      "wong",
+      "peter",
+      "shuri",
+      "wade",
+      "worst-wolverine"
+    ],
+    "text": "Every other Earth is already gone. The last two, 616 and 828, collide. Doom sacrifices James, Steve’s son, and forges what’s left into one world he rules as God Emperor. The Four serve him and Steve fights as Nomad. The captives in his vault are drawn here too, though the film doesn’t show where each one ends up.",
+    "major": true,
+    "nexus": {
+      "kind": "one",
+      "from": "Earth-616 and Earth-828",
+      "to": "Battleworld",
+      "shape": 0
+    },
+    "journey": "steve",
+    "doomsday": true
+  },
+  {
+    "id": "the-escape-pod",
+    "film": "Avengers: Doomsday",
+    "title": "The escape pod",
+    "date": 2029.1,
+    "cast": ["tony-1438"],
+    "text": "A Stark Solutions pod from a dead Earth crashes on Battleworld. A different Tony Stark opens his eyes.",
+    "major": true,
+    "doomsday": true
+  }
+]

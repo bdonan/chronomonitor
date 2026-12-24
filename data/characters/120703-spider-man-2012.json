@@ -1,0 +1,35 @@
+[
+  {
+    "id": "peter-2012",
+    "name": "Peter Parker (2012)",
+    "heroName": "Spider-Man (2012)",
+    "color": "#5aa2ff",
+    "from": 1995,
+    "to": 2028.2
+  },
+  {
+    "id": "gwen",
+    "name": "Gwen Stacy",
+    "color": "#ffb3d9",
+    "from": 1995,
+    "to": 2014.4,
+    "ending": "died"
+  },
+  {
+    "id": "harry-2014",
+    "name": "Harry Osborn (2014)",
+    "color": "#7fd66f",
+    "from": 1994,
+    "to": 2028.2,
+    "alsoKnownAs": "green goblin"
+  },
+  {
+    "id": "max",
+    "name": "Max Dillon",
+    "heroName": "Electro",
+    "color": "#5fe3ff",
+    "from": 1970,
+    "to": 2014.38,
+    "ending": "died"
+  }
+]

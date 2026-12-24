@@ -1,0 +1,19 @@
+[
+  {
+    "id": "the-lizard",
+    "film": "The Amazing Spider-Man",
+    "title": "The Lizard",
+    "date": 2012.5,
+    "cast": ["peter-2012", "gwen"],
+    "text": "Peter and Gwen stop Connors above the city."
+  },
+  {
+    "id": "the-clock-tower",
+    "film": "The Amazing Spider-Man 2",
+    "title": "The clock tower",
+    "date": 2014.36,
+    "cast": ["peter-2012", "gwen", "harry-2014", "max"],
+    "text": "Electro is beaten, but Peter’s web reaches Gwen a second too late.",
+    "major": true
+  }
+]

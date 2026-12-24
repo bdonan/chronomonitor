@@ -1,0 +1,83 @@
+[
+  {
+    "id": "steve-and-peggy-move-earths",
+    "film": "Avengers: Doomsday",
+    "title": "Steve and Peggy move Earths",
+    "date": 1958.4,
+    "cast": ["steve-past", "doom"],
+    "text": "Loki interrupts the dance with the TVA right behind him. He opens a door to Earth-828, a world with no Steve or Peggy of its own, and they step out in the late 1950s. Their arrival sets off an accident that kills Doom’s wife and son.",
+    "major": true,
+    "nexus": {
+      "kind": "cross",
+      "from": "Earth-616",
+      "to": "Earth-828",
+      "shape": 2
+    },
+    "links": [
+      {
+        "date": 1949.3,
+        "earth": "616",
+        "arrivesHere": true
+      }
+    ],
+    "linksShownFor": ["steve"],
+    "journey": "steve",
+    "doomsday": true
+  },
+  {
+    "id": "the-cosmic-storm",
+    "film": "The Fantastic Four: First Steps",
+    "title": "The cosmic storm",
+    "date": 1960.4,
+    "cast": ["reed", "sue", "johnny", "ben"],
+    "text": "A space mission changes all four of them."
+  },
+  {
+    "id": "galactus-arrives",
+    "film": "The Fantastic Four: First Steps",
+    "title": "Galactus arrives",
+    "date": 1964.8,
+    "cast": ["reed", "sue", "johnny", "ben"],
+    "text": "The Four defend their Earth, and Franklin, from Galactus.",
+    "major": true
+  },
+  {
+    "id": "a-visitor-for-franklin",
+    "film": "The Fantastic Four: First Steps",
+    "title": "A visitor for Franklin",
+    "date": 1970,
+    "cast": ["sue"],
+    "text": "Sue finds a cloaked stranger, metal mask in hand, kneeling beside her son.",
+    "creditsScene": true
+  },
+  {
+    "id": "the-fantastic-four-find-steve",
+    "film": "Avengers: Doomsday",
+    "title": "The Fantastic Four find Steve",
+    "date": 1970.5,
+    "cast": ["steve-past", "reed", "sue", "johnny", "ben"],
+    "text": "Steve and Peggy have had 12 quiet years here, and their son James has just turned 12. Steve leaves them to help make peace with Earth-616. It’s about 1970 on this Earth and 2028 on that one. No year is given on screen, so the dates here are worked out.",
+    "journey": "steve",
+    "doomsday": true
+  },
+  {
+    "id": "scott-stops-the-cannon",
+    "film": "Avengers: Doomsday",
+    "title": "Scott stops the cannon",
+    "date": 2028.54,
+    "cast": ["scott", "johnny"],
+    "text": "Only Scott is small enough to disarm it from inside, and only as it fires. He stays, and appears to die.",
+    "major": true,
+    "doomsday": true
+  },
+  {
+    "id": "thor-falls-at-doomstadt",
+    "film": "Avengers: Doomsday",
+    "title": "Thor falls at Doomstadt",
+    "date": 2028.8,
+    "cast": ["thor", "steve", "sam", "bucky", "shuri", "ben", "sue", "doom"],
+    "text": "Thor breaks Doom’s mask, sees Tony’s face and hesitates. Doom kills him, then swallows the other heroes into his vault.",
+    "major": true,
+    "doomsday": true
+  }
+]

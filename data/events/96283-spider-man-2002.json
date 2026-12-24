@@ -1,0 +1,27 @@
+[
+  {
+    "id": "the-green-goblin",
+    "film": "Spider-Man",
+    "title": "The Green Goblin",
+    "date": 2002.4,
+    "cast": ["peter-2002", "mary-jane", "harry-2002", "norman"],
+    "text": "Peter’s first great enemy is his best friend’s father.",
+    "major": true
+  },
+  {
+    "id": "the-runaway-train",
+    "film": "Spider-Man 2",
+    "title": "The runaway train",
+    "date": 2004.5,
+    "cast": ["peter-2002", "mary-jane", "harry-2002", "otto"],
+    "text": "Otto gives his life to drown his own machine."
+  },
+  {
+    "id": "the-black-suit",
+    "film": "Spider-Man 3",
+    "title": "The black suit",
+    "date": 2007.35,
+    "cast": ["peter-2002", "mary-jane", "harry-2002"],
+    "text": "Harry dies fighting at Peter’s side."
+  }
+]

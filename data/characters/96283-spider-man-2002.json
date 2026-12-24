@@ -1,0 +1,45 @@
+[
+  {
+    "id": "peter-2002",
+    "name": "Peter Parker (2002)",
+    "heroName": "Spider-Man (2002)",
+    "color": "#ff5a4a",
+    "from": 1984,
+    "to": 2028.2
+  },
+  {
+    "id": "mary-jane",
+    "name": "Mary Jane Watson",
+    "color": "#ffae5c",
+    "from": 1984,
+    "to": 2028.2
+  },
+  {
+    "id": "harry-2002",
+    "name": "Harry Osborn (2002)",
+    "color": "#58d68d",
+    "from": 1984,
+    "to": 2007.4,
+    "ending": "died",
+    "alsoKnownAs": "new goblin"
+  },
+  {
+    "id": "norman",
+    "name": "Norman Osborn",
+    "heroName": "Green Goblin",
+    "color": "#b6e34a",
+    "from": 1955,
+    "to": 2002.8,
+    "ending": "died"
+  },
+  {
+    "id": "otto",
+    "name": "Otto Octavius",
+    "heroName": "Doctor Octopus",
+    "color": "#c9b458",
+    "from": 1955,
+    "to": 2004.6,
+    "ending": "died",
+    "alsoKnownAs": "doc ock"
+  }
+]

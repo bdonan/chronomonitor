@@ -1,0 +1,296 @@
+[
+  {
+    "id": "space-stone",
+    "name": "Space Stone",
+    "color": "#4aa3ff",
+    "alsoKnownAs": "infinity tesseract",
+    "path": [
+      {
+        "event": "the-tesseract-is-taken",
+        "holder": "red-skull",
+        "held": true,
+        "where": "Red Skull"
+      },
+      {
+        "event": "into-the-ice",
+        "holder": "tony",
+        "held": false,
+        "where": "Found by Howard Stark"
+      },
+      {
+        "event": "carol-breaks-free",
+        "holder": "fury",
+        "held": false,
+        "where": "S.H.I.E.L.D."
+      },
+      {
+        "event": "battle-of-new-york",
+        "holder": "thor",
+        "held": false,
+        "where": "Asgard’s vault"
+      },
+      {
+        "event": "ragnarok",
+        "holder": "loki",
+        "held": true,
+        "where": "Taken by Loki"
+      },
+      {
+        "event": "lokis-last-trick",
+        "holder": "thanos",
+        "held": true,
+        "where": "Thanos"
+      },
+      {
+        "event": "the-garden",
+        "destroyed": true
+      },
+      {
+        "event": "the-time-heist",
+        "holder": "bruce",
+        "held": true,
+        "where": "Borrowed from the past"
+      },
+      {
+        "event": "battle-of-earth-tonys-sacrifice",
+        "holder": "steve",
+        "held": true,
+        "where": "Steve takes them back"
+      },
+      {
+        "event": "steve-leaves-with-the-stones",
+        "destroyed": true
+      }
+    ]
+  },
+  {
+    "id": "mind-stone",
+    "name": "Mind Stone",
+    "color": "#ffe14a",
+    "alsoKnownAs": "infinity scepter",
+    "path": [
+      {
+        "date": 2012.1,
+        "holder": "loki",
+        "held": true,
+        "where": "Loki’s scepter"
+      },
+      {
+        "event": "battle-of-new-york",
+        "holder": "wanda",
+        "held": false,
+        "where": "Hydra"
+      },
+      {
+        "event": "battle-of-sokovia",
+        "holder": "vision",
+        "held": true,
+        "where": "Vision"
+      },
+      {
+        "event": "the-snap-in-wakanda",
+        "holder": "thanos",
+        "held": true,
+        "where": "Thanos"
+      },
+      {
+        "event": "the-garden",
+        "destroyed": true
+      },
+      {
+        "event": "the-time-heist",
+        "holder": "bruce",
+        "held": true,
+        "where": "Borrowed from the past"
+      },
+      {
+        "event": "battle-of-earth-tonys-sacrifice",
+        "holder": "steve",
+        "held": true,
+        "where": "Steve takes them back"
+      },
+      {
+        "event": "steve-leaves-with-the-stones",
+        "destroyed": true
+      }
+    ]
+  },
+  {
+    "id": "reality-stone",
+    "name": "Reality Stone",
+    "color": "#ff3b3b",
+    "alsoKnownAs": "infinity aether",
+    "path": [
+      {
+        "date": 2013.6,
+        "holder": "thor",
+        "held": false,
+        "where": "The Aether"
+      },
+      {
+        "event": "the-convergence",
+        "holder": "quill",
+        "held": false,
+        "where": "The Collector"
+      },
+      {
+        "event": "too-late-at-knowhere",
+        "holder": "thanos",
+        "held": true,
+        "where": "Thanos"
+      },
+      {
+        "event": "the-garden",
+        "destroyed": true
+      },
+      {
+        "event": "the-time-heist",
+        "holder": "bruce",
+        "held": true,
+        "where": "Borrowed from the past"
+      },
+      {
+        "event": "battle-of-earth-tonys-sacrifice",
+        "holder": "steve",
+        "held": true,
+        "where": "Steve takes them back"
+      },
+      {
+        "event": "steve-leaves-with-the-stones",
+        "destroyed": true
+      }
+    ]
+  },
+  {
+    "id": "power-stone",
+    "name": "Power Stone",
+    "color": "#c25cff",
+    "alsoKnownAs": "infinity orb",
+    "path": [
+      {
+        "date": 2014.45,
+        "holder": "quill",
+        "held": true,
+        "where": "Star-Lord"
+      },
+      {
+        "event": "battle-of-xandar",
+        "holder": "rocket",
+        "held": false,
+        "where": "Xandar"
+      },
+      {
+        "event": "lokis-last-trick",
+        "holder": "thanos",
+        "held": true,
+        "where": "Thanos"
+      },
+      {
+        "event": "the-garden",
+        "destroyed": true
+      },
+      {
+        "event": "the-time-heist",
+        "holder": "bruce",
+        "held": true,
+        "where": "Borrowed from the past"
+      },
+      {
+        "event": "battle-of-earth-tonys-sacrifice",
+        "holder": "steve",
+        "held": true,
+        "where": "Steve takes them back"
+      },
+      {
+        "event": "steve-leaves-with-the-stones",
+        "destroyed": true
+      }
+    ]
+  },
+  {
+    "id": "time-stone",
+    "name": "Time Stone",
+    "color": "#3dff8a",
+    "alsoKnownAs": "infinity eye of agamotto",
+    "path": [
+      {
+        "date": 2015.5,
+        "holder": "strange",
+        "held": false,
+        "where": "Kamar-Taj"
+      },
+      {
+        "event": "dormammus-bargain",
+        "holder": "strange",
+        "held": true,
+        "where": "Doctor Strange"
+      },
+      {
+        "event": "fight-on-titan",
+        "holder": "thanos",
+        "held": true,
+        "where": "Thanos"
+      },
+      {
+        "event": "the-garden",
+        "destroyed": true
+      },
+      {
+        "event": "the-time-heist",
+        "holder": "bruce",
+        "held": true,
+        "where": "Borrowed from the past"
+      },
+      {
+        "event": "battle-of-earth-tonys-sacrifice",
+        "holder": "steve",
+        "held": true,
+        "where": "Steve takes them back"
+      },
+      {
+        "event": "steve-leaves-with-the-stones",
+        "destroyed": true
+      }
+    ]
+  },
+  {
+    "id": "soul-stone",
+    "name": "Soul Stone",
+    "color": "#ff9a2e",
+    "alsoKnownAs": "infinity vormir",
+    "path": [
+      {
+        "date": 2012.5,
+        "holder": "gamora",
+        "held": false,
+        "where": "Hidden on Vormir"
+      },
+      {
+        "event": "thanos-gives-up-gamora",
+        "holder": "thanos",
+        "held": true,
+        "where": "Thanos"
+      },
+      {
+        "event": "the-garden",
+        "destroyed": true
+      },
+      {
+        "event": "the-sacrifice-on-vormir",
+        "holder": "bruce",
+        "held": true,
+        "where": "Borrowed from the past"
+      },
+      {
+        "event": "battle-of-earth-tonys-sacrifice",
+        "holder": "steve",
+        "held": true,
+        "where": "Steve takes them back"
+      },
+      {
+        "event": "steve-leaves-with-the-stones",
+        "destroyed": true
+      }
+    ]
+  }
+]

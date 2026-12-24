@@ -1,0 +1,88 @@
+[
+  {
+    "id": "tva-arrested",
+    "film": "Loki, season 1",
+    "row": "loki",
+    "title": "Arrested",
+    "cast": ["loki-variant", "mobius"],
+    "text": "He takes the Tesseract during the time heist and is caught within minutes."
+  },
+  {
+    "id": "tva-meets-sylvie",
+    "film": "Loki, season 1",
+    "row": "loki",
+    "title": "Meets Sylvie",
+    "cast": ["loki-variant", "sylvie", "mobius"],
+    "text": "He finds another version of himself hiding inside apocalypses."
+  },
+  {
+    "id": "tva-the-citadel",
+    "film": "Loki, season 1",
+    "row": "loki",
+    "title": "The Citadel",
+    "cast": ["loki-variant", "sylvie", "he-who-remains"],
+    "text": "Sylvie kills He Who Remains and the timeline starts to branch.",
+    "castStatus": {
+      "he-who-remains": "Deceased"
+    }
+  },
+  {
+    "id": "tva-the-loom-fails",
+    "film": "Loki, season 2",
+    "row": "loki",
+    "title": "The Loom fails",
+    "cast": ["loki-variant", "sylvie", "mobius"],
+    "text": "He relives the same collapse for centuries, trying to fix it."
+  },
+  {
+    "id": "tva-holds-the-branches",
+    "film": "Loki, season 2",
+    "row": "loki",
+    "title": "Holds the branches",
+    "cast": ["loki-variant"],
+    "text": "He takes the throne at the end of time and keeps every timeline alive."
+  },
+  {
+    "id": "tva-doom-takes-the-heart",
+    "film": "Avengers: Doomsday",
+    "row": "loki",
+    "title": "Doom takes the heart",
+    "cast": ["loki-variant", "mobius"],
+    "text": "Doom kills Loki, tears out the World Heart that holds the timelines together, and destroys the TVA.",
+    "castStatus": {
+      "loki-variant": "Deceased"
+    },
+    "doomsday": true
+  },
+  {
+    "id": "tva-too-late-to-save-loki",
+    "film": "Avengers: Doomsday",
+    "row": "loki",
+    "title": "Too late to save Loki",
+    "cast": ["thor", "steve", "loki-variant"],
+    "text": "Thor asks Steve to take him to his brother. They find the TVA in ruins and Loki dead in the tree, with the World Heart torn out. The Mobius who meets them is one of Doom’s witches in disguise. They race to the X-Men’s Earth to stop Doom.",
+    "castStatus": {
+      "loki-variant": "Deceased"
+    },
+    "doomsday": true,
+    "date": 2028.56,
+    "tiedTo": ["thor", "steve"]
+  },
+  {
+    "id": "tva-pulled-off-his-earth",
+    "film": "Deadpool & Wolverine",
+    "row": "deadpool",
+    "title": "Pulled off his Earth",
+    "cast": ["wade"],
+    "text": "The TVA takes Wade in 2024 and tells him his universe is dying."
+  },
+  {
+    "id": "tva-the-void",
+    "film": "Deadpool & Wolverine",
+    "row": "deadpool",
+    "title": "The Void",
+    "cast": ["wade", "worst-wolverine", "laura"],
+    "text": "Wade takes a Wolverine from another X-Men universe, one with no official number, where humans killed his whole team. The TVA calls him the worst Wolverine and dumps them both here. They fight their way out, and he stays on Wade’s Earth from 2024.",
+    "status": "Alive"
+  }
+]
