@@ -9,6 +9,7 @@ import {
   CLIMAX,
   drawnUntil,
   dustAmount,
+  returnDarkness,
   returnAt,
   setPieceProgress,
   snapAt,
@@ -81,6 +82,7 @@ export function drawMap() {
   drawSnapCaption();
   drawBlipLabel();
   drawCharacterLabels(alphas);
+  darkenReturn();
   drawSnapFlash();
   ctx.restore();
 
@@ -248,6 +250,20 @@ function shadeBattleworld() {
   if (!options.spoilers || x >= state.width || state.detail >= 0.5) return;
   ctx.fillStyle = '#0004';
   ctx.fillRect(Math.max(0, x), state.railHeight, state.width - x, mapHeight());
+}
+
+// a shadow over everyone who comes back, see returnDarkness
+function darkenReturn() {
+  const darkness = returnDarkness();
+  const x = xAt(returnAt);
+  if (!darkness || x > state.width + 50) return;
+  const shadow = ctx.createLinearGradient(x - 50, 0, x + 10, 0);
+  shadow.addColorStop(0, '#0d060200');
+  shadow.addColorStop(1, '#0d0602');
+  ctx.globalAlpha = darkness * 0.9;
+  ctx.fillStyle = shadow;
+  ctx.fillRect(x - 50, state.railHeight, state.width - x + 50, mapHeight());
+  ctx.globalAlpha = 1;
 }
 
 // a bright bar at the moment of the snap and of the return

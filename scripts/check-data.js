@@ -131,6 +131,8 @@ for (const file of new Set(data.events.map((e) => e.file))) {
 }
 
 // ----- characters
+const dateOf = (id) => data.events.find(({ item }) => item.id === id)?.item.date;
+const blip = { from: dateOf(KEY.snap), to: dateOf(KEY.blipReturn) };
 checkUnique('characters', [...data.characters.map(({ item }) => item.id), ...stoneIds]);
 const appearing = new Set([
   ...data.events.flatMap(({ item }) => [...(item.cast || []), ...(item.erasedCast || [])]),
@@ -150,6 +152,8 @@ for (const { item: character, file } of data.characters) {
       problems.push(`${where}: a gap's kind should be one of ${GAPS.join(', ')}.`);
     if (!isDate(gap.from) || !isDate(gap.to) || gap.from >= gap.to)
       problems.push(`${where}: a gap needs a "from" date that's before its "to" date.`);
+    if (gap.kind === 'blip' && (gap.from !== blip.from || gap.to !== blip.to))
+      problems.push(`${where}: the blip goes from ${blip.from} to ${blip.to}.`);
   }
   const moves = [...(character.moves || []), ...(character.withoutSpoilers?.moves || [])];
   checkIds(

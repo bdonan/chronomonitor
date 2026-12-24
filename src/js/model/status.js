@@ -31,7 +31,7 @@ export function statusOf(someone, event) {
   if (event.tva) return status('Outside time');
   if (event.heistStop) return status('Visiting', `In ${Math.floor(event.date)}, from 2023`);
 
-  const now = unitsAt(event.date + 0.012) + event.hold;
+  const now = unitsAt(event.date + 0.0005) + event.hold;
   if (character.stone) return stoneStatus(character, now);
   return status(
     endingLabel(character, event, now) ||

@@ -560,7 +560,7 @@
     "id": "the-time-heist",
     "film": "Avengers: Endgame",
     "title": "The time heist",
-    "date": 2023.61,
+    "date": 2023.7892,
     "cast": [
       "tony",
       "steve",
@@ -597,9 +597,10 @@
     "id": "the-sacrifice-on-vormir",
     "film": "Avengers: Endgame",
     "title": "The sacrifice on Vormir",
-    "date": 2023.7,
+    "date": 2023.7906,
     "cast": ["natasha", "clint", "red-skull"],
     "text": "Natasha and Clint jump back to 2014 for the Soul Stone, and it takes a life. They fight over who gets to die. She wins, so he can go home to his family.",
+    "major": true,
     "links": [
       {
         "date": 2014.6,
@@ -608,10 +609,27 @@
     ]
   },
   {
+    "id": "bruce-brings-everyone-back",
+    "film": "Avengers: Endgame",
+    "title": "Bruce brings everyone back",
+    "date": 2023.7924,
+    "cast": ["bruce", "tony", "steve", "thor", "clint", "rhodey", "scott", "rocket"],
+    "text": "With all six stones in one glove, Bruce snaps his fingers and it nearly costs him his arm. Everyone who turned to dust is back, five years later. Then Clint’s phone rings, and it’s his wife.",
+    "major": true,
+    "stones": [
+      "space-stone",
+      "mind-stone",
+      "reality-stone",
+      "power-stone",
+      "time-stone",
+      "soul-stone"
+    ]
+  },
+  {
     "id": "battle-of-earth-tonys-sacrifice",
     "film": "Avengers: Endgame",
     "title": "Battle of Earth: Tony’s sacrifice",
-    "date": 2023.79,
+    "date": 2023.7942,
     "cast": [
       "carol",
       "quill",
@@ -641,7 +659,7 @@
       "drax",
       "mantis"
     ],
-    "text": "Everyone comes back for one last stand. Tony takes the stones, snaps Thanos’s army away and dies saving them all. This Gamora is from 2014, so she has her own line.",
+    "text": "Thanos has followed the stones from 2014 with his whole army. Everyone the snap took walks back in to face him. Tony takes the stones, snaps the army away and dies saving them all. This Gamora is from 2014, so she has her own line.",
     "major": true,
     "nexus": {
       "kind": "cross",
@@ -662,7 +680,7 @@
     "id": "tonys-funeral",
     "film": "Avengers: Endgame",
     "title": "Tony’s funeral",
-    "date": 2023.83,
+    "date": 2023.815,
     "cast": [
       "pepper",
       "rhodey",
@@ -695,7 +713,7 @@
     "id": "steve-leaves-with-the-stones",
     "film": "Avengers: Endgame",
     "title": "Steve leaves with the stones",
-    "date": 2023.85,
+    "date": 2023.835,
     "cast": ["steve", "sam", "bucky", "bruce"],
     "text": "Steve takes the stones, and Thor’s hammer, back to where they came from. He’s due back in five seconds. He doesn’t come back.",
     "links": [
@@ -711,7 +729,7 @@
     "id": "steve-passes-on-the-shield",
     "film": "Avengers: Endgame",
     "title": "Steve passes on the shield",
-    "date": 2023.876,
+    "date": 2023.86,
     "cast": ["steve-old", "sam", "bucky"],
     "text": "An old Steve is waiting on a bench by the lake, and he hands Sam the shield. This comes from later in his life. In Doomsday he’s still young and hasn’t done it yet, and the film doesn’t explain how he gets here.",
     "links": [

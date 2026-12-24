@@ -6,7 +6,7 @@ import { mapCharacters } from '../model/timeline.js';
 import { options } from '../options.js';
 import { state } from '../state.js';
 import { smooth } from '../util.js';
-import { CLIMAX, dustAmount, returnAt, snapAt } from './animation.js';
+import { CLIMAX, dustAmount, returnAt, returnDarkness, snapAt } from './animation.js';
 import { mapHeight, unitsAtX, xAt } from './camera.js';
 import { PIXEL, effectsCtx, trailCanvas, trailCtx } from './canvas.js';
 import { isLit, leadEarth, lineAlpha } from './emphasis.js';
@@ -76,12 +76,13 @@ function drawLights(seconds) {
   const zoomedOut = state.detail < 0.5;
   const speed = zoomedOut ? 34 : 62;
   const gap = Math.max(360, state.width * 0.45);
+  const end = returnDarkness() > 0.5 ? Math.min(state.width, xAt(returnAt)) : state.width;
   effectsCtx.lineCap = 'round';
   for (const character of mapCharacters) {
     if (!character.meetings || !carriesLights(character, zoomedOut)) continue;
     effectsCtx.strokeStyle = !zoomedOut && isLit(character) ? '#fff6dc' : '#ffe2ad';
     const start = ((seconds * speed + character.phase * 83) % gap) - 10;
-    for (let x = start; x < state.width; x += gap) drawLight(character, x, zoomedOut);
+    for (let x = start; x < end; x += gap) drawLight(character, x, zoomedOut);
   }
   effectsCtx.globalAlpha = 1;
 }
