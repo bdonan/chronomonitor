@@ -58,7 +58,7 @@ Characters are in `data/characters`, again one file for each Earth:
 - **from** and **to** are when their line starts and stops. It starts at their first event if that's later.
 - **ending** says why it stops: `died`, `erased`, `left`, `over` or `home`. Leave it out if nobody knows.
 - **alsoKnownAs** is extra words that search should find.
-- **gaps** are times they're away, like `{ "from": 2018.39, "to": 2023.79, "kind": "blip" }`. The kinds are `blip`, `frozen`, `quantum`, `captive`, `past` and `unknown`.
+- **gaps** are times they're away, like `{ "from": 2018.39, "to": 2023.7924, "kind": "blip" }`. The kinds are `blip`, `frozen`, `quantum`, `captive`, `past` and `unknown`.
 - **names** are what they're called from each date on.
 - **moves** are changes of home Earth.
 - **lane** is optional. It sets which row their line is in on Earth-616. Without it they get a free one.

@@ -3,7 +3,7 @@
 export const KEY = {
   newYork: 'battle-of-new-york',
   snap: 'the-snap-in-wakanda',
-  blipReturn: 'battle-of-earth-tonys-sacrifice',
+  blipReturn: 'bruce-brings-everyone-back',
   heist: 'the-time-heist',
   stonesDestroyed: 'the-garden',
   daysOfFuturePast: 'days-of-future-past',

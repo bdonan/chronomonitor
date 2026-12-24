@@ -14,6 +14,9 @@ export function buildTimeScale() {
     [2018.2, 15],
     [2018.55, 0.5],
     [2023.5, 5],
+    [2023.7885, 500], // the time heist, the return and Battle of Earth: two days
+    [2023.796, 30],
+    [2023.87, 5],
     [2025.2, 3.6],
     ...(options.spoilers
       ? [

@@ -3,7 +3,7 @@ import { mainEarth } from '../model/layout.js';
 import { earths, eventById, mapCharacters } from '../model/timeline.js';
 import { state } from '../state.js';
 import { clamp, smooth } from '../util.js';
-import { unitsAtX } from './camera.js';
+import { unitsAtX, xAt } from './camera.js';
 
 // The snap and the return: every line that vanished takes part, not only the people in the scene
 export let snapAt;
@@ -31,6 +31,17 @@ export const dustAmount = (character) =>
         1,
       )
     : 1;
+// While the snap is open, everything after the return goes dark, so the five years without
+// half of everyone sink in. From 0 to 1. It lifts when you zoom out or move on.
+export const returnDarkness = () => {
+  if (state.selected.id !== KEY.snap || state.following) return 0;
+  const progress = setPieceProgress();
+  const dusted = progress == null ? 1 : smooth((progress - CLIMAX[KEY.snap]) / 0.5);
+  const zoomedIn = smooth((state.detail - 0.5) / 0.4);
+  const inView = smooth((xAt(snapAt) / state.width - 0.1) / 0.2);
+  return dusted * zoomedIn * inView;
+};
+
 export const drawnUntil = (character) => {
   if (!state.animation) return 1e9;
   const progress = smooth(state.animation.progress);
