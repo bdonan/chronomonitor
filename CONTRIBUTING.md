@@ -2,6 +2,18 @@
 
 Thanks for helping. Most changes are to the story, not the code, and those only need a text editor.
 
+## What you agree to
+
+You keep the copyright to your work. By sending a change, you agree that:
+
+- You made it yourself, or you have the right to share it.
+- It comes out under the same license as the part you changed: [AGPL 3.0 or later](LICENSE) for the code, [CC BY-SA 4.0](data/LICENSE) for anything in `data`.
+- Ben Donan, who runs the project, can also use it outside those licenses. You give him permanent, worldwide permission, free of charge, to use, change, publish and relicense your change, and to pass that permission on. That includes videos and paid versions of the project.
+
+The last point is there because the project may earn money one day, through videos for example. The open version of your change stays open either way.
+
+If you can't agree to this, please [open an issue](../../issues/new/choose) that describes the change instead.
+
 ## Fix or add an event
 
 Events are in `data/events`, one file for each Earth. You can edit them right on GitHub: open a file, press the pencil, and GitHub offers to send your change as a pull request.

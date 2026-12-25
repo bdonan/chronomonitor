@@ -2,7 +2,7 @@
   "name": "chronomonitor",
   "version": "1.0.0",
   "description": "Interactive map of Marvel film and show timelines, styled after the TVA screens in Loki",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "private": true,
   "type": "module",
   "engines": {
