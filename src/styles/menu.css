@@ -65,6 +65,10 @@
   font: 13px/1.4 var(--paper-font);
 }
 
+.menu__link {
+  color: var(--amber);
+}
+
 /* "Are you sure?" before showing Doomsday */
 .question {
   display: grid;
