@@ -1,6 +1,8 @@
+// When things happen: the snap, the return, and the hit where someone's line ends
 import { KEY } from '../model/key-events.js';
 import { mainEarth } from '../model/layout.js';
 import { earths, eventById, mapCharacters } from '../model/timeline.js';
+import { options } from '../options.js';
 import { state } from '../state.js';
 import { clamp, smooth } from '../util.js';
 import { unitsAtX, xAt } from './camera.js';
@@ -18,18 +20,62 @@ export const DURATION = {
   [KEY.blipReturn]: 3400,
 };
 
+const VIDEO_FRAME = 1000 / 30; // the hits are timed in frames, like in the videos
+
+// ----- the hit where a line ends: the X slams shut once the map has arrived
+export const FLARE_DELAY = 600; // from opening an event until its flash, in milliseconds
+export const END_DELAY = 300; // from that flash until the X
+const LAST_HIT_FRAME = 20;
+
+export const endsAt = (character, event) =>
+  character.ending === 'died' && character.mapEvents.at(-1) === event;
+
+// frames since the X hit, negative before it. Infinity when there is nothing to play
+export function framesSinceEnd(character) {
+  const { flare, selected } = state;
+  if (options.calm || flare?.event !== selected || CLIMAX[selected.id]) return Infinity;
+  if (!endsAt(character, selected)) return Infinity;
+  return (performance.now() - flare.start - END_DELAY) / VIDEO_FRAME;
+}
+
+export const isEndPlaying = () =>
+  mapCharacters.some((character) => framesSinceEnd(character) < LAST_HIT_FRAME);
+
+// ----- the snap: the map dims before it, and shakes after it
+const framesSinceSnap = () =>
+  state.animation?.id === KEY.snap
+    ? ((state.animation.progress - CLIMAX[KEY.snap]) * DURATION[KEY.snap]) / VIDEO_FRAME
+    : null;
+
+export const dimBeforeSnap = () => {
+  const frames = framesSinceSnap();
+  return frames == null || frames >= 0
+    ? 0
+    : smooth(state.animation.progress / CLIMAX[KEY.snap]);
+};
+
+// how far the map is knocked down, in pixels. Text stays where it is
+export const snapShake = () => {
+  const frames = framesSinceSnap();
+  return frames > 0 ? 7 * Math.exp(-0.3 * frames) * Math.sin(1.3 * frames) : 0;
+};
+
+// seconds since this character's line started to break up
+export const dustSeconds = (character) =>
+  state.animation?.id === KEY.snap
+    ? ((state.animation.progress - CLIMAX[KEY.snap] - dustDelay(character)) *
+        DURATION[KEY.snap]) /
+      1000
+    : -1;
+
 export let dustCount;
 export let presentCount;
 export const setPieceProgress = () =>
   state.animation && CLIMAX[state.animation.id] ? state.animation.progress : null;
+const dustDelay = (character) => ((character.phase * 1.7) % 1) * 0.34;
 export const dustAmount = (character) =>
   state.animation && state.animation.id === KEY.snap
-    ? clamp(
-        (state.animation.progress - CLIMAX[KEY.snap] - ((character.phase * 1.7) % 1) * 0.34) /
-          0.32,
-        0,
-        1,
-      )
+    ? clamp((state.animation.progress - CLIMAX[KEY.snap] - dustDelay(character)) / 0.32, 0, 1)
     : 1;
 // While the snap is open, everything after the return goes dark, so the five years without
 // half of everyone sink in. From 0 to 1. It lifts when you zoom out or move on.

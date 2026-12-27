@@ -102,9 +102,7 @@ function drawGraph(ctx, event, seconds) {
     earth: earths[event.earthIndex].subtitle,
   };
   pen.clear();
-  const title = nexus.title || TITLES[nexus.kind];
-  const typed = options.calm ? title : title.slice(0, Math.ceil(seconds * 34));
-  pen.text(typed, WIDTH / 2, 13, {
+  pen.text(nexus.title || TITLES[nexus.kind], WIDTH / 2, 13, {
     color: nexus.kind === 'one' ? '#ff8a5a' : '#ff6a48',
     align: 'center',
   });

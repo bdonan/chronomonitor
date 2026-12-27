@@ -1,30 +1,24 @@
 // Draws one frame of the map. Each step has its own file or function, and the order
 // matters: later steps are drawn on top.
 import { KEY } from '../model/key-events.js';
-import { bandHeight, bandTop, mainEarth } from '../model/layout.js';
+import { mainEarth } from '../model/layout.js';
 import { options } from '../options.js';
 import { state } from '../state.js';
 import { clamp, mix, smooth } from '../util.js';
 import {
   CLIMAX,
+  dimBeforeSnap,
   drawnUntil,
   dustAmount,
+  isEndPlaying,
   returnDarkness,
   returnAt,
   setPieceProgress,
   snapAt,
+  snapShake,
 } from './animation.js';
 import { mapCharacters } from '../model/timeline.js';
-import {
-  blendY,
-  clampView,
-  mapBottom,
-  mapHeight,
-  mergeEnd,
-  overviewY,
-  unitsAtX,
-  xAt,
-} from './camera.js';
+import { clampView, earthEdges, mapHeight, mergeEnd, unitsAtX, xAt } from './camera.js';
 import { PIXEL, ctx, trailCtx } from './canvas.js';
 import { drawDateGrid, drawDateRuler, visibleDates } from './date-ruler.js';
 import { drawEarthLines } from './earth-lines.js';
@@ -38,7 +32,6 @@ import {
   drawEventLabels,
   drawHoverLabel,
   drawRedlineLabel,
-  drawSnapCaption,
 } from './labels.js';
 import { drawLineEndLabels, drawLineEnds } from './line-ends.js';
 import { findDetours, placeMeetings } from './lines.js';
@@ -70,16 +63,20 @@ export function drawMap() {
   drawEarthLines();
   shadeBattleworld();
   drawLinks();
+  // a hit moves the map, never the words
+  const shake = snapShake();
+  ctx.translate(0, shake);
   stampLines(true);
 
   const visible = eventsOnScreen();
   drawEvents(visible);
+  drawLineEnds();
+  ctx.translate(0, -shake);
+  dimMap();
   drawRedlineLabel();
   drawEarthNames();
-  drawLineEnds();
   drawEventLabels(visible);
   drawLineEndLabels();
-  drawSnapCaption();
   drawBlipLabel();
   drawCharacterLabels(alphas);
   darkenReturn();
@@ -98,6 +95,7 @@ function advanceAnimation(now) {
   clearTimeout(state.settleTimer);
   if (state.isMoving) state.settleTimer = setTimeout(requestDraw, 130);
   const { animation } = state;
+  if (isEndPlaying()) setTimeout(requestDraw, clamp(state.drawCost * 1.5, 16, 90));
   if (!animation) return;
   animation.progress = (now - animation.start) / animation.duration;
   if (animation.progress >= 1) {
@@ -129,12 +127,7 @@ function clearFrame() {
 function drawBlipYears() {
   const left = Math.max(-5, xAt(snapAt));
   const right = Math.min(state.width + 5, xAt(returnAt));
-  const bandStart = bandTop(mainEarth, snapAt);
-  const top = Math.max(state.railHeight, blendY(overviewY(mainEarth - 0.5, snapAt), bandStart));
-  const bottom = Math.min(
-    mapBottom(),
-    blendY(overviewY(mainEarth + 0.5, snapAt), bandStart + bandHeight(mainEarth, snapAt)),
-  );
+  const { top, bottom } = earthEdges(mainEarth, snapAt);
   if (right <= left || bottom <= top) return;
   const snapping = setPieceProgress() != null && state.animation.id !== KEY.blipReturn;
   ctx.globalAlpha = snapping ? smooth((state.animation.progress - CLIMAX[KEY.snap]) / 0.5) : 1;
@@ -266,6 +259,16 @@ function darkenReturn() {
   ctx.globalAlpha = 1;
 }
 
+// everything gets quieter just before the snap
+function dimMap() {
+  const amount = dimBeforeSnap();
+  if (!amount) return;
+  ctx.globalAlpha = amount * 0.55;
+  ctx.fillStyle = '#0d0602';
+  ctx.fillRect(0, state.railHeight, state.width, mapHeight());
+  ctx.globalAlpha = 1;
+}
+
 // a bright bar at the moment of the snap and of the return
 function drawSnapFlash() {
   if (setPieceProgress() == null) return;
@@ -275,6 +278,7 @@ function drawSnapFlash() {
   const width = 2 + Math.round(progress * 5) * 2;
   ctx.globalAlpha = (1 - progress) * 0.7;
   ctx.fillStyle = WHITE_HOT;
-  ctx.fillRect(xAt(animation.at) - width / 2, state.railHeight, width, mapHeight());
+  const { top, bottom } = earthEdges(mainEarth, animation.at);
+  ctx.fillRect(xAt(animation.at) - width / 2, top, width, bottom - top);
   ctx.globalAlpha = 1;
 }
