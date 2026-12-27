@@ -26,7 +26,7 @@ This is a complete event:
   "film": "The Avengers",
   "title": "Battle of New York",
   "date": 2012.34,
-  "cast": ["tony", "steve", "thor", "bruce", "nat", "clint", "loki"],
+  "cast": ["tony", "steve", "thor", "bruce", "natasha", "clint", "loki"],
   "text": "What happens, in a sentence or two."
 }
 ```
