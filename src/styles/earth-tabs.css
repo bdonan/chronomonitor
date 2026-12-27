@@ -59,7 +59,8 @@
     left: 7px;
     width: 5px;
     height: 16px;
-    background: var(--frame);
+    background: var(--tab-led, var(--frame));
+    opacity: 0.72;
   }
 
   &:hover {
@@ -104,6 +105,16 @@
 
   &::before {
     background: var(--red);
+    opacity: 1;
+  }
+}
+
+.earth-tab--battleworld {
+  border-color: #2f8a58;
+
+  &::before {
+    background: #3dff95;
+    opacity: 1;
   }
 }
 
@@ -114,6 +125,7 @@
 
   &::before {
     background: var(--on-orange);
+    opacity: 1;
   }
 
   .earth-tab__subtitle {

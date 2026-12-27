@@ -49,6 +49,25 @@
   }
 }
 
+/* the event itself: "The snap in Wakanda" */
+.event-bar__title {
+  margin: 3px 0 0;
+  overflow: hidden;
+  color: var(--glow);
+  font-size: 20px;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  @media (width <= 900px) {
+    font-size: 18px;
+  }
+  @media (height <= 520px) and (width >= 600px) {
+    margin-top: 0;
+    font-size: 16px;
+  }
+}
+
 .event-bar__details {
   display: flex;
   flex-wrap: wrap;

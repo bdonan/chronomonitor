@@ -8,19 +8,19 @@ import { byId } from './dom.js';
 import { setFollowed } from './following.js';
 import { showEvent } from './show-event.js';
 
-// Links point at whichever copy of the page you're using. The one on claude.ai runs inside
-// a frame with an address of its own, so it needs the address people know it by.
-const CLAUDE_COPY = 'https://claude.ai/artifact/WqoRjzb6rhWeTYicYCzX2V';
+// Links point at whichever copy of the page you're using, falling back to the live site
+// when opened from a local file or an embedded frame.
+const LIVE_SITE = 'https://chronomonitor.live/';
 const pageAddress = () =>
   window.top === window.self && location.protocol.startsWith('http')
     ? location.href.split('#')[0]
-    : CLAUDE_COPY;
+    : LIVE_SITE;
 
 const slugOf = (event) => plainText(event.title).replace(/ /g, '-');
 let ownHash = '';
 
 export function setLink(event) {
-  const hash = `#${slugOf(event)}`;
+  const hash = `#${event.id}`;
   if (location.hash === hash) return;
   ownHash = hash;
   try {
@@ -30,9 +30,13 @@ export function setLink(event) {
   }
 }
 
-export const eventInLink = () =>
-  location.hash.length > 1 &&
-  [...events, ...tvaStops, ...heistStops].find((e) => `#${slugOf(e)}` === location.hash);
+export const eventInLink = () => {
+  if (location.hash.length <= 1) return null;
+  const target = location.hash.slice(1);
+  return [...events, ...tvaStops, ...heistStops].find(
+    (event) => event.id === target || slugOf(event) === target,
+  );
+};
 
 export function initLinks() {
   addEventListener(
@@ -48,15 +52,17 @@ export function initLinks() {
   );
 
   const copy = byId('copy-link');
+  let copyTimer = 0;
   const say = (text) => {
+    clearTimeout(copyTimer);
     copy.textContent = text;
-    setTimeout(() => {
+    copyTimer = setTimeout(() => {
       copy.textContent = 'Copy link to this event';
     }, 1800);
   };
   copy.onclick = async () => {
     try {
-      await navigator.clipboard.writeText(`${pageAddress()}#${slugOf(state.selected)}`);
+      await navigator.clipboard.writeText(`${pageAddress()}#${state.selected.id}`);
       say('Link copied');
     } catch {
       say('Couldn’t copy here');

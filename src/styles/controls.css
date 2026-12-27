@@ -51,6 +51,15 @@
   color: var(--on-orange);
   font-size: 20px;
   line-height: 1.3;
+
+  /* on a phone a full orange block would drown out the map */
+  @media (width <= 900px) {
+    padding-block: 0;
+    border: 2px solid var(--alert);
+    background: var(--screen);
+    color: var(--glow);
+    line-height: 1.15;
+  }
 }
 
 .hint__title {

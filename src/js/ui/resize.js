@@ -30,6 +30,7 @@ import { showEvent } from './show-event.js';
 
 let isFirstSize = true;
 let observer = null;
+let openTimer = 0;
 
 const isEventInView = () => {
   if (isFirstSize || !state.width || state.selected.tva) return false;
@@ -87,8 +88,8 @@ function openMap() {
   state.liveFrame = requestAnimationFrame(runEffects);
   Object.assign(state, homeView());
   const linked = !restored && eventInLink();
-  if (linked) setTimeout(() => showEvent(linked, true), 30);
-  if (restored?.go) setTimeout(() => reopen(restored));
+  if (linked) openTimer = setTimeout(() => showEvent(linked, true), 30);
+  if (restored?.go) openTimer = setTimeout(() => reopen(restored));
 }
 
 // after a rebuild, go back to the event or character that was open
@@ -114,4 +115,7 @@ export function initResize() {
   observer.observe(canvas);
 }
 
-export const stopResize = () => observer.disconnect();
+export const stopResize = () => {
+  clearTimeout(openTimer);
+  observer.disconnect();
+};

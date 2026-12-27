@@ -23,9 +23,14 @@ function openFinder(tab, keepQuery) {
     byId(tab === 'events' ? 'event-search' : 'cast-search').focus();
 }
 
+const syncExpanded = () => {
+  const open = !byId('event-panel').hidden || !byId('cast-panel').hidden;
+  byId('find-button').setAttribute('aria-expanded', open);
+};
+
 export function openEventList(open) {
   byId('event-panel').hidden = !open;
-  byId('find-button').setAttribute('aria-expanded', open);
+  syncExpanded();
   if (!open) return;
   makeRoom();
   renderEventList();
@@ -33,9 +38,9 @@ export function openEventList(open) {
 
 export function openCastList(open, query = '') {
   byId('cast-panel').hidden = !open;
-  byId('find-button').setAttribute('aria-expanded', open);
+  if (open) byId('event-panel').hidden = true;
+  syncExpanded();
   if (!open) return;
-  byId('event-panel').hidden = true;
   makeRoom();
   byId('cast-search').value = query;
   renderCastList();

@@ -18,6 +18,7 @@ import { requestDraw } from './effects.js';
 
 const landscapeQuery = matchMedia('(max-height:520px) and (min-width:600px)');
 const narrowQuery = matchMedia('(max-width:900px)');
+const DESKTOP_CONTROLS = 104; // the room the event bar takes
 let landscapePhone = false;
 let narrow = false;
 let reservedBelow = 0; // room the controls take from the zoomed-out map
@@ -37,12 +38,17 @@ export function measureView() {
       ? 0
       : dock.offsetHeight - hint + 10;
     reservedBelow = Math.max(128, controls) + hint;
-  } else reservedBelow = 84 + hint;
+  } else {
+    const controls = dock.classList.contains('controls--card-open')
+      ? DESKTOP_CONTROLS
+      : Math.max(DESKTOP_CONTROLS, dock.offsetHeight - hint + 14);
+    reservedBelow = controls + hint;
+  }
 }
 
 export function coveredBelow() {
   if (landscapePhone) return 66;
-  return narrow ? byId('controls').offsetHeight + 16 : 84;
+  return narrow ? byId('controls').offsetHeight + 16 : DESKTOP_CONTROLS;
 }
 
 // on a phone held sideways, an open card covers the right side
@@ -104,8 +110,16 @@ export const bandY = (index, at) => {
 
 export const blendY = (overview, lanes) =>
   mix(overview, lanes * state.laneScale - state.panY, state.detail);
+
+// the top and bottom of one Earth's part of the map, as far as it's on screen
+export const earthEdges = (index, at) => {
+  const start = bandTop(index, at);
+  const top = blendY(overviewY(index - 0.5, at), start);
+  const bottom = blendY(overviewY(index + 0.5, at), start + bandHeight(index, at));
+  return { top: Math.max(state.railHeight, top), bottom: Math.min(mapBottom(), bottom) };
+};
+
 export const clampView = () => {
-  measureView();
   state.scale = clamp(state.scale, minScale(), 1100);
   state.detail = detailFor(state.scale);
   const half = state.width / 2 / state.scale;

@@ -46,9 +46,12 @@
     "film": "The Fantastic Four: First Steps",
     "title": "A visitor for Franklin",
     "date": 1970,
-    "cast": ["sue"],
+    "cast": ["sue", "doom"],
     "text": "Sue finds a cloaked stranger, metal mask in hand, kneeling beside her son.",
-    "creditsScene": true
+    "creditsScene": true,
+    "withoutSpoilers": {
+      "cast": ["sue"]
+    }
   },
   {
     "id": "the-fantastic-four-find-steve",

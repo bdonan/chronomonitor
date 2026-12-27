@@ -4,7 +4,7 @@ import { ENDING_LABELS, nameAt } from '../model/status.js';
 import { unitsAt } from '../model/time-scale.js';
 import { eventById, mapCharacters } from '../model/timeline.js';
 import { state } from '../state.js';
-import { drawnUntil } from './animation.js';
+import { drawnUntil, framesSinceEnd } from './animation.js';
 import { lastUnit, xAt } from './camera.js';
 import { ctx } from './canvas.js';
 import { isLit, lineAlpha, lineColor } from './emphasis.js';
@@ -25,7 +25,7 @@ const SYMBOLS = {
   unknown: ['.###.', '...#.', '..#..', '.....', '..#..'],
 };
 
-function visibleEnds() {
+export function visibleEnds() {
   if (state.detail <= 0.4) return [];
   const ends = [];
   for (const character of mapCharacters) {
@@ -52,29 +52,49 @@ function placeEnd({ character, at }) {
   return { x, y: lineY(character, at) };
 }
 
-export function drawLineEnds() {
-  for (const { character, at, kind, x, y } of visibleEnds()) {
+// The X comes in large, is shut in two frames, goes a little too far and settles
+const symbolScale = (frames) => {
+  if (frames === Infinity) return 1;
+  if (frames < 0) return 1 - frames * 0.7;
+  return 1 - 0.35 * Math.exp(-0.32 * frames) * Math.sin(0.9 * frames);
+};
+
+export function drawLineEnds(ends = visibleEnds()) {
+  for (const { character, at, kind, x, y } of ends) {
+    const frames = framesSinceEnd(character);
+    if (frames < -2) continue;
+    const dotSize = 3 * symbolScale(frames);
     ctx.globalAlpha = lineAlpha(character);
     ctx.fillStyle = lineColor(character);
     ctx.fillRect(xAt(at), y - 1, x - xAt(at), 3);
     ctx.fillStyle = '#160a03';
-    ctx.fillRect(x - 8, y - 8, 17, 17);
+    if (frames >= 0) ctx.fillRect(x - 8, y - 8, 17, 17);
     ctx.fillStyle = isLit(character) ? WHITE_HOT : lineColor(character);
     if (kind === 'erased') ctx.fillStyle = NEXUS_RED;
     SYMBOLS[kind].forEach((row, rowIndex) =>
       [...row].forEach((dot, i) => {
         if (dot === '#')
-          ctx.fillRect(Math.round(x - 7 + i * 3), Math.round(y - 7 + rowIndex * 3), 3, 3);
+          ctx.fillRect(
+            Math.round(x + 0.5 + (i - 2.5) * dotSize),
+            Math.round(y + 0.5 + (rowIndex - 2.5) * dotSize),
+            Math.ceil(dotSize),
+            Math.ceil(dotSize),
+          );
       }),
     );
     ctx.globalAlpha = 1;
   }
 }
 
-export function drawLineEndLabels() {
-  for (const { character, at, kind, x, y } of visibleEnds()) {
-    if (!isLit(character)) continue;
-    const text = kind === 'died' ? `${nameAt(character, at)} dies` : ENDING_LABELS[kind];
+export const endLabel = ({ character, at, kind }) =>
+  kind === 'died' ? `${nameAt(character, at)} dies` : ENDING_LABELS[kind];
+
+// the words follow three frames after the X
+export function drawLineEndLabels(ends = visibleEnds()) {
+  for (const end of ends) {
+    const { character, x, y } = end;
+    if (!isLit(character) || framesSinceEnd(character) < 3) continue;
+    const text = endLabel(end);
     drawLabel(text, x + 13, y + 5, { color: WHITE_HOT, size: 17 });
   }
 }

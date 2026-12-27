@@ -1,19 +1,11 @@
 // Text on the map
-import { KEY } from '../model/key-events.js';
 import { bandHeight, bandTop, battleworld, mainEarth, mergeTo } from '../model/layout.js';
 import { nameAt } from '../model/status.js';
 import { characterById, earths, mapCharacters } from '../model/timeline.js';
 import { options } from '../options.js';
 import { state } from '../state.js';
 import { mix } from '../util.js';
-import {
-  CLIMAX,
-  dustCount,
-  presentCount,
-  returnAt,
-  setPieceProgress,
-  snapAt,
-} from './animation.js';
+import { returnAt, snapAt } from './animation.js';
 import {
   blendY,
   isLandscapePhone,
@@ -28,6 +20,7 @@ import {
 import { ctx } from './canvas.js';
 import { redlineGap } from './earth-lines.js';
 import { crowdFade, hasFollowed, isFollowed, isLit, leadEarth, lineAlpha } from './emphasis.js';
+import { drawSelectedLabel } from './event-label.js';
 import { halfHeight } from './events.js';
 import { eventY, lineY, restingY } from './lines.js';
 import { drawLabel } from './paint.js';
@@ -100,9 +93,7 @@ export function drawEventLabels(visible) {
     const y = eventY(event);
     const half = halfHeight(event);
     if (event === state.selected) {
-      const left = keepIn(x + 22, measure(event.film, 21));
-      drawLabel(event.film, left, y + half + 24, { color: WHITE_HOT, size: 21, force: true });
-      drawLabel(event.title, left, y + half + 43, { color: '#ffc27a', size: 18, force: true });
+      drawSelectedLabel(event, half);
       continue;
     }
     if (state.detail < 0.5) continue;
@@ -113,29 +104,26 @@ export function drawEventLabels(visible) {
   }
 }
 
-// "46 of 60 lines turn to dust"
-export function drawSnapCaption() {
-  const { selected } = state;
-  if (!CLIMAX[selected.id] || state.detail <= 0.5 || state.following) return;
-  if (setPieceProgress() != null && state.animation.progress <= CLIMAX[selected.id]) return;
-  const text =
-    selected.id === KEY.snap
-      ? `${dustCount} of ${presentCount} lines turn to dust`
-      : `${dustCount} lines come back`;
-  const width = measure(text, 21);
-  const y = eventY(selected) - selected.spread * 4.5 * state.detail * state.laneScale - 20;
-  drawLabel(
-    text,
-    keepIn(xAt(selected.at) - width / 2, width),
-    Math.max(state.railHeight + 44, y),
-    { color: WHITE_HOT, size: 21, force: true },
-  );
-}
-
 export function drawBlipLabel() {
   const left = Math.max(0, xAt(snapAt));
   const right = Math.min(state.width, xAt(returnAt));
-  if (state.detail <= 0.5 || right - left <= 190) return;
+  const width = right - left;
+  if (state.detail <= 0.5) {
+    if (width <= 55 || isLandscapePhone()) return;
+    const label = 'THE BLIP';
+    const top = overviewY(mainEarth - 0.5, snapAt) + 18;
+    drawLabel(
+      label,
+      (left + right - measure(label, 16)) / 2,
+      Math.max(state.railHeight + 20, top),
+      {
+        color: QUIET_TEXT,
+        size: 16,
+      },
+    );
+    return;
+  }
+  if (width <= 190) return;
   const top = blendY(overviewY(mainEarth - 0.5, snapAt), bandTop(mainEarth, snapAt)) + 44;
   drawLabel(
     'The Blip: five years',
@@ -225,8 +213,9 @@ function drawStoneHolders(stone) {
 
 function drawQuantumLabel() {
   const { scott } = characterById;
-  if (state.following && !state.followed.has('scott')) return;
+  if (!scott || (state.following && !state.followed.has('scott'))) return;
   const gap = scott.gaps.find(({ kind }) => kind === 'quantum');
+  if (!gap) return;
   const left = Math.max(xAt(gap.from), 0);
   const right = Math.min(xAt(gap.to), state.width);
   if (right - left <= 150) return;
@@ -239,10 +228,31 @@ function drawQuantumLabel() {
 }
 
 export function drawHoverLabel() {
-  const { hovered } = state;
-  if (!hovered || hovered === state.selected) return;
+  const { hovered, hoveredCharacter } = state;
+  if (hovered && hovered !== state.selected) {
+    drawHoveredEvent(hovered);
+    return;
+  }
+  if (!hovered && hoveredCharacter && state.detail >= 0.5) {
+    const { character, x, y } = hoveredCharacter;
+    const text = nameAt(character, unitsAtX(x));
+    drawLabel(text, x + 12, Math.max(state.railHeight + 22, y - 10), {
+      color: character.color,
+      size: 18,
+      force: true,
+    });
+  }
+}
+
+function drawHoveredEvent(hovered) {
   const node = state.hitNodes.find((candidate) => candidate.event === hovered);
   if (!node) return;
-  const y = node.y < state.railHeight ? node.y + 34 : node.y - node.halfHeight - 14;
-  drawLabel(hovered.film, node.x + 14, y, { color: WHITE_HOT, size: 20, force: true });
+  const widest = Math.max(measure(hovered.film, 20), measure(hovered.title, 17));
+  const left = keepIn(node.x + 14, widest);
+  const belowRail = node.y < state.railHeight;
+  const y = belowRail
+    ? node.y + 34
+    : Math.max(state.railHeight + 24, node.y - node.halfHeight - 30);
+  drawLabel(hovered.film, left, y, { color: WHITE_HOT, size: 20, force: true });
+  drawLabel(hovered.title, left, y + 18, { color: '#ffc27a', size: 17, force: true });
 }

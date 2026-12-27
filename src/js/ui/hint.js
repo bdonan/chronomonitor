@@ -1,5 +1,6 @@
 import { options } from '../options.js';
 import { load, save } from '../util.js';
+import { measureView } from '../view/camera.js';
 import { requestDraw } from '../view/effects.js';
 import { byId } from './dom.js';
 
@@ -8,6 +9,7 @@ export const showHint = (open) => {
   if (byId('hint').hidden === !open) return;
   byId('hint').hidden = !open;
   if (!open) save('tl-tip', '1');
+  measureView();
   requestDraw();
 };
 

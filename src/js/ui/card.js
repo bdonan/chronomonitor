@@ -1,6 +1,14 @@
 // Opening and closing the Info card
 import { state } from '../state.js';
-import { detailFor, flyTo, isLandscapePhone, isNarrow, panTo, xAt } from '../view/camera.js';
+import {
+  detailFor,
+  flyTo,
+  isLandscapePhone,
+  isNarrow,
+  measureView,
+  panTo,
+  xAt,
+} from '../view/camera.js';
 import { requestDraw } from '../view/effects.js';
 import { byId } from './dom.js';
 import { openCastList, openEventList } from './finder.js';
@@ -12,6 +20,7 @@ export function openCard(open) {
   byId('event-card').hidden = !open;
   byId('card-button').setAttribute('aria-pressed', open);
   byId('card-button').setAttribute('aria-expanded', open);
+  measureView();
 }
 
 export function initCard() {

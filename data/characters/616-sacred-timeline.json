@@ -2,7 +2,7 @@
   {
     "id": "steve-past",
     "name": "Steve Rogers",
-    "color": "#5b9bff",
+    "color": "#5b9dff",
     "from": 1949,
     "to": 1970.9,
     "lane": 25,
@@ -31,7 +31,7 @@
     "id": "steve-old",
     "name": "Steve Rogers (old)",
     "heroName": "Captain America (old)",
-    "color": "#5b9bff",
+    "color": "#5b9dff",
     "from": 2023.855,
     "to": 2023.95,
     "lane": 26,
@@ -57,7 +57,7 @@
   {
     "id": "peggy",
     "name": "Peggy Carter",
-    "color": "#e8504f",
+    "color": "#ff8fb0",
     "from": 1943,
     "to": 2016.35,
     "lane": 16,
@@ -525,7 +525,7 @@
     "id": "steve",
     "name": "Steve Rogers",
     "heroName": "Captain America",
-    "color": "#5b9bff",
+    "color": "#5b9dff",
     "from": 1930,
     "to": 2031,
     "lane": 26,
@@ -713,7 +713,7 @@
       {
         "from": 1945,
         "to": 2014.2,
-        "kind": "unknown"
+        "kind": "captive"
       },
       {
         "from": 2018.39,

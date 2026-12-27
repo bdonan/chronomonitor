@@ -1,6 +1,6 @@
 // Puts everything into one file, dist/index.html, that works anywhere: styles, script,
-// data and the pixel font are all inside it.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+// data and the pixel font are all inside it. dist/share.png is only the preview for links.
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 
@@ -34,6 +34,7 @@ export async function buildPage({ minify = true, extra = '' } = {}) {
     );
   await mkdir(path('dist'), { recursive: true });
   await writeFile(path('dist/index.html'), page);
+  await copyFile(path('src/share.png'), path('dist/share.png'));
   return page.length;
 }
 

@@ -2,7 +2,7 @@
 
 An interactive map of Marvel film and show timelines, styled after the TVA screens in _Loki_. Each line is a character. Lines meet where characters share an event, across several Earths.
 
-**[Open the map at chronomonitor.live](http://chronomonitor.live)**
+**[Open the map at chronomonitor.live](https://chronomonitor.live)**
 
 ![The map in its opening view](screenshot.png)
 
