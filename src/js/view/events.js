@@ -36,7 +36,7 @@ export function drawEvents(visible) {
   for (const event of [...visible].reverse()) {
     const open = event === state.selected;
     if (state.detail < 0.25 && !event.major && !open) continue;
-    if (event.at > drawnUntil(characterById[event.cast[0]])) continue;
+    if (event.cast.every((id) => event.at > drawnUntil(characterById[id]))) continue;
     const x = xAt(event.at);
     const y = eventY(event);
     ctx.globalAlpha = isDim(event) ? 0.4 : 1;

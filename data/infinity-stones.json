@@ -13,7 +13,7 @@
       },
       {
         "event": "into-the-ice",
-        "holder": "tony",
+        "holder": "peggy",
         "held": false,
         "where": "Found by Howard Stark"
       },
@@ -36,10 +36,10 @@
         "where": "Taken by Loki"
       },
       {
-        "event": "lokis-last-trick",
+        "date": 2018.21,
         "holder": "thanos",
         "held": true,
-        "where": "Thanos"
+        "where": "Taken from Xandar by Thanos"
       },
       {
         "event": "the-garden",
@@ -55,11 +55,11 @@
         "event": "battle-of-earth-tonys-sacrifice",
         "holder": "steve",
         "held": true,
-        "where": "Steve takes them back"
+        "where": "Tony’s snap, then Steve returns them"
       },
       {
         "event": "steve-leaves-with-the-stones",
-        "destroyed": true
+        "returned": true
       }
     ]
   },
@@ -77,9 +77,15 @@
       },
       {
         "event": "battle-of-new-york",
+        "holder": "fury",
+        "held": false,
+        "where": "S.H.I.E.L.D. / Hydra"
+      },
+      {
+        "event": "the-twins",
         "holder": "wanda",
         "held": false,
-        "where": "Hydra"
+        "where": "Hydra’s lab"
       },
       {
         "event": "battle-of-sokovia",
@@ -107,11 +113,11 @@
         "event": "battle-of-earth-tonys-sacrifice",
         "holder": "steve",
         "held": true,
-        "where": "Steve takes them back"
+        "where": "Tony’s snap, then Steve returns them"
       },
       {
         "event": "steve-leaves-with-the-stones",
-        "destroyed": true
+        "returned": true
       }
     ]
   },
@@ -123,9 +129,9 @@
     "path": [
       {
         "date": 2013.6,
-        "holder": "thor",
-        "held": false,
-        "where": "The Aether"
+        "holder": "jane",
+        "held": true,
+        "where": "Inside Jane Foster"
       },
       {
         "event": "the-convergence",
@@ -153,11 +159,11 @@
         "event": "battle-of-earth-tonys-sacrifice",
         "holder": "steve",
         "held": true,
-        "where": "Steve takes them back"
+        "where": "Tony’s snap, then Steve returns them"
       },
       {
         "event": "steve-leaves-with-the-stones",
-        "destroyed": true
+        "returned": true
       }
     ]
   },
@@ -180,10 +186,10 @@
         "where": "Xandar"
       },
       {
-        "event": "lokis-last-trick",
+        "date": 2018.21,
         "holder": "thanos",
         "held": true,
-        "where": "Thanos"
+        "where": "Taken from Xandar by Thanos"
       },
       {
         "event": "the-garden",
@@ -199,11 +205,11 @@
         "event": "battle-of-earth-tonys-sacrifice",
         "holder": "steve",
         "held": true,
-        "where": "Steve takes them back"
+        "where": "Tony’s snap, then Steve returns them"
       },
       {
         "event": "steve-leaves-with-the-stones",
-        "destroyed": true
+        "returned": true
       }
     ]
   },
@@ -245,11 +251,11 @@
         "event": "battle-of-earth-tonys-sacrifice",
         "holder": "steve",
         "held": true,
-        "where": "Steve takes them back"
+        "where": "Tony’s snap, then Steve returns them"
       },
       {
         "event": "steve-leaves-with-the-stones",
-        "destroyed": true
+        "returned": true
       }
     ]
   },
@@ -260,10 +266,10 @@
     "alsoKnownAs": "infinity vormir",
     "path": [
       {
-        "date": 2012.5,
-        "holder": "gamora",
+        "date": 1945.25,
+        "holder": "red-skull",
         "held": false,
-        "where": "Hidden on Vormir"
+        "where": "Guarded by Red Skull on Vormir"
       },
       {
         "event": "thanos-gives-up-gamora",
@@ -285,11 +291,11 @@
         "event": "battle-of-earth-tonys-sacrifice",
         "holder": "steve",
         "held": true,
-        "where": "Steve takes them back"
+        "where": "Tony’s snap, then Steve returns them"
       },
       {
         "event": "steve-leaves-with-the-stones",
-        "destroyed": true
+        "returned": true
       }
     ]
   }

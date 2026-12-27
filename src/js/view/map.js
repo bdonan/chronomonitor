@@ -33,7 +33,7 @@ import {
   drawHoverLabel,
   drawRedlineLabel,
 } from './labels.js';
-import { drawLineEndLabels, drawLineEnds } from './line-ends.js';
+import { drawLineEndLabels, drawLineEnds, visibleEnds } from './line-ends.js';
 import { findDetours, placeMeetings } from './lines.js';
 import { drawLinks } from './links.js';
 import { meetingGradient, stampLines, strokeStretch } from './paint.js';
@@ -69,14 +69,15 @@ export function drawMap() {
   stampLines(true);
 
   const visible = eventsOnScreen();
+  const ends = visibleEnds();
   drawEvents(visible);
-  drawLineEnds();
+  drawLineEnds(ends);
   ctx.translate(0, -shake);
   dimMap();
   drawRedlineLabel();
   drawEarthNames();
   drawEventLabels(visible);
-  drawLineEndLabels();
+  drawLineEndLabels(ends);
   drawBlipLabel();
   drawCharacterLabels(alphas);
   darkenReturn();
@@ -95,7 +96,10 @@ function advanceAnimation(now) {
   clearTimeout(state.settleTimer);
   if (state.isMoving) state.settleTimer = setTimeout(requestDraw, 130);
   const { animation } = state;
-  if (isEndPlaying()) setTimeout(requestDraw, clamp(state.drawCost * 1.5, 16, 90));
+  if (isEndPlaying()) {
+    clearTimeout(state.animTimer);
+    state.animTimer = setTimeout(requestDraw, clamp(state.drawCost * 1.5, 16, 90));
+  }
   if (!animation) return;
   animation.progress = (now - animation.start) / animation.duration;
   if (animation.progress >= 1) {
@@ -103,7 +107,8 @@ function advanceAnimation(now) {
     return;
   }
   animation.progress = Math.max(0, animation.progress);
-  setTimeout(requestDraw, clamp(state.drawCost * 1.5, 16, 90));
+  clearTimeout(state.animTimer);
+  state.animTimer = setTimeout(requestDraw, clamp(state.drawCost * 1.5, 16, 90));
 }
 
 function clearFrame() {

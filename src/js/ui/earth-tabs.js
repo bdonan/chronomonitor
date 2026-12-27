@@ -63,10 +63,14 @@ export function scrollToOpenTab(behavior) {
 export function initEarthTabs() {
   currentDate = 2012;
   const makeTab = (earth) => {
+    let variant = '';
+    if (earth.erased) variant = ' earth-tab--erased';
+    else if (earth.id === 'battleworld') variant = ' earth-tab--battleworld';
     const tab = element('button', {
       text: tabName(earth.id),
-      className: earth.erased ? 'earth-tab earth-tab--erased' : 'earth-tab',
+      className: `earth-tab${variant}`,
     });
+    if (earth.strand) tab.style.setProperty('--tab-led', earth.strand);
     tab.append(element('span', { text: earth.subtitle, className: 'earth-tab__subtitle' }));
     tab.dataset.earth = earth.id;
     tab.onclick = () => {

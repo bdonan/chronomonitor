@@ -115,8 +115,9 @@ const withSpoilerSetting = ({ withoutSpoilers, ...item }) =>
     : { ...item, ...withoutSpoilers, endIsKnown: withoutSpoilers?.to != null };
 
 export function buildTimeline() {
-  earths = data.earths.filter(visible).map((earth) => ({ ...earth }));
+  earths = data.earths.filter(visible).map((earth) => ({ ...earth, events: [] }));
   events = buildEvents();
+  for (const event of events) earths[event.earthIndex].events.push(event);
   characters = buildCharacters();
   characterById = Object.fromEntries(characters.map((character) => [character.id, character]));
   addStones();
@@ -143,8 +144,8 @@ export function buildTimeline() {
     character.wobble = 0.62 + ((i * 7) % 5) * 0.13;
     character.blipped = character.gaps.some((gap) => gap.kind === 'blip');
   });
-  teams = buildGroups(data.teams);
-  filmSeries = buildGroups(data.filmSeries);
+  teams = buildGroups(data.teams, 2);
+  filmSeries = buildGroups(data.filmSeries, 1);
 }
 
 function buildEvents() {
@@ -164,10 +165,12 @@ function buildEvents() {
 
 // the stones present at an event: the ones it lists, then the ones changing hands there
 const stonesAt = (event) => [
-  ...(event.stones || []),
-  ...data.stones
-    .filter((stone) => stone.path.some((step) => step.event === event.id))
-    .map((stone) => stone.id),
+  ...new Set([
+    ...(event.stones || []),
+    ...data.stones
+      .filter((stone) => stone.path.some((step) => step.event === event.id))
+      .map((stone) => stone.id),
+  ]),
 ];
 
 function buildCharacters() {
@@ -304,7 +307,7 @@ function trimLine(character) {
   character.lastSeen = last.at + last.hold;
 }
 
-const buildGroups = (groups) =>
+const buildGroups = (groups, minimum) =>
   groups
     .map(({ name, members }) => ({ name, members: members.filter((id) => characterById[id]) }))
-    .filter((group) => group.members.length > 1);
+    .filter((group) => group.members.length >= minimum);

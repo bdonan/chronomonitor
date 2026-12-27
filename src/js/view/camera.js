@@ -38,7 +38,12 @@ export function measureView() {
       ? 0
       : dock.offsetHeight - hint + 10;
     reservedBelow = Math.max(128, controls) + hint;
-  } else reservedBelow = DESKTOP_CONTROLS + hint;
+  } else {
+    const controls = dock.classList.contains('controls--card-open')
+      ? DESKTOP_CONTROLS
+      : Math.max(DESKTOP_CONTROLS, dock.offsetHeight - hint + 14);
+    reservedBelow = controls + hint;
+  }
 }
 
 export function coveredBelow() {
@@ -115,7 +120,6 @@ export const earthEdges = (index, at) => {
 };
 
 export const clampView = () => {
-  measureView();
   state.scale = clamp(state.scale, minScale(), 1100);
   state.detail = detailFor(state.scale);
   const half = state.width / 2 / state.scale;

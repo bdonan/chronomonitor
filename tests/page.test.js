@@ -10,9 +10,13 @@ const data = readData();
 
 let browser;
 before(async () => {
-  browser = await chromium.launch();
+  try {
+    browser = await chromium.launch();
+  } catch {
+    browser = await chromium.launch({ channel: 'chrome' });
+  }
 });
-after(() => browser.close());
+after(() => browser?.close());
 
 async function openPage({
   width = 1280,

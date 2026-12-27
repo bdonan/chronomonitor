@@ -31,6 +31,7 @@ const FRAME_TIME = 66; // about 15 frames a second is enough, and saves battery
 const HIT_FRAME_TIME = 30; // twice that while something big plays
 const HOT = rgb(WHITE_HOT);
 let lastFrame = 0;
+let calmFrame = 0;
 
 export function runEffects(now) {
   if (!options.calm) state.liveFrame = requestAnimationFrame(runEffects);
@@ -40,17 +41,28 @@ export function runEffects(now) {
   if (state.width && !document.hidden) drawEffects(now);
 }
 
-export const stopEffects = () => cancelAnimationFrame(state.liveFrame);
+export const stopEffects = () => {
+  cancelAnimationFrame(state.liveFrame);
+  cancelAnimationFrame(calmFrame);
+  calmFrame = 0;
+};
 
 // call this after changing anything that shows on the map
 export function requestDraw() {
   // without moving effects nothing else redraws the second canvas
-  if (options.calm) requestAnimationFrame(() => requestAnimationFrame(drawEffects));
+  if (options.calm && !calmFrame)
+    calmFrame = requestAnimationFrame(() => {
+      calmFrame = requestAnimationFrame((now) => {
+        calmFrame = 0;
+        drawEffects(now);
+      });
+    });
   state.drawFrame ||= requestAnimationFrame(drawMap);
 }
 
 export function initEffects() {
   lastFrame = 0;
+  calmFrame = 0;
 }
 
 function drawEffects(now) {

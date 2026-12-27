@@ -31,16 +31,36 @@ function closeTopmost() {
   } else if (state.following) followCharacter('');
 }
 
+const isTyping = (target) => target.closest('input, textarea, select');
+
+function handleShortcut(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey || isTyping(e.target)) return;
+  if (e.key === '[') byId('previous-event').click();
+  else if (e.key === ']') byId('next-event').click();
+  else if (e.key === 'i') byId('card-button').click();
+  else if (e.key === '/') {
+    e.preventDefault();
+    openEventList(true);
+    byId('event-search').focus();
+  }
+}
+
 export function initKeyboard() {
   addEventListener(
     'keydown',
     (e) => {
-      if (e.key === 'Escape') closeTopmost();
+      if (e.key === 'Escape') {
+        closeTopmost();
+        return;
+      }
       const direction = { PageUp: -1, PageDown: 1 }[e.key];
       // inside a list, these keys scroll it
-      if (!direction || e.target.closest('#event-panel, #event-card, #cast-panel')) return;
-      e.preventDefault();
-      switchBy(direction);
+      if (direction && !e.target.closest('#event-panel, #event-card, #cast-panel')) {
+        e.preventDefault();
+        switchBy(direction);
+        return;
+      }
+      handleShortcut(e);
     },
     { signal: lifetime.signal },
   );

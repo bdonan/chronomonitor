@@ -122,12 +122,15 @@ for (const { item: event, file } of data.events) {
     problems.push(`${where}: a "doomsday" event is hidden, so "withoutSpoilers" does nothing.`);
 }
 for (const file of new Set(data.events.map((e) => e.file))) {
-  const dates = data.events.filter((e) => e.file === file).map((e) => e.item.date);
+  const list = data.events.filter((e) => e.file === file);
+  const dates = list.map((e) => e.item.date);
   const wrong = dates.findIndex((date, i) => i && date < dates[i - 1]);
   if (wrong > 0)
     problems.push(
       `${file}: events should be in date order. ${dates[wrong]} comes after ${dates[wrong - 1]}.`,
     );
+  if (!list.some(({ item }) => item.major))
+    problems.push(`${file}: needs at least one event marked "major": true.`);
 }
 
 // ----- characters

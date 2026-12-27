@@ -92,6 +92,8 @@ export function restart({ spoilers, majorOnly, ...restored }) {
   stopResize();
   stopFlight();
   stopEffects();
+  clearTimeout(state.settleTimer);
+  clearTimeout(state.animTimer);
   cancelAnimationFrame(state.drawFrame);
   PARTS.forEach((id, i) => {
     byId(id).outerHTML = fresh[i];

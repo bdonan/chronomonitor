@@ -1,7 +1,7 @@
 import { lifetime, restart } from '../main.js';
 import { options } from '../options.js';
 import { state } from '../state.js';
-import { save } from '../util.js';
+import { load, save } from '../util.js';
 import { systemCalm } from '../view/effects.js';
 import { byId } from './dom.js';
 import { clack } from './sound.js';
@@ -49,8 +49,11 @@ function initChoices() {
     rebuild({ go: state.selected.id });
   };
   const sound = byId('sound');
-  if (options.restored) sound.checked = options.restored.sound;
-  sound.onchange = clack;
+  sound.checked = options.restored ? options.restored.sound : load('tl-sound') === '1';
+  sound.onchange = () => {
+    save('tl-sound', sound.checked ? '1' : '0');
+    clack();
+  };
   const major = byId('major-only');
   major.checked = options.majorOnly;
   major.onchange = () => {
@@ -67,7 +70,10 @@ function initSpoilerChoice() {
   spoilers.onchange = () => {
     clack();
     if (options.spoilers) {
-      rebuild({ spoilers: false });
+      rebuild({
+        spoilers: false,
+        go: state.selected.doomsday ? undefined : state.selected.id,
+      });
       return;
     }
     spoilers.checked = false;
@@ -83,6 +89,6 @@ function initSpoilerChoice() {
   };
   byId('spoilers-yes').onclick = () => {
     clack();
-    rebuild({ spoilers: true });
+    rebuild({ spoilers: true, go: state.selected.id });
   };
 }
