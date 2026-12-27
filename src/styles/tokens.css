@@ -42,13 +42,13 @@
   --shadow-small: 0 8px 24px #000c;
 
   /* the room the Earth tabs take on the left. On a phone they're along the top instead */
-  --tabs-width: 160px;
+  --tabs-width: 170px;
 
   @media (width <= 900px) {
     --tabs-width: 0px;
   }
   /* a phone held sideways */
   @media (height <= 520px) and (width >= 600px) {
-    --tabs-width: 122px;
+    --tabs-width: 134px;
   }
 }
