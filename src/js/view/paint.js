@@ -76,27 +76,37 @@ const hotColor = () =>
 
 const blend = (from, to, amount) => from.map((channel, i) => mix(channel, to[i], amount));
 
+const HEAT_REACH = 52;
+
 export function meetingGradient(character, color) {
   const meeting = character.meetings.find(({ event }) => event === state.selected);
   if (!meeting) return color;
+  const { event } = meeting;
+  const start = xAt(event.at) - HEAT_REACH;
+  const end = xAt(event.at + event.hold) + HEAT_REACH;
+  const span = end - start;
+  if (end <= 0 || start >= state.width || span <= 0) return color;
+
   const base = color.match(/\d+/g).map(Number);
   const hot = hotColor();
-  const gradient = lineCtx.createLinearGradient(0, 0, state.width, 0);
-  const stops = Math.min(64, Math.ceil(state.width / 20));
-  for (let i = 0; i <= stops; i++) {
-    const heat = heatAt((state.width * i) / stops, meeting.event);
+  const peak = (event.cast.length > 12 ? 0.55 : 0.9) * state.detail;
+  const toRgb = (heat) => {
     const channels =
       heat < 0.5 ? blend(base, hot, heat * 2) : blend(hot, WHITE_GOLD, heat * 2 - 1);
-    gradient.addColorStop(i / stops, `rgb(${channels.map(Math.round)})`);
-  }
+    return `rgb(${channels.map(Math.round)})`;
+  };
+  const mid = toRgb(0.35 * peak);
+  const full = toRgb(peak);
+  const left = HEAT_REACH / span;
+  const right = 1 - left;
+  const gradient = lineCtx.createLinearGradient(start, 0, end, 0);
+  gradient.addColorStop(0, color);
+  gradient.addColorStop(left * 0.5, mid);
+  gradient.addColorStop(left, full);
+  gradient.addColorStop(right, full);
+  gradient.addColorStop(right + left * 0.5, mid);
+  gradient.addColorStop(1, color);
   return gradient;
-}
-
-// hottest at the event itself, and cold 52 pixels away from it
-function heatAt(x, event) {
-  const distance = Math.max(0, xAt(event.at) - x, x - xAt(event.at + event.hold));
-  const strength = event.cast.length > 12 ? 0.55 : 0.9;
-  return clamp(1 - distance / 52, 0, 1) ** 1.5 * strength * state.detail;
 }
 
 // a branch leaning forward and tapering. The same seed always gives the same shape

@@ -42,6 +42,7 @@ export function statusOf(someone, event) {
 
 function stoneStatus({ path }, now) {
   const step = path.filter(({ at }) => at <= now).pop();
+  if (step?.returned) return status('Returned', 'Returned to the past');
   if (!step?.holder) return status('Destroyed');
   return status(step.held ? 'Held' : 'Hidden', step.where);
 }
@@ -70,7 +71,7 @@ const isLostTrackOf = ({ ending, mapEvents, to }, event, now) =>
 
 export const nameAt = (character, at) =>
   character.names
-    ? character.names.filter((entry) => entry.from <= at + 1e-6).pop().name
+    ? (character.names.filter((entry) => entry.from <= at + 1e-6).pop()?.name ?? character.name)
     : character.name;
 
 // the moment to use for names. TVA stops come after everything, unless they have a date

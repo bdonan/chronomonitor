@@ -73,6 +73,14 @@
     "major": true
   },
   {
+    "id": "stopping-the-time-ripper",
+    "film": "Deadpool & Wolverine",
+    "title": "Stopping the Time Ripper",
+    "date": 2024.55,
+    "cast": ["wade", "worst-wolverine"],
+    "text": "Back from the Void, Wade and the worst Wolverine short-circuit Cassandra Nova’s Time Ripper together, saving Earth-10005 from fading away."
+  },
+  {
     "id": "monica-wakes-up-elsewhere",
     "film": "The Marvels",
     "title": "Monica wakes up elsewhere",
@@ -115,7 +123,7 @@
     "title": "The last run north",
     "date": 2029.3,
     "cast": ["logan", "laura"],
-    "text": "An ailing Charles is killed on the road. Logan dies getting Laura to safety, and she calls him her father. This date falls after Earth-10005 is destroyed on Earth-616’s calendar. The films don’t line the two up, so the link is dashed.",
+    "text": "Logan dies getting Laura to safety, and she calls him her father. In the film an ailing Charles dies on the road too, though Earth-10005’s 2028 destruction leaves the two timelines out of sync, so the link is dashed.",
     "major": true,
     "withoutSpoilers": {
       "cast": ["logan", "charles", "laura"],

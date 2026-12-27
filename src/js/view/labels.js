@@ -26,6 +26,14 @@ import { eventY, lineY, restingY } from './lines.js';
 import { drawLabel } from './paint.js';
 import { QUIET_TEXT, WHITE_HOT } from './colors.js';
 
+const measure = (text, size) => {
+  ctx.font = `${size}px VT323,monospace`;
+  return ctx.measureText(text).width;
+};
+
+// keeps text of this width inside the screen
+const keepIn = (x, width) => Math.max(6, Math.min(x, state.width - 6 - width));
+
 export function drawRedlineLabel() {
   const lead = leadEarth();
   if (state.detail >= 0.3 || state.following || state.selected.tva || isLandscapePhone())
@@ -99,7 +107,23 @@ export function drawEventLabels(visible) {
 export function drawBlipLabel() {
   const left = Math.max(0, xAt(snapAt));
   const right = Math.min(state.width, xAt(returnAt));
-  if (state.detail <= 0.5 || right - left <= 190) return;
+  const width = right - left;
+  if (state.detail <= 0.5) {
+    if (width <= 55 || isLandscapePhone()) return;
+    const label = 'THE BLIP';
+    const top = overviewY(mainEarth - 0.5, snapAt) + 18;
+    drawLabel(
+      label,
+      (left + right - measure(label, 16)) / 2,
+      Math.max(state.railHeight + 20, top),
+      {
+        color: QUIET_TEXT,
+        size: 16,
+      },
+    );
+    return;
+  }
+  if (width <= 190) return;
   const top = blendY(overviewY(mainEarth - 0.5, snapAt), bandTop(mainEarth, snapAt)) + 44;
   drawLabel(
     'The Blip: five years',
@@ -189,8 +213,9 @@ function drawStoneHolders(stone) {
 
 function drawQuantumLabel() {
   const { scott } = characterById;
-  if (state.following && !state.followed.has('scott')) return;
+  if (!scott || (state.following && !state.followed.has('scott'))) return;
   const gap = scott.gaps.find(({ kind }) => kind === 'quantum');
+  if (!gap) return;
   const left = Math.max(xAt(gap.from), 0);
   const right = Math.min(xAt(gap.to), state.width);
   if (right - left <= 150) return;
@@ -203,10 +228,31 @@ function drawQuantumLabel() {
 }
 
 export function drawHoverLabel() {
-  const { hovered } = state;
-  if (!hovered || hovered === state.selected) return;
+  const { hovered, hoveredCharacter } = state;
+  if (hovered && hovered !== state.selected) {
+    drawHoveredEvent(hovered);
+    return;
+  }
+  if (!hovered && hoveredCharacter && state.detail >= 0.5) {
+    const { character, x, y } = hoveredCharacter;
+    const text = nameAt(character, unitsAtX(x));
+    drawLabel(text, x + 12, Math.max(state.railHeight + 22, y - 10), {
+      color: character.color,
+      size: 18,
+      force: true,
+    });
+  }
+}
+
+function drawHoveredEvent(hovered) {
   const node = state.hitNodes.find((candidate) => candidate.event === hovered);
   if (!node) return;
-  const y = node.y < state.railHeight ? node.y + 34 : node.y - node.halfHeight - 14;
-  drawLabel(hovered.film, node.x + 14, y, { color: WHITE_HOT, size: 20, force: true });
+  const widest = Math.max(measure(hovered.film, 20), measure(hovered.title, 17));
+  const left = keepIn(node.x + 14, widest);
+  const belowRail = node.y < state.railHeight;
+  const y = belowRail
+    ? node.y + 34
+    : Math.max(state.railHeight + 24, node.y - node.halfHeight - 30);
+  drawLabel(hovered.film, left, y, { color: WHITE_HOT, size: 20, force: true });
+  drawLabel(hovered.title, left, y + 18, { color: '#ffc27a', size: 17, force: true });
 }

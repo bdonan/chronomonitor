@@ -59,8 +59,8 @@ const symbolScale = (frames) => {
   return 1 - 0.35 * Math.exp(-0.32 * frames) * Math.sin(0.9 * frames);
 };
 
-export function drawLineEnds() {
-  for (const { character, at, kind, x, y } of visibleEnds()) {
+export function drawLineEnds(ends = visibleEnds()) {
+  for (const { character, at, kind, x, y } of ends) {
     const frames = framesSinceEnd(character);
     if (frames < -2) continue;
     const dotSize = 3 * symbolScale(frames);
@@ -90,8 +90,8 @@ export const endLabel = ({ character, at, kind }) =>
   kind === 'died' ? `${nameAt(character, at)} dies` : ENDING_LABELS[kind];
 
 // the words follow three frames after the X
-export function drawLineEndLabels() {
-  for (const end of visibleEnds()) {
+export function drawLineEndLabels(ends = visibleEnds()) {
+  for (const end of ends) {
     const { character, x, y } = end;
     if (!isLit(character) || framesSinceEnd(character) < 3) continue;
     const text = endLabel(end);

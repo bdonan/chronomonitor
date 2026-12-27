@@ -30,6 +30,7 @@ export const state = {
   animation: null, // the scene playing on the map: {id, at, start, duration, progress}
   flare: null, // the flash around a newly opened event: {event, start, graph}
   hovered: null,
+  hoveredCharacter: null, // {character, x, y} when hovering a zoomed-in strand
   hitNodes: [], // events on screen, for finding what was tapped
   labelBoxes: [], // text already on screen, so labels don't overlap
   linePixel: 1, // size of one "pixel" of a line, in CSS pixels
@@ -41,6 +42,7 @@ export const state = {
   drawCost: 0,
   lastDraw: 0,
   settleTimer: 0,
+  animTimer: 0,
   isMoving: false,
 };
 

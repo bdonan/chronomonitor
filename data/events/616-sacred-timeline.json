@@ -179,8 +179,7 @@
     "date": 2014.4,
     "cast": ["wanda", "pietro"],
     "text": "Hydra’s Strucker is keeping Wanda and Pietro in cells.",
-    "creditsScene": true,
-    "stones": ["mind-stone"]
+    "creditsScene": true
   },
   {
     "id": "battle-of-xandar",
@@ -308,20 +307,20 @@
     "major": true
   },
   {
+    "id": "the-red-room-falls",
+    "film": "Black Widow",
+    "title": "The Red Room falls",
+    "date": 2016.46,
+    "cast": ["natasha", "yelena"],
+    "text": "Natasha goes back for the sister she left behind, and they bring down the program that made them."
+  },
+  {
     "id": "the-truth-in-siberia",
     "film": "Captain America: Civil War",
     "title": "The truth in Siberia",
     "date": 2016.5,
     "cast": ["tony", "steve", "bucky", "tchalla", "zemo"],
     "text": "Zemo plays a tape: Bucky killed Tony’s parents, and Steve knew. The friendship ends there. T’Challa, done with revenge, turns Zemo in."
-  },
-  {
-    "id": "the-red-room-falls",
-    "film": "Black Widow",
-    "title": "The Red Room falls",
-    "date": 2016.58,
-    "cast": ["natasha", "yelena"],
-    "text": "Natasha goes back for the sister she left behind, and they bring down the program that made them."
   },
   {
     "id": "the-throne-of-wakanda",
@@ -405,7 +404,8 @@
     "title": "Loki’s last trick",
     "date": 2018.26,
     "cast": ["thor", "loki", "bruce", "thanos"],
-    "text": "Loki tries to stab Thanos and is killed in front of his brother. The Tesseract changes hands."
+    "text": "Loki tries to stab Thanos and is killed in front of his brother. The Tesseract changes hands.",
+    "stones": ["power-stone"]
   },
   {
     "id": "thanoss-children-reach-new-york",
@@ -1013,21 +1013,21 @@
     "text": "Fury exposes Skrulls in high places. Talos is killed protecting the president, and the man posing as Rhodey is one of them."
   },
   {
-    "id": "kamala-trades-places",
-    "film": "The Marvels",
-    "title": "Kamala trades places",
-    "date": 2026.61,
-    "cast": ["kamala", "carol"],
-    "text": "Kamala vanishes, and Captain Marvel appears in her bedroom.",
-    "shownAfter": "Ms. Marvel"
-  },
-  {
     "id": "the-witches-road",
     "film": "Agatha All Along",
     "title": "The Witches’ Road",
     "date": 2026.7,
     "cast": ["agatha"],
     "text": "Agatha leads a new coven, with a teenager who turns out to be Billy Maximoff."
+  },
+  {
+    "id": "kamala-trades-places",
+    "film": "The Marvels",
+    "title": "Kamala trades places",
+    "date": 2026.74,
+    "cast": ["kamala", "carol"],
+    "text": "Kamala vanishes, and Captain Marvel appears in her bedroom.",
+    "shownAfter": "Ms. Marvel"
   },
   {
     "id": "valkyrie-takes-in-the-skrulls",

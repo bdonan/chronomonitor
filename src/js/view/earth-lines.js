@@ -3,7 +3,7 @@
 import { data } from '../data.js';
 import { battleworld, mainEarth } from '../model/layout.js';
 import { unitsAt } from '../model/time-scale.js';
-import { earths, events } from '../model/timeline.js';
+import { earths } from '../model/timeline.js';
 import { options } from '../options.js';
 import { state } from '../state.js';
 import { clamp, mix, noise, smooth } from '../util.js';
@@ -41,7 +41,7 @@ export function drawEarthLines() {
 }
 
 function drawEarth(earth, index, alpha, edge) {
-  const own = events.filter((event) => event.earthIndex === index);
+  const own = earth.events;
   if (!own.length) return;
   const end = endOf(earth, index);
   const left = Math.max(xAt(startOf(earth, index, own)), -5);

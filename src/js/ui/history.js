@@ -3,6 +3,7 @@ import { state } from '../state.js';
 import { flyTo } from '../view/camera.js';
 import { byId } from './dom.js';
 import { setFollowed } from './following.js';
+import { setLink } from './links.js';
 import { showEvent } from './show-event.js';
 import { clack } from './sound.js';
 
@@ -26,8 +27,9 @@ export function initHistory() {
     const stop = trail.pop();
     if (!stop) return;
     clack();
-    setFollowed(stop.followed);
     state.onlyTogether = stop.onlyTogether;
+    setFollowed(stop.followed);
+    if (!stop.event.doomsday) setLink(stop.event);
     showEvent(stop.event);
     flyTo({ scale: stop.scale, center: stop.center, panY: stop.panY });
     byId('announcement').textContent = `Back to ${stop.event.film}, ${stop.event.title}`;

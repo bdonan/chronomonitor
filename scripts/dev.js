@@ -37,6 +37,11 @@ createServer(async (request, response) => {
     request.on('close', () => browsers.delete(response));
     return;
   }
+  if (request.url !== '/' && request.url !== '/index.html') {
+    response.writeHead(404);
+    response.end();
+    return;
+  }
   response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
   response.end(await readFile(path('dist/index.html')));
 }).listen(PORT, async () => {

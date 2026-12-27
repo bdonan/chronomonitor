@@ -109,17 +109,28 @@ function zoomToEarth(x, y) {
   });
 }
 
-// tapping a line follows that character; tapping nothing stops following
-function tapLine(x, y) {
+// find the closest visible character strand within reach of (x, y)
+function characterAt(x, y) {
   const at = unitsAtX(x);
   const distance = (character) => Math.abs(lineY(character, at) - y);
   const line = closest(
     mapCharacters.filter(
-      (character) => lineAlpha(character) >= 0.1 && at >= character.from && at <= character.to,
+      (character) =>
+        character.meetings &&
+        lineAlpha(character) >= 0.1 &&
+        at >= character.from &&
+        at <= character.to,
     ),
     distance,
   );
-  if (line && distance(line) < 13) {
+  return line && distance(line) < 13 ? line : null;
+}
+
+// tapping a line follows that character; tapping nothing stops following
+function tapLine(x, y) {
+  const at = unitsAtX(x);
+  const line = characterAt(x, y);
+  if (line) {
     setFollowed([line.id]);
     showEvent(closest(line.events, (event) => Math.abs(event.at - at)));
   } else if (state.following) followCharacter('');
@@ -128,9 +139,14 @@ function tapLine(x, y) {
 function hover(x, y) {
   const node = state.hitNodes.find((candidate) => distanceTo(candidate, x, y) < 14);
   const event = node ? node.event : null;
-  if (event === state.hovered) return;
+  const onMap = !event && state.detail >= 0.5 && y >= state.railHeight && y <= mapBottom();
+  const character = onMap ? characterAt(x, y) : null;
+  const nextStrand = character ? { character, x, y } : null;
+  const unchanged = event === state.hovered && !nextStrand && !state.hoveredCharacter;
+  if (unchanged) return;
   state.hovered = event;
-  canvas.style.cursor = event ? 'pointer' : '';
+  state.hoveredCharacter = nextStrand;
+  canvas.style.cursor = event || character ? 'pointer' : '';
   requestDraw();
 }
 
@@ -194,6 +210,7 @@ export function initMapInput() {
   };
   canvas.onpointerdown = (e) => {
     stopFlight();
+    state.hoveredCharacter = null;
     canvas.setPointerCapture(e.pointerId);
     if (!pointers.size) dragDistance = 0;
     pointers.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
@@ -209,8 +226,10 @@ export function initMapInput() {
     else showNearby(null);
   };
   canvas.onpointerleave = () => {
-    if (!state.hovered) return;
+    if (!state.hovered && !state.hoveredCharacter) return;
     state.hovered = null;
+    state.hoveredCharacter = null;
+    canvas.style.cursor = '';
     requestDraw();
   };
   canvas.onkeydown = pressKey;

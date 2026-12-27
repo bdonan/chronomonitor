@@ -62,6 +62,7 @@ export function drawDateRuler({ labels, marks }) {
     const month = Math.round((date - year) * 12);
     ctx.fillStyle = TVA_ORANGE;
     ctx.fillRect(x - 1, top, 2, 11);
+    if (x < 22 || x > state.width - 22) continue;
     ctx.fillStyle = month ? '#e9b877' : '#ffe0a8';
     ctx.fillText(month ? MONTHS[month] : year, x, state.height - 10);
   }
