@@ -90,7 +90,7 @@
     "id": "doom",
     "name": "Victor von Doom",
     "heroName": "Doctor Doom",
-    "color": "#5fd08a",
+    "color": "#35d39a",
     "from": 1930,
     "to": 2031,
     "gaps": [

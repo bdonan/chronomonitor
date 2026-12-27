@@ -6,7 +6,7 @@ import { characterById, earths } from '../model/timeline.js';
 import { options } from '../options.js';
 import { state } from '../state.js';
 import { clamp } from '../util.js';
-import { CLIMAX, DURATION } from '../view/animation.js';
+import { CLIMAX, DURATION, END_DELAY, FLARE_DELAY, endsAt } from '../view/animation.js';
 import { baseScale, flyTo, panTo } from '../view/camera.js';
 import { requestDraw } from '../view/effects.js';
 import { byId, element } from './dom.js';
@@ -16,7 +16,7 @@ import { showHint } from './hint.js';
 import { rememberStop } from './history.js';
 import { setLink } from './links.js';
 import { currentList, currentSequence, isLoneEvent, neighbor } from './sequence.js';
-import { alarmed, beep, playTone } from './sound.js';
+import { alarmed, beep, playTone, thud } from './sound.js';
 
 // go: move the map there and play the event's animation. Without it, only the card changes
 export function showEvent(event, go = false) {
@@ -148,6 +148,7 @@ function characterButton(id, event) {
 // ----- the bar with Previous and Next
 function fillBar(event) {
   byId('film-title').textContent = event.film;
+  byId('bar-event-title').textContent = event.title;
   byId('find-button').classList.toggle('find-button--following', Boolean(state.following));
   fillStatus(event);
   byId('event-position').textContent = positionText(event);
@@ -198,8 +199,9 @@ function scopeText(event) {
 function playAnimation(event, trip) {
   const climax = CLIMAX[event.id];
   if (state.animation?.id !== 'boot') state.animation = null;
-  state.flare = { event, start: performance.now() + (options.calm ? 0 : 600) };
+  state.flare = { event, start: performance.now() + (options.calm ? 0 : FLARE_DELAY) };
   if (!options.calm) animateMap(event, climax);
+  if (!options.calm && !climax) playEndSound(event);
   if (event.heistStop && trip) {
     state.flare.graph = true;
     playTripSound();
@@ -222,6 +224,12 @@ function animateMap(event, climax) {
   if (!climax) return;
   animate(700, DURATION[event.id]);
   playSnapSound(event, 0.7 + (climax * DURATION[event.id]) / 1000);
+}
+
+// on the same frame as the X
+function playEndSound(event) {
+  if (event.cast.some((id) => endsAt(characterById[id], event)))
+    thud((FLARE_DELAY + END_DELAY) / 1000);
 }
 
 function playTripSound() {

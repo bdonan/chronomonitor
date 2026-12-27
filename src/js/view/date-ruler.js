@@ -1,6 +1,6 @@
 import { dateAt, densityAt, unitsAt } from '../model/time-scale.js';
 import { state } from '../state.js';
-import { mapBottom, mapHeight, unitsAtX, xAt } from './camera.js';
+import { earthEdges, mapBottom, mapHeight, unitsAtX, xAt } from './camera.js';
 import { ctx } from './canvas.js';
 import { TVA_ORANGE, WHITE_HOT } from './colors.js';
 
@@ -40,7 +40,10 @@ export function drawDateGrid({ labels }) {
   for (const date of labels) ctx.fillRect(xOf(date), state.railHeight, 1, mapHeight());
   if (state.selected.tva) return;
   ctx.fillStyle = '#fff0cf30';
-  ctx.fillRect(xAt(state.selected.at) - 0.5, state.railHeight, 1, mapHeight());
+  // only on its own Earth, because other Earths don't share its "now"
+  const { at, earthIndex } = state.selected;
+  const { top, bottom } = earthEdges(earthIndex, at);
+  if (bottom > top) ctx.fillRect(xAt(at) - 0.5, top, 1, bottom - top);
 }
 
 export function drawDateRuler({ labels, marks }) {

@@ -2,14 +2,14 @@
   {
     "id": "loki-variant",
     "name": "Loki (2012 variant)",
-    "color": "#3ddc84",
+    "color": "#ffd646",
     "variant": true,
     "keepInMajorView": true
   },
   {
     "id": "sylvie",
     "name": "Sylvie",
-    "color": "#8df0b0",
+    "color": "#78d6ff",
     "variant": true,
     "keepInMajorView": true
   },
@@ -22,7 +22,7 @@
   {
     "id": "he-who-remains",
     "name": "He Who Remains",
-    "color": "#c79aff",
+    "color": "#be78ff",
     "alsoKnownAs": "kang",
     "keepInMajorView": true
   }

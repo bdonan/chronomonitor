@@ -5,6 +5,27 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Chronomonitor</title>
     <meta
+      name="description"
+      content="An interactive map of Marvel film and show timelines. Each line is a character, and lines meet where characters share an event, across several Earths."
+    />
+    <!-- What a shared link looks like. The picture is src/share.png -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Chronomonitor" />
+    <meta property="og:title" content="Chronomonitor: Marvel timelines, on record" />
+    <meta
+      property="og:description"
+      content="Each line is a character. Follow one, and see where the records meet."
+    />
+    <meta property="og:url" content="http://chronomonitor.live/" />
+    <meta property="og:image" content="http://chronomonitor.live/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Glowing amber timelines on a dark monitor, one for each Earth"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
       name="claude:search"
       content="An interactive map of Marvel film and show timelines styled as a pixelated amber monitor from a retro time bureau. Each line is a character; lines merge at story events across several Earths, with credits scenes marked. Search by film, hero or event, follow one character, or switch Earths. Like a transit map for the Marvel universe."
     />
@@ -288,10 +309,10 @@
       <!-- Spoiler warning, shown on a first visit -->
       <div id="hint" class="hint">
         <span>
-          <strong class="hint__title">Spoiler warning:</strong>
-          endings from every film and show. Only Doomsday stays hidden.
+          <strong class="hint__title">Spoilers</strong>
+          for all but Doomsday.
           <br />
-          Tap a square to see who meets, or tap Find to look up an event or follow a character.
+          Tap a square, or find a character.
         </span>
         <button type="button" class="hint__close" aria-label="Dismiss">×</button>
       </div>
@@ -396,6 +417,7 @@
           <span id="character-color" class="event-bar__color" hidden></span>
           <div>
             <h2 id="film-title" class="event-bar__film"></h2>
+            <p id="bar-event-title" class="event-bar__title"></p>
             <div class="event-bar__details">
               <span id="event-position"></span>
               <span id="character-status" class="status" hidden></span>

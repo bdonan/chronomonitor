@@ -37,6 +37,9 @@ export function beep() {
     playTone(520, { delay, length: 0.22, volume: 0.09, type: 'square' });
 }
 
+// a line ends
+export const thud = (delay) => playTone(70, { delay, length: 0.35, volume: 0.3, type: 'sine' });
+
 export function initSound() {
   byId('controls').addEventListener('pointerdown', (e) => {
     if (e.target.closest('.key, .event-cast__key')) clack();

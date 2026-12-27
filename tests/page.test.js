@@ -1,5 +1,6 @@
 // Opens the built page in a real browser and uses it the way people do
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import { chromium } from 'playwright';
 import { readData } from '../scripts/read-data.js';
@@ -13,10 +14,15 @@ before(async () => {
 });
 after(() => browser.close());
 
-async function openPage({ width = 1280, height = 800, hash = '' } = {}) {
+async function openPage({
+  width = 1280,
+  height = 800,
+  hash = '',
+  reducedMotion = 'reduce', // nothing to wait for
+} = {}) {
   const context = await browser.newContext({
     viewport: { width, height },
-    reducedMotion: 'reduce', // nothing to wait for
+    reducedMotion,
   });
   const page = await context.newPage();
   const errors = [];
@@ -105,6 +111,30 @@ test('a link opens its event', async () => {
   await page.waitForFunction(
     () => document.querySelector('#event-title').textContent === 'Into the ice',
   );
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test('the bar names the open event, and a shared link has a picture', async () => {
+  const { page, close } = await openPage({ hash: '#the-snap-in-wakanda' });
+  await page.waitForFunction(
+    () => document.querySelector('#bar-event-title').textContent === 'The snap in Wakanda',
+  );
+  const picture = await page.getAttribute('meta[property="og:image"]', 'content');
+  const file = new URL(`../dist${new URL(picture).pathname}`, import.meta.url);
+  assert.ok(existsSync(file), 'the preview picture is missing from dist');
+  await close();
+});
+
+test('the hits play without errors', async () => {
+  const { page, errors, close } = await openPage({ reducedMotion: 'no-preference' });
+  // the snap, a death, and a nexus event
+  for (const hash of ['the-snap-in-wakanda', 'lokis-last-trick', 'battle-of-new-york']) {
+    await page.evaluate((slug) => {
+      document.location.hash = slug;
+    }, hash);
+    await page.waitForTimeout(1800);
+  }
   assert.deepEqual(errors, []);
   await close();
 });

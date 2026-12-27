@@ -1,19 +1,11 @@
 // Text on the map
-import { KEY } from '../model/key-events.js';
 import { bandHeight, bandTop, battleworld, mainEarth, mergeTo } from '../model/layout.js';
 import { nameAt } from '../model/status.js';
 import { characterById, earths, mapCharacters } from '../model/timeline.js';
 import { options } from '../options.js';
 import { state } from '../state.js';
 import { mix } from '../util.js';
-import {
-  CLIMAX,
-  dustCount,
-  presentCount,
-  returnAt,
-  setPieceProgress,
-  snapAt,
-} from './animation.js';
+import { returnAt, snapAt } from './animation.js';
 import {
   blendY,
   isLandscapePhone,
@@ -28,18 +20,11 @@ import {
 import { ctx } from './canvas.js';
 import { redlineGap } from './earth-lines.js';
 import { crowdFade, hasFollowed, isFollowed, isLit, leadEarth, lineAlpha } from './emphasis.js';
+import { drawSelectedLabel } from './event-label.js';
 import { halfHeight } from './events.js';
 import { eventY, lineY, restingY } from './lines.js';
 import { drawLabel } from './paint.js';
 import { QUIET_TEXT, WHITE_HOT } from './colors.js';
-
-const measure = (text, size) => {
-  ctx.font = `${size}px VT323,monospace`;
-  return ctx.measureText(text).width;
-};
-
-// keeps text of this width inside the screen
-const keepIn = (x, width) => Math.max(6, Math.min(x, state.width - 6 - width));
 
 export function drawRedlineLabel() {
   const lead = leadEarth();
@@ -100,9 +85,7 @@ export function drawEventLabels(visible) {
     const y = eventY(event);
     const half = halfHeight(event);
     if (event === state.selected) {
-      const left = keepIn(x + 22, measure(event.film, 21));
-      drawLabel(event.film, left, y + half + 24, { color: WHITE_HOT, size: 21, force: true });
-      drawLabel(event.title, left, y + half + 43, { color: '#ffc27a', size: 18, force: true });
+      drawSelectedLabel(event, half);
       continue;
     }
     if (state.detail < 0.5) continue;
@@ -111,25 +94,6 @@ export function drawEventLabels(visible) {
     if (!drawLabel(event.film, x + 14, y + half + 24, { color: '#ffb868', size: 18 }))
       drawLabel(event.film, x + 14, y - half - 14, { color: '#ffb868', size: 18 });
   }
-}
-
-// "46 of 60 lines turn to dust"
-export function drawSnapCaption() {
-  const { selected } = state;
-  if (!CLIMAX[selected.id] || state.detail <= 0.5 || state.following) return;
-  if (setPieceProgress() != null && state.animation.progress <= CLIMAX[selected.id]) return;
-  const text =
-    selected.id === KEY.snap
-      ? `${dustCount} of ${presentCount} lines turn to dust`
-      : `${dustCount} lines come back`;
-  const width = measure(text, 21);
-  const y = eventY(selected) - selected.spread * 4.5 * state.detail * state.laneScale - 20;
-  drawLabel(
-    text,
-    keepIn(xAt(selected.at) - width / 2, width),
-    Math.max(state.railHeight + 44, y),
-    { color: WHITE_HOT, size: 21, force: true },
-  );
 }
 
 export function drawBlipLabel() {

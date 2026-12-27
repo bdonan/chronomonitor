@@ -5,24 +5,37 @@ import { KEY } from '../model/key-events.js';
 import { mapCharacters } from '../model/timeline.js';
 import { options } from '../options.js';
 import { state } from '../state.js';
-import { smooth } from '../util.js';
-import { CLIMAX, dustAmount, returnAt, returnDarkness, snapAt } from './animation.js';
+import { mix, noise, smooth } from '../util.js';
+import {
+  END_DELAY,
+  dustSeconds,
+  framesSinceEnd,
+  isEndPlaying,
+  returnAt,
+  returnDarkness,
+  snapAt,
+  snapShake,
+} from './animation.js';
 import { mapHeight, unitsAtX, xAt } from './camera.js';
 import { PIXEL, effectsCtx, trailCanvas, trailCtx } from './canvas.js';
 import { isLit, leadEarth, lineAlpha } from './emphasis.js';
+import { visibleEnds } from './line-ends.js';
 import { lineY } from './lines.js';
 import { drawMap } from './map.js';
 import { updateNexusGraph } from './nexus-graph.js';
-import { NEXUS_RED, WHITE_HOT } from './colors.js';
+import { NEXUS_RED, REDLINE_RED, WHITE_HOT, rgb } from './colors.js';
 
 export const systemCalm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 const FRAME_TIME = 66; // about 15 frames a second is enough, and saves battery
+const HIT_FRAME_TIME = 30; // twice that while something big plays
+const HOT = rgb(WHITE_HOT);
 let lastFrame = 0;
 
 export function runEffects(now) {
   if (!options.calm) state.liveFrame = requestAnimationFrame(runEffects);
-  if (now - lastFrame < FRAME_TIME && !options.calm) return;
+  const frameTime = state.animation || isEndPlaying() ? HIT_FRAME_TIME : FRAME_TIME;
+  if (now - lastFrame < frameTime && !options.calm) return;
   lastFrame = now;
   if (state.width && !document.hidden) drawEffects(now);
 }
@@ -48,6 +61,7 @@ function drawEffects(now) {
   effectsCtx.beginPath();
   effectsCtx.rect(0, state.railHeight, state.width, mapHeight());
   effectsCtx.clip();
+  effectsCtx.translate(0, snapShake());
   if (!options.calm) {
     if (!state.animation) drawLights(now / 1000);
     drawDust();
@@ -120,32 +134,50 @@ function drawLight(character, x, zoomedOut) {
   }
 }
 
-// ----- the snap: specks drift off every line that vanishes
+// ----- the snap: every line that vanishes breaks into hard squares
+const DUST_GAP = 4; // pixels of line for each speck
+
 function drawDust() {
-  const { animation } = state;
-  if (animation?.id !== KEY.snap || animation.progress <= CLIMAX[KEY.snap]) return;
+  if (state.animation?.id !== KEY.snap) return;
   const left = Math.max(0, xAt(snapAt));
   const right = Math.min(state.width, xAt(returnAt));
   for (const character of mapCharacters) {
     if (!character.blipped) continue;
     if (state.following && !state.followed.has(character.id)) continue;
-    const amount = dustAmount(character);
-    if (amount <= 0 || amount >= 1) continue;
-    effectsCtx.fillStyle = character.color;
-    for (let i = 0; i < 16; i++) {
-      const x = left + (right - left) * ((i * 0.618 + character.phase) % 1);
-      const lightness = (i * 0.383 + character.phase * 3) % 1;
-      const size = lightness > 0.6 ? PIXEL * 2 : PIXEL;
-      effectsCtx.globalAlpha = (1 - amount) * (0.5 + lightness * 0.5);
-      effectsCtx.fillRect(
-        x + amount * (20 + lightness * 70),
-        lineY(character, unitsAtX(x)) - amount * (8 + lightness * 42),
-        size,
-        size,
-      );
+    const seconds = dustSeconds(character);
+    if (seconds <= 0) continue;
+    const color = rgb(character.color);
+    const count = Math.ceil((right - left) / DUST_GAP);
+    for (let i = 0; i < count; i++) {
+      const seed = character.phase * 50 + i;
+      const age = seconds - noise(seed, 1) * 0.7;
+      const life = 0.4 + noise(seed, 2) * 0.5;
+      const level = dustLevel(1 - age / life);
+      if (age <= 0 || !level) continue;
+      drawSpeck(character, left + noise(seed, 3) * (right - left), { seed, age, level, color });
     }
   }
   effectsCtx.globalAlpha = 1;
+}
+
+// dims in three steps, then switches off
+const dustLevel = (left) => {
+  if (left > 0.62) return 1;
+  if (left > 0.36) return 0.62;
+  return left > 0.16 ? 0.32 : 0;
+};
+
+// thrown clear of the line, then slowing down. White-hot at first, then the line's color
+function drawSpeck(character, x, { seed, age, level, color }) {
+  const size = state.linePixel * (noise(seed, 4) > 0.8 ? 2 : 1);
+  const thrown = 1 - Math.exp(-age * 4);
+  const away = x + thrown * (6 + noise(seed, 5) * 46);
+  const up = thrown * (noise(seed, 6) * 44 - 8);
+  const snapTo = (value) => Math.round(value / size) * size;
+  const heat = Math.exp(-age * 6);
+  effectsCtx.globalAlpha = level;
+  effectsCtx.fillStyle = `rgb(${color.map((channel, i) => Math.round(mix(channel, HOT[i], heat)))})`;
+  effectsCtx.fillRect(snapTo(away), snapTo(lineY(character, unitsAtX(x)) - up), size, size);
 }
 
 // ----- four corners that close in on the open event
@@ -156,7 +188,7 @@ function drawFocus(now) {
   const sinceFlare = flare?.event === selected ? now - flare.start : Infinity;
   effectsCtx.fillStyle = selected.nexus ? NEXUS_RED : WHITE_HOT;
   drawCorners(node, cornerDistance(now, sinceFlare));
-  if (flare?.graph && !options.calm) drawCross(node, sinceFlare / 1000);
+  drawHits(node, now);
 }
 
 // they start far out, then blink gently in place
@@ -176,12 +208,31 @@ function drawCorners(node, distance) {
     }
 }
 
-// a nexus event also sends out a cross, for half a second
-function drawCross(node, seconds) {
-  if (seconds <= 0 || seconds >= 0.5) return;
-  const reach = Math.floor(seconds * 14) * 22;
-  effectsCtx.globalAlpha = 0.5 - seconds;
-  effectsCtx.fillRect(node.x - reach, node.y - PIXEL, reach * 2, PIXEL * 2);
-  effectsCtx.fillRect(node.x - PIXEL, node.y - reach, PIXEL * 2, reach * 2);
+// ----- a ring marks a hit: a nexus event, or the end of someone's line
+const RING_SECONDS = 0.5;
+
+function drawHits(node, now) {
+  const { selected, flare } = state;
+  if (options.calm || flare?.event !== selected) return;
+  const ended = visibleEnds().filter(({ character }) => framesSinceEnd(character) < Infinity);
+  if (ended.length) {
+    // several at once still make one ring
+    const middle = (axis) => ended.reduce((sum, end) => sum + end[axis], 0) / ended.length;
+    effectsCtx.strokeStyle = REDLINE_RED;
+    drawRing(middle('x'), middle('y'), (now - flare.start - END_DELAY) / 1000);
+  } else if (flare.graph) {
+    effectsCtx.strokeStyle = selected.nexus ? REDLINE_RED : WHITE_HOT;
+    drawRing(node.x, node.y, (now - flare.start) / 1000);
+  }
+}
+
+function drawRing(x, y, seconds) {
+  if (seconds < 0 || seconds >= RING_SECONDS) return;
+  const left = 1 - seconds / RING_SECONDS;
+  effectsCtx.globalAlpha = left ** 1.5;
+  effectsCtx.lineWidth = PIXEL * 2;
+  effectsCtx.beginPath();
+  effectsCtx.arc(x, y, 14 + 62 * (1 - left ** 3), 0, Math.PI * 2);
+  effectsCtx.stroke();
   effectsCtx.globalAlpha = 1;
 }
