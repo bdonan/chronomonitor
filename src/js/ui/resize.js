@@ -6,7 +6,6 @@ import {
   baseScale,
   detailFor,
   homeView,
-  isLandscapePhone,
   measureView,
   panTo,
   sideShift,
@@ -52,14 +51,14 @@ function fit() {
 function resizeCanvases() {
   state.width = canvas.clientWidth;
   state.height = canvas.clientHeight;
-  measureView();
   const ratio = Math.min(devicePixelRatio || 1, 2);
   canvas.width = state.width * ratio;
   canvas.height = state.height * ratio;
-  const phone = isLandscapePhone();
+  const phone = matchMedia('(max-height:520px) and (min-width:600px)').matches;
   state.railHeight = phone ? 34 : 44;
   state.rulerHeight = phone ? 32 : 38;
   state.laneScale = phone ? 0.74 : 1;
+  measureView();
   // lines are drawn small and scaled up, which gives them their chunky pixels
   state.linePixel = state.width < 900 ? 1.5 : 2;
   state.lineWidthPx = Math.ceil(state.width / state.linePixel);

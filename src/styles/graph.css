@@ -12,7 +12,8 @@
 }
 
 .graph--card {
-  width: min(100%, 326px);
+  width: 100%;
+  max-width: 368px; /* as wide as it gets on a desktop */
   height: auto;
   margin: 4px 0 12px;
 }

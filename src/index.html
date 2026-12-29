@@ -39,7 +39,10 @@
   <body>
     <!-- Header: the title is for screen readers and search engines, the map speaks for itself -->
     <header>
-      <h1 class="visually-hidden">Chronomonitor: Marvel character timelines</h1>
+      <h1 class="wordmark">
+        Chronomonitor
+        <span class="visually-hidden">: Marvel character timelines</span>
+      </h1>
     </header>
 
     <!-- Earths: the keys are added by src/js/ui/earth-tabs.js -->
@@ -255,7 +258,7 @@
       <div class="panel__tabs">
         <button type="button" class="key key--tab" data-tab="events">Events</button>
         <button type="button" class="key key--tab" data-tab="cast">Cast</button>
-        <button type="button" class="key key--close" data-tab="" aria-label="Close">×</button>
+        <button type="button" class="key" data-tab="" aria-label="Close">×</button>
       </div>
       <div class="panel__search">
         <input
@@ -278,7 +281,7 @@
       <div class="panel__tabs">
         <button type="button" class="key key--tab" data-tab="events">Events</button>
         <button type="button" class="key key--tab" data-tab="cast">Cast</button>
-        <button type="button" class="key key--close" data-tab="" aria-label="Close">×</button>
+        <button type="button" class="key" data-tab="" aria-label="Close">×</button>
       </div>
       <div class="panel__search">
         <input
@@ -353,7 +356,7 @@
         <button
           type="button"
           id="back"
-          class="key key--labelled"
+          class="key key--labelled key--back"
           aria-label="Back to where you were"
           hidden
         >
@@ -419,30 +422,30 @@
           </button>
         </div>
         <div class="event-bar">
-          <span id="character-color" class="event-bar__color" hidden></span>
-          <div>
+          <div class="event-bar__text">
             <h2 id="film-title" class="event-bar__film"></h2>
             <p id="bar-event-title" class="event-bar__title"></p>
             <div class="event-bar__details">
+              <span id="character-color" class="event-bar__color" hidden></span>
               <span id="event-position"></span>
               <span id="character-status" class="status" hidden></span>
             </div>
           </div>
-          <div class="key-group">
+          <div class="key-group event-bar__steps">
             <button type="button" id="previous-event" class="key" aria-label="Previous event">
               ◀
             </button>
             <button type="button" id="next-event" class="key" aria-label="Next event">▶</button>
-            <button
-              type="button"
-              id="card-button"
-              class="key key--word"
-              aria-expanded="false"
-              aria-controls="event-card"
-            >
-              Info
-            </button>
           </div>
+          <button
+            type="button"
+            id="card-button"
+            class="key event-bar__info"
+            aria-expanded="false"
+            aria-controls="event-card"
+          >
+            Info
+          </button>
         </div>
       </section>
     </section>

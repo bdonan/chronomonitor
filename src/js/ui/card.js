@@ -16,7 +16,6 @@ import { showHint } from './hint.js';
 
 export function openCard(open) {
   if (open && !byId('event-panel').hidden) openEventList(false);
-  byId('controls').classList.toggle('controls--card-open', open);
   byId('event-card').hidden = !open;
   byId('card-button').setAttribute('aria-pressed', open);
   byId('card-button').setAttribute('aria-expanded', open);
@@ -30,9 +29,16 @@ export function initCard() {
     const open = byId('event-card').hidden;
     state.cardClosed = !open;
     openCard(open);
+    chooseSide();
     keepEventInView();
     requestDraw();
   };
+}
+
+// on a big screen the card takes the half its event isn't in
+export function chooseSide(at = state.selected.at) {
+  const left = !state.selected.tva && xAt(at) > state.width / 2 + 40;
+  byId('event-card').classList.toggle('event-card--left', left);
 }
 
 // the card covers part of the map on a phone, so shift the open event clear of it

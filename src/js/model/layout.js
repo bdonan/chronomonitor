@@ -21,6 +21,30 @@ export let battleworld = -1; // index of Battleworld, or -1 while it's hidden
 export let mergeFrom = 0; // Battleworld's band opens between these two
 export let mergeTo = 0;
 
+// How full an Earth is at any moment, from 0 to 1, so its strands can spread as people arrive
+const STEP = 0.5;
+const SOFTEN = 8; // steps on each side, so the edges swell instead of jumping
+function measureCrowd(earth) {
+  const first = unitsAt(1938);
+  const count = Math.ceil((unitsAt(2031) - first) / STEP) + 1;
+  const present = Array.from({ length: count }, (empty, i) => {
+    const at = first + i * STEP;
+    return earth.characters.filter(({ from, to }) => from <= at && to >= at).length;
+  });
+  const most = Math.max(1, ...present);
+  earth.crowd = present.map((here, i) => {
+    const near = present.slice(Math.max(0, i - SOFTEN), i + SOFTEN + 1);
+    return Math.sqrt(near.reduce((a, b) => a + b, 0) / near.length / most);
+  });
+  earth.crowdFrom = first;
+}
+
+export function crowdAt({ crowd, crowdFrom }, at) {
+  const place = Math.max(0, Math.min(crowd.length - 1.001, (at - crowdFrom) / STEP));
+  const i = Math.floor(place);
+  return crowd[i] + (crowd[i + 1] - crowd[i]) * (place - i);
+}
+
 export function buildLayout() {
   mainEarth = earthIndexOf('616');
   battleworld = earthIndexOf('battleworld');
@@ -31,6 +55,7 @@ export function buildLayout() {
     earth.characters = mapCharacters.filter(
       (character) => character.earth === earth.id && !character.stone,
     );
+    measureCrowd(earth);
     const lanes = shareLanes(earth.characters);
     earth.characters.forEach((character) => {
       character.earthIndex = index;

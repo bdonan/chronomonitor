@@ -41,6 +41,7 @@ export function showEvent(event, go = false) {
   fillBar(event);
   syncTabs(event);
   if (go) {
+    byId('event-card').classList.remove('event-card--left');
     playAnimation(event, trip);
     moveTo(event, trip);
   }

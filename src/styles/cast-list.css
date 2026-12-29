@@ -1,53 +1,54 @@
 /* The Cast tab */
 .cast-list {
-  padding: 0 9px 12px;
+  padding: 0 16px 16px;
 }
 
 .cast-list__title {
-  margin: 12px 0 7px;
+  margin: 24px 0 8px;
   color: var(--cream);
   font-size: 20px;
   font-weight: 400;
 }
 
 .cast-list__group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
 }
 
 .cast-key {
   display: flex;
   gap: 8px;
   align-items: center;
-  height: var(--key-size);
-  padding: 0 10px;
-  border: 2px solid var(--edge);
-  border-radius: 2px;
-  background: var(--well);
+  min-height: var(--key-size);
+  padding: 4px 8px 4px 0;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  background: none;
+  text-align: left;
   color: var(--amber);
   font-size: 20px;
   line-height: 1;
 
   &:hover {
-    border-color: var(--orange);
     background: var(--hover);
   }
 
   &[aria-pressed='true'] {
-    border-color: var(--orange);
+    padding-left: 8px;
     background: var(--orange);
     color: var(--on-orange);
   }
 }
 
 .cast-key__color {
-  width: 8px;
-  height: 22px;
-  outline: 1px solid var(--on-orange);
+  flex: none;
+  width: 12px;
+  height: 12px;
 }
 
 .cast-key__count {
+  margin-left: auto;
   font-size: 16px;
   opacity: 0.8;
 }
@@ -57,8 +58,8 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 8px;
   align-items: center;
-  padding: 8px 9px 9px;
-  border-top: 2px solid var(--frame);
+  padding: 12px 16px;
+  border-top: 1px solid var(--edge-strong);
 
   @media (height <= 520px) and (width >= 600px) {
     grid-template-columns: minmax(0, 1fr) auto auto;
@@ -86,7 +87,7 @@
 .key--scope {
   flex: 1;
   padding: 0 4px;
-  font-size: 19px;
+  font-size: 20px;
 
   @media (height <= 520px) and (width >= 600px) {
     flex: none;

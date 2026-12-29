@@ -3,10 +3,9 @@
   height: var(--key-size);
   padding: 0 10px;
   border: 2px solid var(--edge-strong);
-  border-radius: 2px;
   background: var(--well);
   color: var(--cream);
-  font: 21px var(--screen-font);
+  font: 20px var(--screen-font);
 
   &::placeholder {
     color: #c08a52;
@@ -20,14 +19,13 @@
   height: 24px;
   margin: 0;
   border: 2px solid var(--edge-strong);
-  border-radius: 2px;
-  background: linear-gradient(#d8bd8a, #b8965c) 2px 2px / 18px 16px no-repeat var(--well);
+  background: linear-gradient(#d8bd8a, #d8bd8a) 2px 2px / 18px 16px no-repeat var(--well);
   cursor: pointer;
   appearance: none;
 
   &:checked {
     border-color: var(--amber);
-    background-color: var(--alert);
+    background-color: var(--orange);
     background-position: 22px 2px;
   }
 }

@@ -1,21 +1,21 @@
 /* The Find panel. Its two tabs are separate panels with the same frame */
 .panel {
   position: fixed;
-  top: 56px;
-  bottom: 136px;
-  left: calc(var(--tabs-width) + 12px);
+  top: var(--head);
+  bottom: calc(var(--ruler) + var(--dock) + 1px);
+  left: var(--tabs-width);
   z-index: 2;
   display: grid;
-  width: min(430px, calc(100vw - var(--tabs-width) - 24px));
-  border: 3px solid var(--frame);
-  border-radius: 3px;
-  background: #160a03f7;
-  box-shadow: var(--shadow);
+  width: min(432px, calc(100vw - var(--tabs-width) - 24px));
+  border-right: 3px solid var(--frame);
+  box-shadow: 12px 0 24px -12px #000c;
+  background: var(--screen);
 
   @media (width <= 900px) {
-    top: 112px;
-    right: 12px;
-    bottom: 12px;
+    top: 44px;
+    right: 0;
+    bottom: 0;
+    left: 0;
     width: auto;
   }
   @media (height <= 520px) and (width >= 600px) {
@@ -74,8 +74,8 @@
 
 .panel__tabs {
   display: flex;
-  gap: 6px;
-  padding: 9px 9px 0;
+  gap: 8px;
+  padding: 16px 16px 0;
 
   .key--tab {
     flex: 1;
@@ -83,12 +83,10 @@
 }
 
 .panel__search {
-  padding: 9px 9px 0;
+  padding: 16px;
 }
 
 .panel--cast .panel__search {
-  padding-bottom: 8px;
-
   @media (height <= 520px) and (width >= 600px) {
     padding-bottom: 9px;
   }
