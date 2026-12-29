@@ -28,6 +28,34 @@
     }
   },
   {
+    "id": "peggy-past",
+    "name": "Peggy Carter",
+    "color": "#ff8fb0",
+    "from": 1949,
+    "to": 1970.9,
+    "lane": 24,
+    "gaps": [
+      {
+        "from": 1949.9,
+        "to": 1957.6,
+        "kind": "past"
+      }
+    ],
+    "moves": [
+      {
+        "date": 1953,
+        "earth": "828"
+      }
+    ],
+    "partOf": "peggy",
+    "joinsAfter": "into-the-ice",
+    "withoutSpoilers": {
+      "to": 1949.9,
+      "gaps": [],
+      "moves": []
+    }
+  },
+  {
     "id": "steve-old",
     "name": "Steve Rogers (old)",
     "heroName": "Captain America (old)",

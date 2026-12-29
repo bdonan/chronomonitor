@@ -4,7 +4,7 @@
     "film": "Avengers: Doomsday",
     "title": "Steve and Peggy move Earths",
     "date": 1958.4,
-    "cast": ["steve-past", "doom"],
+    "cast": ["steve-past", "peggy-past", "doom"],
     "text": "Loki interrupts the dance with the TVA right behind him. He opens a door to Earth-828, a world with no Steve or Peggy of its own, and they step out in the late 1950s. Their arrival sets off an accident that kills Doom’s wife and son.",
     "major": true,
     "nexus": {
@@ -20,7 +20,7 @@
         "arrivesHere": true
       }
     ],
-    "linksShownFor": ["steve"],
+    "linksShownFor": ["steve", "peggy"],
     "journey": "steve",
     "doomsday": true
   },
