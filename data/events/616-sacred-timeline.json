@@ -28,7 +28,7 @@
     "film": "Avengers: Endgame",
     "title": "The dance with Peggy",
     "date": 1949.3,
-    "cast": ["steve-past"],
+    "cast": ["steve-past", "peggy-past"],
     "text": "With the stones returned, Steve goes back to Peggy and they finally get their dance. He stays, and that starts a branch. The film gives no year, but 1949 is the usual reading.",
     "nexus": {
       "kind": "branch",

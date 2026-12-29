@@ -81,8 +81,12 @@ export const nameTime = (event) => {
 };
 
 // Some people have more than one line, like Steve after he goes back in time. The extra
-// lines say who they are "partOf", and following that person includes them.
-export const ownerId = (id) => characterById[id]?.partOf || id;
+// lines say who they are "partOf", and following that person includes them. "Major events
+// only" can hide that person, and then the extra line is followed by itself.
+export const ownerId = (id) => {
+  const owner = characterById[id]?.partOf;
+  return characterById[owner] ? owner : id;
+};
 const partsOf = (character) => characters.filter((other) => other.partOf === character.id);
 const partAt = (character, event) =>
   partsOf(character).find((part) => event.everyone.includes(part.id));
