@@ -30,7 +30,7 @@ const COLORS = {
   other: { line: '#e0a058', branch: '#e8b06a' },
 };
 
-export const redlineGap = (index) => rowHeight(index) * (index === mainEarth ? 0.42 : 0.36);
+export const redlineGap = (index) => rowHeight(index) * 0.46;
 
 export function drawEarthLines() {
   const alpha = 1 - smooth(state.detail / 0.55);
@@ -133,7 +133,7 @@ function drawBranch(line, event, x, growth) {
   const up = (shape + (noise(shape, 9) < 0.25 ? 1 : 0)) % 2 === 0;
   drawTwig(x, line.y(x), {
     direction: up ? -1 : 1,
-    length: (redlineGap(index) * 1.4 * growth) / 0.62,
+    length: (redlineGap(index) * 1.25 * growth) / 0.62,
     seed: shape + index * 50 + 3,
     rootColor: colorsFor(line).branch || COLORS.other.branch,
     tipColor: REDLINE_RED,

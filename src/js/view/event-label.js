@@ -1,11 +1,20 @@
 // The open event's name on the map. It goes wherever it covers the fewest lines.
 import { KEY } from '../model/key-events.js';
+import { mainEarth } from '../model/layout.js';
 import { mapCharacters } from '../model/timeline.js';
 import { state } from '../state.js';
 import { CLIMAX, dustCount, presentCount, setPieceProgress } from './animation.js';
-import { coveredBelow, mapBottom, unitsAtX, xAt } from './camera.js';
+import {
+  coveredBelow,
+  isLandscapePhone,
+  isNarrow,
+  mapBottom,
+  unitsAtX,
+  xAt,
+} from './camera.js';
 import { WHITE_HOT } from './colors.js';
 import { ctx } from './canvas.js';
+import { redlineGap } from './earth-lines.js';
 import { isLit } from './emphasis.js';
 import { endLabel, visibleEnds } from './line-ends.js';
 import { eventY, lineY } from './lines.js';
@@ -34,11 +43,11 @@ export function drawSelectedLabel(event, half) {
   const x = xAt(event.at);
   const y = eventY(event);
   const rows = [
-    { text: event.film, color: WHITE_HOT, size: 21 },
-    { text: event.title, color: '#ffc27a', size: 18 },
+    { text: event.film, color: WHITE_HOT, size: 20 },
+    { text: event.title, color: '#ffc27a', size: 16 },
   ];
   const caption = captionFor(event);
-  if (caption) rows.push({ text: caption, color: WHITE_HOT, size: 18 });
+  if (caption) rows.push({ text: caption, color: WHITE_HOT, size: 16 });
   const width = Math.max(...rows.map(({ text, size }) => measure(text, size)));
 
   const place = placeFor(event, { x, y, half, width, height: rows.length * ROW + 4 });
@@ -54,8 +63,13 @@ export function drawSelectedLabel(event, half) {
 function placeFor(event, box) {
   // zoomed out there is one thick line, and the usual place is clear of it
   if (state.detail < 0.5) {
+    // the bar says it already on a phone, where there's no room to say it twice
+    if (isNarrow() || isLandscapePhone()) return null;
     const room = state.width - 6 - box.width - box.x;
-    return { dx: Math.max(6 - box.x, Math.min(22, room)), dy: box.half + 8 };
+    return {
+      dx: Math.max(6 - box.x, Math.min(12, room)),
+      dy: event.earthIndex === mainEarth ? 6 - redlineGap(mainEarth) : box.half + 8,
+    };
   }
   const old = spot?.event === event ? spot : null;
   // while the map flies to a new event, wait until it lands

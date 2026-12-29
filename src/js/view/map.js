@@ -2,6 +2,7 @@
 // matters: later steps are drawn on top.
 import { KEY } from '../model/key-events.js';
 import { mainEarth } from '../model/layout.js';
+import { byId } from '../ui/dom.js';
 import { options } from '../options.js';
 import { state } from '../state.js';
 import { clamp, mix, smooth } from '../util.js';
@@ -17,13 +18,13 @@ import {
   snapAt,
   snapShake,
 } from './animation.js';
-import { mapCharacters } from '../model/timeline.js';
-import { clampView, earthEdges, mapHeight, mergeEnd, unitsAtX, xAt } from './camera.js';
+import { earths, mapCharacters } from '../model/timeline.js';
+import { clampView, earthEdges, mapHeight, mergeEnd, rowTop, unitsAtX, xAt } from './camera.js';
 import { PIXEL, ctx, trailCtx } from './canvas.js';
 import { drawDateGrid, drawDateRuler, visibleDates } from './date-ruler.js';
 import { drawEarthLines } from './earth-lines.js';
 import { requestDraw } from './effects.js';
-import { isLit, lineAlpha, lineColor } from './emphasis.js';
+import { isLit, leadEarth, lineAlpha, lineColor } from './emphasis.js';
 import { drawEvents, eventsOnScreen } from './events.js';
 import {
   drawBlipLabel,
@@ -60,6 +61,7 @@ export function drawMap() {
   mapCharacters.forEach(findDetours);
   const alphas = new Map(mapCharacters.map((character) => [character, lineAlpha(character)]));
   drawCharacterLines(alphas);
+  drawRowLines();
   drawEarthLines();
   shadeBattleworld();
   drawLinks();
@@ -109,6 +111,18 @@ function advanceAnimation(now) {
   animation.progress = Math.max(0, animation.progress);
   clearTimeout(state.animTimer);
   state.animTimer = setTimeout(requestDraw, clamp(state.drawCost * 1.5, 16, 90));
+}
+
+// one thin rule between Earths, carried on from the keys on the left
+function drawRowLines() {
+  byId('earth-tabs').classList.toggle('earth-tabs--away', state.detail > 0.25);
+  if (state.detail > 0.5) return;
+  ctx.fillStyle = '#6b4420';
+  ctx.globalAlpha = (1 - state.detail * 2) * 0.4;
+  for (let i = 1; i < earths.length; i++)
+    if (i !== leadEarth() && i !== leadEarth() + 1)
+      ctx.fillRect(0, Math.round(rowTop(i)), state.width, 1);
+  ctx.globalAlpha = 1;
 }
 
 function clearFrame() {

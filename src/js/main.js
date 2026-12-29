@@ -8,7 +8,7 @@ import { resetState, state } from './state.js';
 import { initCard } from './ui/card.js';
 import { initCastList } from './ui/cast-list.js';
 import { byId } from './ui/dom.js';
-import { initEarthTabs, scrollToOpenTab } from './ui/earth-tabs.js';
+import { initEarthTabs } from './ui/earth-tabs.js';
 import { initEventList } from './ui/event-list.js';
 import { initFinder } from './ui/finder.js';
 import { setFollowed } from './ui/following.js';
@@ -80,7 +80,6 @@ function start({ spoilers = false, majorOnly = false, restored = null } = {}) {
 
   document.fonts?.load('18px VT323').then(() => {
     requestDraw();
-    scrollToOpenTab('instant');
   });
   if (restored?.followed?.length) setFollowed(restored.followed);
   showEvent(eventById[KEY.newYork]);

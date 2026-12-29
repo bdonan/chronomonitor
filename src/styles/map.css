@@ -10,12 +10,13 @@
     inset: 0;
     background:
       repeating-linear-gradient(#0000 0 2px, #00000026 2px 3px),
-      radial-gradient(ellipse 72% 76% at center, #0000 66%, #00000085);
+      radial-gradient(ellipse 72% 76% at center, #0000 66%, #00000085) 0 var(--head) / 100%
+        calc(100% - var(--head) - var(--ruler)) no-repeat;
     pointer-events: none;
   }
 
   @media (width <= 900px) {
-    top: 60px;
+    top: 44px;
   }
   @media (height <= 520px) and (width >= 600px) {
     top: 0;
@@ -45,6 +46,7 @@
   width: 250px;
   padding: 6px;
   border: 3px solid var(--orange);
+  border-radius: 3px;
   background: var(--screen);
   box-shadow: var(--shadow-small);
 }

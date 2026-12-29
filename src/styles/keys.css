@@ -4,16 +4,17 @@
   place-items: center;
   min-width: var(--key-size);
   height: var(--key-size);
-  padding: 0 10px;
+  padding: 0 12px;
   border: 2px solid var(--orange);
   border-radius: 2px;
   background: var(--screen);
   color: var(--glow);
-  font-size: 26px;
+  font-size: 20px;
   line-height: 1;
 
   &:hover {
     background: var(--hover);
+    color: var(--white-hot);
   }
 
   &:active,
@@ -28,30 +29,17 @@
   color: var(--on-orange);
 
   &:hover {
-    background: var(--orange);
+    background: var(--glow);
+    color: var(--on-orange);
   }
-}
-
-/* sizes, by what's written on them */
-.key--word {
-  font-size: 22px;
-}
-
-.key--tab {
-  font-size: 21px;
 }
 
 .key--small {
   padding: 0 4px;
-  font-size: 19px;
 }
 
 .key--symbol {
-  font-size: 38px;
-}
-
-.key--close {
-  font-size: 28px;
+  font-size: 24px;
 }
 
 /* pinching does the same on a phone */
@@ -61,10 +49,9 @@
   }
 }
 
-/* an icon that also gets its name when there's room */
 .key__label {
   display: none;
-  font-size: 21px;
+  font-size: 20px;
 }
 
 @media (width >= 1240px) and (height >= 521px) {
@@ -81,7 +68,7 @@
 
 .key-group {
   display: flex;
-  gap: 6px;
+  gap: 8px;
 }
 
 .icon {
@@ -89,5 +76,5 @@
   width: 20px;
   fill: none;
   stroke: currentcolor;
-  stroke-width: 2.6;
+  stroke-width: 2;
 }

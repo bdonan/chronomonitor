@@ -2,12 +2,12 @@
   position: fixed;
   top: 0;
   right: 0;
-  width: 62px;
+  width: 72px;
   height: var(--key-size);
   border: 0;
   background: none;
   color: var(--amber);
-  font-size: 21px;
+  font-size: 20px;
 
   &:hover,
   &[aria-expanded='true'] {
@@ -15,7 +15,8 @@
   }
 
   @media (width <= 900px) {
-    top: 60px;
+    top: 0;
+    z-index: 2;
   }
   @media (height <= 520px) and (width >= 600px) {
     top: 0;
@@ -25,24 +26,26 @@
 
 .menu {
   position: fixed;
-  top: 52px;
-  right: 10px;
+  top: var(--head);
+  right: 0;
   z-index: 3;
-  width: min(350px, calc(100vw - 20px));
-  max-height: calc(100% - 60px);
-  padding: 4px 14px 14px;
+  width: min(368px, 100vw);
+  max-height: calc(100% - var(--head) - var(--dock) - var(--ruler));
+  padding: 4px 16px 16px;
   border: 3px solid var(--frame);
-  border-radius: 3px;
+  border-width: 0 0 3px 3px;
+  box-shadow: var(--shadow);
   overflow: auto;
   background: var(--screen);
-  box-shadow: var(--shadow);
 
   @media (width <= 900px) {
-    top: 112px;
-    max-height: calc(100% - 122px);
+    top: 44px;
+    width: 100%;
+    max-height: calc(100% - 44px);
   }
   @media (height <= 520px) and (width >= 600px) {
-    top: 40px;
+    top: var(--head);
+    width: 368px;
     max-height: calc(100% - 50px);
   }
 }
@@ -52,9 +55,9 @@
   align-items: center;
   justify-content: space-between;
   min-height: 46px;
-  border-bottom: 2px solid var(--hover);
+  border-bottom: 1px solid var(--hover);
   color: var(--amber);
-  font-size: 21px;
+  font-size: 20px;
   cursor: pointer;
 }
 
@@ -62,7 +65,7 @@
   display: block;
   margin-top: 10px;
   color: #d3a870;
-  font: 13px/1.4 var(--paper-font);
+  font: 16px/1.4 var(--paper-font);
 }
 
 .menu__link {
@@ -76,7 +79,7 @@
   gap: 8px;
   margin-top: 10px;
   padding: 10px 10px 14px;
-  border: 2px solid var(--red);
+  border: 1px solid var(--red);
   background: #33100a;
 }
 
@@ -84,6 +87,6 @@
   grid-column: 1 / -1;
   margin: 0 0 2px;
   color: var(--cream);
-  font-size: 19px;
+  font-size: 20px;
   line-height: 1.3;
 }

@@ -1,134 +1,176 @@
-/* One key for each Earth: a column on the left, or a row along the top of a phone */
+/* The name of the page */
+.wordmark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: var(--tabs-width);
+  height: var(--head);
+  margin: 0;
+  padding-left: 16px;
+  border-bottom: 2px solid var(--orange);
+  background: var(--screen);
+  color: var(--cream);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: var(--head);
+
+  @media (width <= 900px) {
+    width: 100%;
+    border-color: var(--hairline);
+  }
+  @media (height <= 520px) and (width >= 600px) {
+    width: var(--tabs-width);
+    padding-left: 12px;
+    font-size: 20px;
+  }
+}
+
+/* One key for each Earth, as the heading of its row on the map. camera.js places them */
 .earth-tabs {
   position: fixed;
   inset: 0 auto 0 0;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
   width: var(--tabs-width);
-  padding: 6px 8px 10px 6px;
-  border-right: 2px solid var(--frame);
   background: var(--screen);
+  border-right: 2px solid var(--frame);
 
   @media (width <= 900px) {
-    inset: 0 0 auto;
-    flex-direction: row;
-    width: auto;
-    height: 60px;
-    padding: 7px 8px;
+    inset: 44px auto auto 0;
+    width: 0;
     border: 0;
-    border-bottom: 2px solid var(--frame);
-    overflow-x: auto;
-    scrollbar-width: none;
   }
   @media (height <= 520px) and (width >= 600px) {
     inset: 0 auto 0 0;
-    flex-direction: column;
-    gap: 4px;
     width: var(--tabs-width);
-    height: auto;
-    padding: 4px;
-    border-right: 2px solid var(--frame);
-    border-bottom: 0;
-    overflow: hidden;
+    border-right: 1px solid var(--hairline);
   }
 }
 
 .earth-tab {
-  position: relative;
-  flex: 1 1 0;
-  min-height: 0;
-  max-height: 74px;
-  padding: 0 12px 0 18px;
-  border: 2px solid var(--edge-strong);
-  border-radius: 2px;
-  overflow: hidden;
-  background: var(--well);
+  position: absolute;
+  left: 0;
+  width: 100%;
+  padding: 0 12px 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: none;
   color: var(--amber);
   font-size: 20px;
-  line-height: 0.95;
+  line-height: 20px;
   text-align: left;
   white-space: nowrap;
 
-  /* the small light on the left */
-  &::before {
-    content: '';
-    position: absolute;
-    top: calc(50% - 8px);
-    left: 7px;
-    width: 5px;
-    height: 16px;
-    background: var(--tab-led, var(--frame));
-    opacity: 0.72;
-  }
-
   &:hover {
-    border-color: var(--orange);
-    background: var(--hover);
+    background-color: var(--hover);
   }
 
   @media (width <= 900px) {
-    flex: 0 0 auto;
-    max-height: none;
-    padding-right: 12px;
+    display: flex;
+    gap: 8px;
+    align-items: start;
+    width: max-content;
+    padding: 4px 8px 0 16px;
+    border: 0;
+    background: linear-gradient(#140a04e6, #140a04e6) 12px 3px / calc(100% - 12px) 22px
+      no-repeat;
   }
   @media (height <= 520px) and (width >= 600px) {
-    flex: 1 1 0;
-    padding: 0 10px 0 13px;
+    display: block;
+    width: 100%;
+    padding: 0 8px 0 12px;
+    border-bottom: 1px solid var(--hairline);
     font-size: 16px;
-
-    &::before {
-      left: 5px;
-    }
   }
 }
 
 .earth-tab__subtitle {
   display: block;
-  margin-top: 3px;
+  margin-top: 4px;
   color: #cf9f62;
   font-size: 16px;
+  line-height: 16px;
+
+  @media (height <= 520px) and (width >= 600px) {
+    display: none;
+  }
+}
+
+.earth-tab--short {
+  font-size: 16px;
+  line-height: 16px;
 
   @media (width <= 900px) {
-    margin-top: 1px;
-    font-size: 14px;
+    padding-top: 1px;
   }
-  @media (height <= 520px) and (width >= 600px) {
+
+  .earth-tab__subtitle {
     margin-top: 0;
-    font-size: 13px;
   }
 }
 
 .earth-tab--erased {
-  border-color: var(--ink-red);
-
-  &::before {
-    background: var(--red);
-    opacity: 1;
-  }
-}
-
-.earth-tab--battleworld {
-  border-color: #2f8a58;
-
-  &::before {
-    background: #3dff95;
-    opacity: 1;
-  }
+  color: #ff7d5e;
 }
 
 .earth-tab[aria-pressed='true'] {
-  border-color: var(--orange);
-  background: var(--orange);
-  color: var(--on-orange);
+  border-color: transparent;
+  background: linear-gradient(90deg, #4a2408, #2b1608);
+  box-shadow: inset 0 0 0 2px var(--orange);
+  color: var(--white-hot);
 
+  /* the small light on the left */
   &::before {
-    background: var(--on-orange);
-    opacity: 1;
+    content: '';
+    position: absolute;
+    top: calc(50% - 10px);
+    left: 6px;
+    width: 5px;
+    height: 20px;
+    background: var(--orange);
+    box-shadow: 0 0 8px var(--orange);
+
+    @media (width <= 900px) {
+      display: none;
+    }
+    @media (height <= 520px) and (width >= 600px) {
+      top: calc(50% - 7px);
+      left: 5px;
+      display: block;
+      width: 4px;
+      height: 14px;
+    }
   }
 
-  .earth-tab__subtitle {
-    color: var(--on-orange-soft);
+  @media (width <= 900px) {
+    background: linear-gradient(#140a04e6, #140a04e6) 12px 3px / calc(100% - 12px) 22px
+      no-repeat;
+    box-shadow: none;
+
+    .earth-tab__subtitle {
+      color: #cf9f62;
+    }
+  }
+  @media (height <= 520px) and (width >= 600px) {
+    background: linear-gradient(90deg, #4a2408, #2b1608);
+    box-shadow: inset 0 0 0 2px var(--orange);
+  }
+}
+
+/* zoomed in on a phone, the map names the Earth itself */
+.earth-tabs--away .earth-tab {
+  @media (width <= 900px) {
+    visibility: hidden;
+  }
+  @media (height <= 520px) and (width >= 600px) {
+    visibility: visible;
+  }
+}
+
+/* in a low row the name leaves more of its line showing */
+.earth-tab--short.earth-tab--short {
+  @media (width <= 900px) and (height > 520px) {
+    background-position: 12px 1px;
+    background-size: calc(100% - 12px) 16px;
   }
 }

@@ -87,7 +87,11 @@ function drawAfterglow() {
   effectsCtx.setTransform(1, 0, 0, 1, 0, 0);
   effectsCtx.clearRect(0, 0, state.lineWidthPx, state.lineHeightPx);
   effectsCtx.globalAlpha = 0.4;
-  effectsCtx.drawImage(trailCanvas, 0, 0);
+  // only over the map, not the rail or the ruler
+  const top = Math.ceil(state.railHeight / state.linePixel);
+  const height = Math.floor(mapHeight() / state.linePixel);
+  const box = [0, top, state.lineWidthPx, height];
+  if (height > 0) effectsCtx.drawImage(trailCanvas, ...box, ...box);
   effectsCtx.globalAlpha = 1;
   trailCtx.save();
   trailCtx.setTransform(1, 0, 0, 1, 0, 0);
@@ -134,6 +138,8 @@ function drawLight(character, x, zoomedOut) {
     const at = unitsAtX(x - i * 5);
     if (isBroken(at)) return;
     const point = { x: x - i * 5, y: lineY(character, at) };
+    // on a near-vertical line the tail would stretch into a tall streak
+    if (previous && zoomedOut && Math.abs(previous.y - point.y) > 12) return;
     if (previous) {
       effectsCtx.globalAlpha = (zoomedOut ? 0.75 : 0.95) * (1 - i / 9.5) ** 1.5;
       effectsCtx.lineWidth = 2.6 - i * 0.12;

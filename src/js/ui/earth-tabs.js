@@ -1,8 +1,6 @@
-// The row or column of keys that switches between Earths
+// The keys that switch between Earths. camera.js puts each one on its row of the map
 import { earths, events, tvaStops } from '../model/timeline.js';
-import { options } from '../options.js';
 import { state } from '../state.js';
-import { isNarrow } from '../view/camera.js';
 import { byId, element } from './dom.js';
 import { renderEventList } from './event-list.js';
 import { setFollowed } from './following.js';
@@ -47,30 +45,16 @@ export function syncTabs(event) {
   if (!event.tva) currentDate = event.date;
   for (const tab of byId('earth-tabs').children)
     tab.setAttribute('aria-pressed', tab.dataset.earth === earthIdOf(event));
-  scrollToOpenTab(options.calm ? 'auto' : 'smooth');
   renderEventList();
-}
-
-// on a phone the tabs are a row that scrolls sideways
-export function scrollToOpenTab(behavior) {
-  const row = byId('earth-tabs');
-  const open = row.querySelector('[aria-pressed=true]');
-  if (!open || !isNarrow()) return;
-  const left = open.offsetLeft - row.clientWidth / 2 + open.offsetWidth / 2;
-  row.scrollTo({ left, behavior });
 }
 
 export function initEarthTabs() {
   currentDate = 2012;
   const makeTab = (earth) => {
-    let variant = '';
-    if (earth.erased) variant = ' earth-tab--erased';
-    else if (earth.id === 'battleworld') variant = ' earth-tab--battleworld';
     const tab = element('button', {
       text: tabName(earth.id),
-      className: `earth-tab${variant}`,
+      className: earth.erased ? 'earth-tab earth-tab--erased' : 'earth-tab',
     });
-    if (earth.strand) tab.style.setProperty('--tab-led', earth.strand);
     tab.append(element('span', { text: earth.subtitle, className: 'earth-tab__subtitle' }));
     tab.dataset.earth = earth.id;
     tab.onclick = () => {

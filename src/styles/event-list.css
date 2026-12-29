@@ -1,11 +1,11 @@
 /* The Events tab */
 .phases {
   display: flex;
-  gap: 5px;
+  gap: 8px;
   align-items: center;
-  padding: 9px 9px 10px;
+  padding: 0 16px 8px;
   color: var(--muted);
-  font-size: 19px;
+  font-size: 20px;
 
   @media (height <= 520px) and (width >= 600px) {
     flex-wrap: wrap;
@@ -25,10 +25,10 @@
   height: var(--key-size);
   padding: 0;
   border: 2px solid var(--edge);
-  border-radius: 3px;
-  background: var(--raised);
+  border-radius: 2px;
+  background: var(--well);
   color: var(--light);
-  font-size: 21px;
+  font-size: 20px;
 
   &:hover {
     border-color: var(--orange);
@@ -40,20 +40,19 @@
 }
 
 .event-list {
-  padding: 4px 9px 9px;
+  padding: 0 0 16px;
 }
 
 .event-row {
   display: grid;
-  grid-template-columns: 52px 12px minmax(0, 1fr);
-  gap: 8px;
+  grid-template-columns: 40px 12px minmax(0, 1fr);
+  gap: 12px;
   align-items: center;
   width: 100%;
-  min-height: var(--key-size);
-  margin-top: 5px;
-  padding: 5px 10px;
-  border: 2px solid var(--edge);
-  border-radius: 2px;
+  min-height: 56px;
+  padding: 8px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--hover);
   background: none;
   color: var(--amber);
   font-size: 20px;
@@ -61,12 +60,10 @@
   text-align: left;
 
   &:hover {
-    border-color: var(--orange);
     background: var(--hover);
   }
 
   &[aria-current='true'] {
-    border-color: var(--orange);
     background: var(--orange);
     color: var(--on-orange);
   }

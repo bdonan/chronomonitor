@@ -4,7 +4,7 @@ import { earths } from '../model/timeline.js';
 import { options } from '../options.js';
 import { state } from '../state.js';
 import { clamp, mix, noise, smooth } from '../util.js';
-import { mergeEnd, xAt } from './camera.js';
+import { isNarrow, mergeEnd, xAt } from './camera.js';
 import { bloomLayers, ctx, lineCanvas, lineCtx, trailCtx } from './canvas.js';
 import { isLit } from './emphasis.js';
 import { linePath } from './lines.js';
@@ -183,6 +183,8 @@ export function stampLines(withGlow, low = state.height) {
   ctx.imageSmoothingEnabled = true;
   if (withGlow) {
     let source = lineCanvas;
+    // on a phone everything is closer together, and full glow would hide the events
+    const zoomedOut = isNarrow() ? 0.45 : 0.85;
     const crowd = state.selected.cast.length > 12 ? 0.55 : 0.8;
     ctx.globalCompositeOperation = 'lighter';
     for (const layer of bloomLayers) {
@@ -190,7 +192,7 @@ export function stampLines(withGlow, low = state.height) {
       layer.ctx.clearRect(0, 0, width, height);
       layer.ctx.drawImage(source, 0, 0, width, height);
       source = layer.canvas;
-      ctx.globalAlpha = layer.strength * mix(1, crowd, state.detail);
+      ctx.globalAlpha = layer.strength * mix(zoomedOut, crowd, state.detail);
       ctx.drawImage(layer.canvas, 0, 0, state.width, state.height);
     }
     ctx.globalAlpha = 1;

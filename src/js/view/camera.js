@@ -1,11 +1,4 @@
-import {
-  bandHeight,
-  bandTop,
-  battleworld,
-  mainEarth,
-  shutAmount,
-  totalHeight,
-} from '../model/layout.js';
+import { bandHeight, bandTop, battleworld, mainEarth, totalHeight } from '../model/layout.js';
 import { unitsAt } from '../model/time-scale.js';
 import { earthIndexOf, earths } from '../model/timeline.js';
 import { options } from '../options.js';
@@ -18,7 +11,6 @@ import { requestDraw } from './effects.js';
 
 const landscapeQuery = matchMedia('(max-height:520px) and (min-width:600px)');
 const narrowQuery = matchMedia('(max-width:900px)');
-const DESKTOP_CONTROLS = 104; // the room the event bar takes
 let landscapePhone = false;
 let narrow = false;
 let reservedBelow = 0; // room the controls take from the zoomed-out map
@@ -29,26 +21,22 @@ export const isNarrow = () => narrow;
 export function measureView() {
   landscapePhone = landscapeQuery.matches;
   narrow = narrowQuery.matches && !landscapePhone;
-  const hint = byId('hint').hidden ? 0 : byId('hint').offsetHeight + 8;
-  const dock = byId('controls');
-  if (landscapePhone) reservedBelow = 66;
-  else if (narrow) {
-    // the open card may cover the map, but the controls and the hint shouldn't
-    const controls = dock.classList.contains('controls--card-open')
-      ? 0
-      : dock.offsetHeight - hint + 10;
-    reservedBelow = Math.max(128, controls) + hint;
-  } else {
-    const controls = dock.classList.contains('controls--card-open')
-      ? DESKTOP_CONTROLS
-      : Math.max(DESKTOP_CONTROLS, dock.offsetHeight - hint + 14);
-    reservedBelow = controls + hint;
-  }
+  reservedBelow = byId('controls').offsetHeight;
+  placeTabs();
 }
 
-export function coveredBelow() {
-  if (landscapePhone) return 66;
-  return narrow ? byId('controls').offsetHeight + 16 : DESKTOP_CONTROLS;
+export const coveredBelow = () => byId('controls').offsetHeight;
+
+// each Earth's key is the heading of its own row on the map
+export function placeTabs() {
+  if (!weights || !state.width) return;
+  for (const tab of byId('earth-tabs').children) {
+    const index = earths.findIndex((earth) => earth.id === tab.dataset.earth);
+    const height = rowHeight(index);
+    tab.style.top = `${rowTop(index)}px`;
+    tab.style.height = `${narrow ? Math.min(44, height) : height}px`;
+    tab.classList.toggle('earth-tab--short', height < 40);
+  }
 }
 
 // on a phone held sideways, an open card covers the right side
@@ -74,32 +62,32 @@ let weights;
 let weightSum;
 let weightsBefore;
 export const rowHeight = (earthIndex) =>
-  (weights[earthIndex] / weightSum) * (mapHeight() - reservedBelow - 6);
+  (weights[earthIndex] / weightSum) * (mapHeight() - reservedBelow);
+export const rowTop = (index) =>
+  state.railHeight + (weightsBefore[index] / weightSum) * (mapHeight() - reservedBelow);
 const nearestEarth = (index) => clamp(Math.round(index), 0, weights.length - 1);
 export const overviewY = (index, at) => {
   if (options.spoilers && at > mergeStart && (index === mainEarth || index === fantasticFour))
     return mix(
-      rowY(index, at),
-      rowY(battleworld, at),
+      rowY(index),
+      rowY(battleworld),
       smooth((at - mergeStart) / (mergeEnd - mergeStart)),
     );
-  return rowY(index, at);
+  return rowY(index);
 };
 
 export let mergeStart;
 export let mergeEnd;
 let fantasticFour;
-const rowY = (index, at) => {
+const rowY = (index) => {
   const nearest = nearestEarth(index);
-  const shut = battleworld < 0 ? 0 : (weights[battleworld] - 0.1) * shutAmount(at);
-  const pixels = (mapHeight() - reservedBelow - 6) / weightSum;
+  const pixels = (mapHeight() - reservedBelow) / weightSum;
+  // on a phone the name is above the line instead of beside it
+  const lower = narrow && Number.isInteger(index) && weights[index] <= 1 ? pixels * 0.2 : 0;
   return (
     state.railHeight +
-    6 +
-    (weightsBefore[nearest] +
-      (nearest > battleworld ? -shut / 2 : shut / 2) +
-      (index - nearest + 0.5) * (weights[nearest] - (nearest === battleworld ? shut : 0))) *
-      pixels
+    lower +
+    (weightsBefore[nearest] + (index - nearest + 0.5) * weights[nearest]) * pixels
   );
 };
 

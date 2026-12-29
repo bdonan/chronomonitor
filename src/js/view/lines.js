@@ -1,12 +1,13 @@
 import {
   battleworld,
+  crowdAt,
   laneY,
   mainEarth,
   mergeFrom,
   mergeTo,
   stoneStepAt,
 } from '../model/layout.js';
-import { characterById, events } from '../model/timeline.js';
+import { characterById, earths, events } from '../model/timeline.js';
 import { state } from '../state.js';
 import { clamp, mix, smooth } from '../util.js';
 import { blendY, overviewY, rowHeight, unitsAtX, xAt } from './camera.js';
@@ -24,7 +25,9 @@ export const eventY = (event) =>
 function homeY(character, at) {
   let { earthIndex, lane } = character;
   for (const move of character.moves) if (at > move.at) ({ to: earthIndex, lane } = move);
-  const spread = rowHeight(earthIndex) * (earthIndex === mainEarth ? 0.15 : 0.14);
+  // the weave gets wider as more people join it
+  const crowd = 0.2 + 0.8 * crowdAt(earths[earthIndex], at);
+  const spread = rowHeight(earthIndex) * (earthIndex === mainEarth ? 0.18 : 0.16) * crowd;
   const overview =
     overviewY(earthIndex, at) +
     jitter(earthIndex, at) +

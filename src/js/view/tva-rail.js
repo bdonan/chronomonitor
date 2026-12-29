@@ -9,7 +9,7 @@ import { ctx } from './canvas.js';
 import { hasFollowed } from './emphasis.js';
 import { eventY, lineY } from './lines.js';
 import { drawLabel, stampLines, strokeGlow } from './paint.js';
-import { TVA_ORANGE, WHITE_HOT } from './colors.js';
+import { QUIET_TEXT, TVA_ORANGE, WHITE_HOT } from './colors.js';
 
 const ROWS = [
   { name: 'Loki', owner: 'loki-variant' },
@@ -19,8 +19,8 @@ const stopsIn = (row) => tvaStops.filter((stop) => stop.row === row);
 const isWide = () => state.width >= 700;
 
 function railPosition(stop) {
-  const left = isWide() ? 210 : 64;
-  const right = state.width - 108;
+  const left = isWide() ? 216 : 132;
+  const right = state.width - (isWide() ? 108 : 24);
   // in stops from the left: Loki's row, a gap, then Deadpool's
   const deadpoolStart = options.spoilers ? 7.5 : 7;
   const place = stop.row ? deadpoolStart + stop.index : stop.index;
@@ -68,26 +68,28 @@ const isDestroyed = () => options.spoilers && state.selected.earthIndex === batt
 
 function drawBar() {
   const middle = state.railHeight / 2;
-  ctx.fillStyle = '#241206';
+  ctx.fillStyle = '#160a03';
   ctx.fillRect(0, 0, state.width, state.railHeight);
   ctx.fillStyle = TVA_ORANGE;
   ctx.fillRect(0, state.railHeight - 2, state.width, 2);
-  ctx.font = '24px VT323,monospace';
-  ctx.fillText('TVA', 12, middle + 7);
+  ctx.fillStyle = '#ffd092';
+  ctx.font = '20px VT323,monospace';
+  ctx.fillText('TVA', 16, isWide() ? middle + 6 : 18);
   if (isWide()) {
-    ctx.fillStyle = '#c08a52';
-    ctx.font = '17px VT323,monospace';
-    ctx.fillText(isDestroyed() ? 'Destroyed' : 'Outside time', 52, middle + 6);
+    ctx.fillStyle = QUIET_TEXT;
+    ctx.font = '16px VT323,monospace';
+    ctx.fillText(isDestroyed() ? 'Destroyed' : 'Outside time', 56, middle + 6);
     ctx.textAlign = 'right';
     ROWS.forEach(({ name }, row) =>
       ctx.fillText(name, railPosition(stopsIn(row)[0]).x - 14, middle + 6),
     );
     ctx.textAlign = 'left';
   } else {
-    ctx.fillStyle = '#d9a765';
+    ctx.fillStyle = QUIET_TEXT;
     ctx.font = '16px VT323,monospace';
+    ctx.fillText('Outside time', 16, state.railHeight - 9);
     ROWS.forEach(({ name }, row) =>
-      ctx.fillText(name, railPosition(stopsIn(row)[0]).x - 7, state.railHeight - 7),
+      ctx.fillText(name, railPosition(stopsIn(row)[0]).x - 7, state.railHeight - 9),
     );
   }
 }
