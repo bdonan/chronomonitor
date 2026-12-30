@@ -366,6 +366,14 @@
     "shownAfter": "Doctor Strange"
   },
   {
+    "id": "loki-falls-for-30-minutes",
+    "film": "Thor: Ragnarok",
+    "title": "Loki falls for 30 minutes",
+    "date": 2017.56,
+    "cast": ["strange", "thor", "loki"],
+    "text": "Strange drops Loki through a portal while he talks to Thor. Then he sends both brothers to Odin in Norway."
+  },
+  {
     "id": "ragnarok",
     "film": "Thor: Ragnarok",
     "title": "Ragnarok",

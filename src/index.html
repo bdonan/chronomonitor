@@ -32,7 +32,7 @@
     />
     <meta
       name="claude:search"
-      content="An interactive map of Marvel film and show timelines styled as a pixelated amber monitor from a retro time bureau. Each line is a character; lines merge at story events across several Earths, with credits scenes marked. Search by film, hero or event, follow one character, or switch Earths. Like a transit map for the Marvel universe."
+      content="An interactive map of Marvel film and show timelines styled as a pixelated amber monitor from a retro time bureau. Each line is a character; lines merge at story events across several Earths, with credits scenes marked. Search by film, hero or event, follow one character, check whether two have met, or switch Earths. Like a transit map for the Marvel universe."
     />
     <link rel="stylesheet" href="styles/index.css" />
   </head>
@@ -129,7 +129,7 @@
         </ul>
         <p class="guide__text">
           To follow one character, a team or any mix, tap Find, then Cast. Previous and next
-          then visit their events.
+          then visit their events. To see whether two characters have met, tap Find, then Met?
         </p>
         <h2 class="guide__title">More symbols</h2>
         <ul class="guide__list">
@@ -258,6 +258,7 @@
       <div class="panel__tabs">
         <button type="button" class="key key--tab" data-tab="events">Events</button>
         <button type="button" class="key key--tab" data-tab="cast">Cast</button>
+        <button type="button" class="key key--tab" data-tab="met">Met?</button>
         <button type="button" class="key" data-tab="" aria-label="Close">×</button>
       </div>
       <div class="panel__search">
@@ -281,6 +282,7 @@
       <div class="panel__tabs">
         <button type="button" class="key key--tab" data-tab="events">Events</button>
         <button type="button" class="key key--tab" data-tab="cast">Cast</button>
+        <button type="button" class="key key--tab" data-tab="met">Met?</button>
         <button type="button" class="key" data-tab="" aria-label="Close">×</button>
       </div>
       <div class="panel__search">
@@ -312,6 +314,48 @@
       </div>
     </section>
 
+    <!-- Find panel, Met? tab: filled by src/js/ui/met.js -->
+    <section id="met-panel" class="panel panel--met" aria-label="Have they met?" hidden>
+      <div class="panel__tabs">
+        <button type="button" class="key key--tab" data-tab="events">Events</button>
+        <button type="button" class="key key--tab" data-tab="cast">Cast</button>
+        <button type="button" class="key key--tab" data-tab="met">Met?</button>
+        <button type="button" class="key" data-tab="" aria-label="Close">×</button>
+      </div>
+      <div class="met-pair">
+        <button type="button" id="met-first" class="met-slot"></button>
+        <span class="met-pair__and" aria-hidden="true">&amp;</span>
+        <button type="button" id="met-second" class="met-slot"></button>
+      </div>
+      <div id="met-picker" class="met-picker" hidden>
+        <input
+          id="met-search"
+          class="search"
+          type="search"
+          placeholder="Character"
+          aria-label="Find a character"
+          autocomplete="off"
+        />
+        <div id="met-people" class="met-picker__list"></div>
+      </div>
+      <div id="met-result" class="met-result">
+        <div class="met-file" role="status">
+          <h2 class="met-file__tab">Have they met?</h2>
+          <p id="met-answer" class="met-file__answer"></p>
+          <p id="met-text" class="met-file__text"></p>
+          <div id="met-stamp" class="stamp met-file__stamp"></div>
+        </div>
+        <div id="met-details"></div>
+      </div>
+      <div id="met-footer" class="met-footer">
+        <button type="button" id="met-random" class="key key--tab">Random</button>
+        <button type="button" id="met-copy" class="key key--tab">Copy link</button>
+        <button type="button" id="met-show" class="key key--tab key--primary">
+          Show on map
+        </button>
+      </div>
+    </section>
+
     <!-- Controls: everything along the bottom -->
     <section id="controls" class="controls" aria-label="Controls">
       <!-- Spoiler warning, shown on a first visit -->
@@ -333,7 +377,7 @@
           class="find-button"
           aria-label="Find an event or character"
           aria-expanded="false"
-          aria-controls="event-panel cast-panel"
+          aria-controls="event-panel cast-panel met-panel"
         >
           <svg class="icon" aria-hidden="true" viewBox="0 0 20 20">
             <path d="M12.5 12.5L19 19M8 2a6 6 0 1 0 .01 0z" />

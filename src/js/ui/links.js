@@ -1,11 +1,14 @@
-// Links to an event: the part of the address after "#"
+// Links to an event, or to whether two characters have met: the part of the address after "#"
 import { lifetime } from '../main.js';
+import { people } from '../model/meetings.js';
 import { events, heistStops, tvaStops } from '../model/timeline.js';
 import { state } from '../state.js';
 import { plainText } from '../util.js';
 import { hasFollowed } from '../view/emphasis.js';
 import { byId } from './dom.js';
+import { openMet } from './finder.js';
 import { setFollowed } from './following.js';
+import { choosePair } from './met.js';
 import { showEvent } from './show-event.js';
 
 // Links point at whichever copy of the page you're using, falling back to the live site
@@ -38,11 +41,24 @@ export const eventInLink = () => {
   );
 };
 
+// "#met-tony-and-peter"
+export const pairLink = ([first, second]) => `met-${first}-and-${second}`;
+
+// opens the Met? tab if that's what the address asks for
+export function openPairInLink() {
+  const [, ...ids] = location.hash.match(/^#met-(.+)-and-(.+)$/) || [];
+  const isPair = ids.length && ids[0] !== ids[1];
+  if (!isPair || !ids.every((id) => people().some((one) => one.id === id))) return false;
+  choosePair(ids);
+  openMet();
+  return true;
+}
+
 export function initLinks() {
   addEventListener(
     'hashchange',
     () => {
-      if (location.hash === ownHash) return;
+      if (location.hash === ownHash || openPairInLink()) return;
       const event = eventInLink();
       if (!event || event === state.selected) return;
       if (state.following && !hasFollowed(event)) setFollowed([]);
@@ -51,21 +67,26 @@ export function initLinks() {
     { signal: lifetime.signal },
   );
 
-  const copy = byId('copy-link');
-  let copyTimer = 0;
+  copyLinkFrom(byId('copy-link'), () => state.selected.id);
+}
+
+// makes a button copy a link, and say so for a moment. getHash: what goes after the "#"
+export function copyLinkFrom(button, getHash) {
+  const label = button.textContent;
+  let timer = 0;
   const say = (text) => {
-    clearTimeout(copyTimer);
-    copy.textContent = text;
-    copyTimer = setTimeout(() => {
-      copy.textContent = 'Copy link to this event';
+    clearTimeout(timer);
+    button.textContent = text;
+    timer = setTimeout(() => {
+      button.textContent = label;
     }, 1800);
   };
-  copy.onclick = async () => {
+  button.onclick = async () => {
     try {
-      await navigator.clipboard.writeText(`${pageAddress()}#${state.selected.id}`);
+      await navigator.clipboard.writeText(`${pageAddress()}#${getHash()}`);
       say('Link copied');
     } catch {
-      say('Couldn’t copy here');
+      say('Couldn’t copy');
     }
   };
 }
