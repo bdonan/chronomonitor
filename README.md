@@ -10,6 +10,7 @@ An interactive map of Marvel film and show timelines, styled after the TVA scree
 
 - Follow one hero, a team or a film series, and step through their story in order
 - Search by film, hero or event
+- Pick any two characters and see whether they've met, where, and who links them if they haven't
 - Switch between Earths, and see where characters cross from one to another
 - Follow the Infinity Stones and the stops on the time heist
 

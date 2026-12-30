@@ -1,50 +1,71 @@
-// The Find panel: one panel with an Events tab and a Cast tab
+// The Find panel: one panel with an Events tab, a Cast tab and a Met? tab
 import { state } from '../state.js';
 import { openCard } from './card.js';
 import { renderCastList } from './cast-list.js';
 import { byId } from './dom.js';
 import { renderEventList } from './event-list.js';
 import { showHint } from './hint.js';
+import { renderMet, usePairFollowed } from './met.js';
 import { clack } from './sound.js';
 
+const PANELS = { events: 'event-panel', cast: 'cast-panel', met: 'met-panel' };
+const SEARCHES = { events: 'event-search', cast: 'cast-search' };
 let lastTab = 'events';
 
-// tab: 'events', 'cast', or '' to close. The typed words can carry over between tabs
+const isOpen = (tab) => !byId(PANELS[tab]).hidden;
+
+// tab: 'events', 'cast' or 'met'. The typed words can carry over between tabs
 function openFinder(tab, keepQuery) {
-  let query = '';
-  if (keepQuery) query = byId(tab === 'cast' ? 'event-search' : 'cast-search').value;
-  if (tab) lastTab = tab;
-  openCastList(tab === 'cast', query);
-  if (tab === 'events') byId('event-search').value = query;
-  openEventList(tab === 'events');
-  if (!tab) byId('find-button').focus();
+  const search = keepQuery && SEARCHES[lastTab];
+  const query = search ? byId(search).value : '';
+  lastTab = tab;
+  if (tab === 'met') {
+    usePairFollowed();
+    openMet();
+    byId('met-first').focus();
+    return;
+  }
+  if (tab === 'cast') openCastList(true, query);
+  else {
+    byId('event-search').value = query;
+    openEventList(true);
+  }
   // on a touch screen, focusing the search box would bring up the keyboard
-  else if (matchMedia('(pointer:fine)').matches)
-    byId(tab === 'events' ? 'event-search' : 'cast-search').focus();
+  if (matchMedia('(pointer:fine)').matches) byId(SEARCHES[tab]).focus();
 }
 
-const syncExpanded = () => {
-  const open = !byId('event-panel').hidden || !byId('cast-panel').hidden;
-  byId('find-button').setAttribute('aria-expanded', open);
-};
+export function closeFinder() {
+  for (const tab of Object.keys(PANELS)) showPanel(tab, false);
+}
+
+// only one tab is open at a time
+function showPanel(tab, open) {
+  if (open) for (const id of Object.values(PANELS)) byId(id).hidden = true;
+  byId(PANELS[tab]).hidden = !open;
+  byId('find-button').setAttribute('aria-expanded', Object.keys(PANELS).some(isOpen));
+}
 
 export function openEventList(open) {
-  byId('event-panel').hidden = !open;
-  syncExpanded();
+  showPanel('events', open);
   if (!open) return;
   makeRoom();
   renderEventList();
 }
 
 export function openCastList(open, query = '') {
-  byId('cast-panel').hidden = !open;
-  if (open) byId('event-panel').hidden = true;
-  syncExpanded();
+  showPanel('cast', open);
   if (!open) return;
   makeRoom();
   byId('cast-search').value = query;
   renderCastList();
   byId('cast-list').scrollTop = 0;
+}
+
+export function openMet() {
+  lastTab = 'met';
+  showPanel('met', true);
+  makeRoom();
+  renderMet();
 }
 
 const makeRoom = () => {
@@ -57,20 +78,19 @@ export function initFinder() {
   lastTab = 'events';
   for (const button of document.querySelectorAll('.panel__tabs button')) {
     const { tab } = button.dataset;
-    if (tab)
-      button.setAttribute(
-        'aria-pressed',
-        Boolean(button.closest(tab === 'events' ? '#event-panel' : '#cast-panel')),
-      );
+    if (tab) button.setAttribute('aria-pressed', Boolean(button.closest(`#${PANELS[tab]}`)));
     button.onclick = () => {
       clack();
-      openFinder(tab, tab && tab !== lastTab);
+      if (tab) openFinder(tab, tab !== lastTab);
+      else {
+        closeFinder();
+        byId('find-button').focus();
+      }
     };
   }
   byId('find-button').onclick = () => {
     clack();
-    const closed = byId('event-panel').hidden && byId('cast-panel').hidden;
-    if (closed) openFinder(state.following ? 'cast' : lastTab);
-    else openFinder('');
+    if (Object.keys(PANELS).some(isOpen)) closeFinder();
+    else openFinder(state.following && lastTab !== 'met' ? 'cast' : lastTab);
   };
 }

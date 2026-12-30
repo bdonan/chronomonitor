@@ -169,3 +169,115 @@ test('Major events only leads back to the full map', async () => {
   assert.deepEqual(errors, []);
   await close();
 });
+
+const openMet = async (page) => {
+  await page.click('#find-button');
+  await page.click('.panel:not([hidden]) .panel__tabs [data-tab=met]');
+};
+const pickPair = async (page, ...names) => {
+  for (const [i, name] of names.entries()) {
+    await page.click(i ? '#met-second' : '#met-first');
+    await page.fill('#met-search', name);
+    await page.keyboard.press('Enter');
+  }
+};
+
+test('Met? says whether two characters have met, and shows it on the map', async () => {
+  const { page, errors, close } = await openPage();
+  await openMet(page);
+  // "thor" has to find Thor before Mighty Thor
+  await pickPair(page, 'thor', 'captain marvel');
+  assert.equal(await page.innerText('#met-first .met-slot__name'), 'Thor\nSacred Timeline');
+  assert.equal(await page.innerText('#met-answer'), '3 times on record');
+  await page.click('#met-show');
+  assert.equal(await page.textContent('#bar-event-title'), 'The Garden');
+  assert.match(await page.textContent('#event-position'), /1 of 3/);
+
+  await pickPair(page, 'shuri', 'jessica jones');
+  assert.equal(await page.innerText('#met-answer'), 'Not on record');
+  assert.ok(await page.isDisabled('#met-show'));
+  assert.match(await page.innerText('#met-details'), /shortest way/);
+
+  // Escape leaves the picker first, then the panel
+  await page.click('#met-first');
+  await page.keyboard.press('Escape');
+  assert.ok(await page.isVisible('#met-answer'));
+  await page.keyboard.press('Escape');
+  assert.ok(await page.isHidden('#met-panel'));
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test('Met? has an answer for every character, and never gives Doomsday away', async () => {
+  const { page, errors, close } = await openPage();
+  const secrets = data.events.filter(({ item }) => item.doomsday).map(({ item }) => item.title);
+  const ids = data.characters
+    .filter(({ item }) => !item.doomsday && !item.partOf)
+    .map(({ item }) => item.id);
+  await openMet(page);
+  const problems = await page.evaluate(
+    async ({ ids: everyone, secrets: hidden }) => {
+      const found = [];
+      const opened = new Set();
+      const panel = document.querySelector('#met-panel');
+      // the same few against everyone, so it covers every character without taking minutes
+      for (const first of ['tony', 'thor', 'jessica', 'logan'])
+        for (const second of everyone) {
+          if (first === second) continue;
+          await new Promise((done) => {
+            document.defaultView.addEventListener('hashchange', done, { once: true });
+            document.location.hash = `met-${first}-and-${second}`;
+          });
+          const link = panel.querySelector('#met-first').getAttribute('aria-label');
+          opened.add(`${link} ${panel.querySelector('#met-second').textContent}`);
+          const text = panel.textContent + panel.innerHTML;
+          if (/NaN|undefined|Infinity,/.test(text)) found.push(`${first}, ${second}: bad text`);
+          for (const secret of hidden)
+            if (text.includes(secret)) found.push(`${first}, ${second}: "${secret}"`);
+        }
+      if (opened.size < everyone.length * 3) found.push(`only ${opened.size} pairs opened`);
+      return found;
+    },
+    { ids, secrets },
+  );
+  assert.deepEqual(problems, []);
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test('a link opens a pair, and a broken one is ignored', async () => {
+  for (const [width, height] of [
+    [1280, 800],
+    [390, 844],
+    [844, 390],
+  ]) {
+    const { page, errors, close } = await openPage({
+      width,
+      height,
+      hash: '#met-strange-and-loki',
+    });
+    assert.equal(await page.innerText('#met-answer'), 'Once on record');
+    for (const id of ['met-first', 'met-answer', 'met-copy', 'met-show'])
+      assert.ok(await page.isVisible(`#${id}`), `${id} is missing at ${width} wide`);
+    await page.click('#met-show');
+    assert.equal(await page.textContent('#bar-event-title'), 'Loki falls for 30 minutes');
+    assert.equal(await page.isHidden('#met-panel'), width < 900);
+    assert.deepEqual(errors, []);
+    await close();
+  }
+  const { page, errors, close } = await openPage({ hash: '#met-tony-and-nobody' });
+  assert.ok(await page.isHidden('#met-panel'));
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test('people snapped away in different places don’t count as together', async () => {
+  const { page, close } = await openPage();
+  await openCast(page);
+  for (const name of ['Black Widow', 'Yelena Belova']) {
+    await page.fill('#cast-search', name);
+    await page.keyboard.press('Enter');
+  }
+  assert.equal(await page.textContent('#shared-events'), 'Together · 1');
+  await close();
+});

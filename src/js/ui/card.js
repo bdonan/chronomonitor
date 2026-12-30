@@ -11,11 +11,12 @@ import {
 } from '../view/camera.js';
 import { requestDraw } from '../view/effects.js';
 import { byId } from './dom.js';
-import { openCastList, openEventList } from './finder.js';
+import { closeFinder } from './finder.js';
 import { showHint } from './hint.js';
 
 export function openCard(open) {
-  if (open && !byId('event-panel').hidden) openEventList(false);
+  // the Cast tab stays, so you can keep choosing who to follow
+  if (open && byId('cast-panel').hidden) closeFinder();
   byId('event-card').hidden = !open;
   byId('card-button').setAttribute('aria-pressed', open);
   byId('card-button').setAttribute('aria-expanded', open);
@@ -25,7 +26,7 @@ export function openCard(open) {
 export function initCard() {
   byId('card-button').onclick = () => {
     showHint(false);
-    if (!byId('cast-panel').hidden) openCastList(false);
+    closeFinder();
     const open = byId('event-card').hidden;
     state.cardClosed = !open;
     openCard(open);

@@ -4,10 +4,11 @@ import { state } from '../state.js';
 import { canvas } from '../view/canvas.js';
 import { byId } from './dom.js';
 import { switchBy } from './earth-tabs.js';
-import { openCastList, openEventList } from './finder.js';
+import { closeFinder, openCastList, openEventList } from './finder.js';
 import { followCharacter } from './following.js';
 import { showNearby } from './map-input.js';
 import { openMenu } from './menu.js';
+import { stopPicking } from './met.js';
 
 const isOpen = (id) => !byId(id).hidden;
 
@@ -21,6 +22,10 @@ function closeTopmost() {
     byId('find-button').focus();
   } else if (isOpen('cast-panel')) {
     openCastList(false);
+    byId('find-button').focus();
+  } else if (isOpen('met-panel')) {
+    if (stopPicking()) return;
+    closeFinder();
     byId('find-button').focus();
   } else if (isOpen('nearby-events')) {
     showNearby(null);
@@ -55,7 +60,10 @@ export function initKeyboard() {
       }
       const direction = { PageUp: -1, PageDown: 1 }[e.key];
       // inside a list, these keys scroll it
-      if (direction && !e.target.closest('#event-panel, #event-card, #cast-panel')) {
+      if (
+        direction &&
+        !e.target.closest('#event-panel, #event-card, #cast-panel, #met-panel')
+      ) {
         e.preventDefault();
         switchBy(direction);
         return;

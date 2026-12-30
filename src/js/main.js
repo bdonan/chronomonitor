@@ -18,6 +18,7 @@ import { initKeyboard } from './ui/keyboard.js';
 import { initLinks } from './ui/links.js';
 import { initMapInput } from './ui/map-input.js';
 import { initMenu } from './ui/menu.js';
+import { initMet } from './ui/met.js';
 import { initResize, stopResize } from './ui/resize.js';
 import { initSequence } from './ui/sequence.js';
 import { showEvent } from './ui/show-event.js';
@@ -38,6 +39,7 @@ const PARTS = [
   'menu',
   'event-panel',
   'cast-panel',
+  'met-panel',
   'controls',
 ];
 const fresh = PARTS.map((id) => byId(id).outerHTML);
@@ -76,6 +78,7 @@ function start({ spoilers = false, majorOnly = false, restored = null } = {}) {
   initFinder();
   initSequence();
   initCastList();
+  initMet();
   initResize();
 
   document.fonts?.load('18px VT323').then(() => {

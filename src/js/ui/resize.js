@@ -23,7 +23,7 @@ import {
 import { runEffects } from '../view/effects.js';
 import { drawMap } from '../view/map.js';
 import { followCharacter } from './following.js';
-import { eventInLink } from './links.js';
+import { eventInLink, openPairInLink } from './links.js';
 import { isDragging } from './map-input.js';
 import { showEvent } from './show-event.js';
 
@@ -88,6 +88,7 @@ function openMap() {
   Object.assign(state, homeView());
   const linked = !restored && eventInLink();
   if (linked) openTimer = setTimeout(() => showEvent(linked, true), 30);
+  else if (!restored) openPairInLink();
   if (restored?.go) openTimer = setTimeout(() => reopen(restored));
 }
 

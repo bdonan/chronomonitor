@@ -1,5 +1,6 @@
 // Which events Previous and Next step through
 import { KEY } from '../model/key-events.js';
+import { isAt } from '../model/meetings.js';
 import { eventsFor } from '../model/status.js';
 import { characterById, eventById, events, heistStops, tvaStops } from '../model/timeline.js';
 import { state } from '../state.js';
@@ -26,12 +27,12 @@ export function currentList() {
 const isUndated = (event) => (event.tva && !event.date ? 1 : 0);
 
 export function groupEvents(sharedOnly) {
-  const counts = new Map();
-  for (const id of state.followed)
-    for (const event of eventsFor(characterById[id]))
-      counts.set(event, (counts.get(event) || 0) + 1);
-  return [...counts.keys()]
-    .filter((event) => !sharedOnly || counts.get(event) > 1)
+  const followed = [...state.followed];
+  const theirs = new Set(followed.flatMap((id) => eventsFor(characterById[id])));
+  // the snap is part of everyone's story who turned to dust, wherever they were
+  const isShared = (event) => followed.filter((id) => isAt(id, event)).length > 1;
+  return [...theirs]
+    .filter((event) => !sharedOnly || isShared(event))
     .sort((a, b) => isUndated(a) - isUndated(b) || a.at - b.at);
 }
 
